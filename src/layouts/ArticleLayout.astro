@@ -1,0 +1,229 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const {
+  title,
+  description,
+  pillar,
+  pubDate,
+  updatedDate,
+  checkedDate,
+  author,
+  summary,
+  eyecatch,
+  faq,
+  howtoSteps,
+  sources,
+  sheetSteps,
+  sheetBring,
+} = article.data;
+
+const fmt = (d: Date) => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+const siteName = '車の手放し方ナビ';
+const siteUrl = Astro.site!;
+const articleUrl = new URL(`/articles/${article.id}/`, siteUrl).href;
+const homeUrl = new URL('/', siteUrl).href;
+const listUrl = new URL('/articles/', siteUrl).href;
+
+// ---- Structured data (JSON-LD), attached automatically to every article ----
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    inLanguage: 'ja',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    author: author
+      ? { '@type': 'Person', name: author }
+      : { '@type': 'Organization', name: '車の手放し方ナビ編集部', url: homeUrl },
+    publisher: { '@type': 'Organization', name: siteName, url: homeUrl },
+    articleSection: pillar,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: '記事一覧', item: listUrl },
+      { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
+    ],
+  },
+];
+
+// FAQPage / HowTo are emitted only when the frontmatter carries the data.
+if (faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+if (howtoSteps.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: title,
+    description,
+    inLanguage: 'ja',
+    step: howtoSteps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  });
+}
+---
+
+<BaseLayout title={title} description={description} ogImage={eyecatch} jsonLd={jsonLd}>
+  <article>
+    <nav class="breadcrumb" aria-label="パンくず">
+      <a href="/">トップ</a> ＞ <a href="/articles/">記事一覧</a> ＞ <span>{pillar}</span>
+    </nav>
+
+    <div class="article-header">
+      <h1>{title}</h1>
+      <p class="article-meta">
+        <span class="pillar-badge">{pillar}</span>
+        公開：{fmt(pubDate)}
+        {updatedDate && <> ／ 更新：{fmt(updatedDate)}</>}
+        ／ 情報の確認日：{fmt(checkedDate)}
+      </p>
+      <p class="pr-disclosure">
+        この記事には広告（アフィリエイトリンク）が含まれる場合があります（PR）。手続き・費用・還付の条件は出典に基づく確認日時点の情報です。管轄や車の状態で異なるため、手続き前に管轄窓口の公式案内で再確認してください。査定額は業者・時期・車の状態で変わるため、この記事では断定しません。
+      </p>
+    </div>
+
+    {
+      eyecatch && (
+        <figure class="eyecatch">
+          <img src={eyecatch} alt={title} width="1200" height="630" />
+        </figure>
+      )
+    }
+
+    {
+      summary.length > 0 && (
+        <section class="summary-box" aria-label="この記事の結論">
+          <h2>この記事の結論</h2>
+          <ul>
+            {summary.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="article-body prose">
+      <slot />
+    </div>
+
+    {
+      howtoSteps.length > 0 && (
+        <section class="howto-section" aria-label="手順">
+          <h2>手順</h2>
+          <ol class="howto-steps">
+            {howtoSteps.map((s) => (
+              <li>
+                <strong>{s.name}</strong>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      faq.length > 0 && (
+        <section class="faq-section" aria-label="よくある質問">
+          <h2>よくある質問</h2>
+          {faq.map((f) => (
+            <div class="faq-item">
+              <h3>Q. {f.q}</h3>
+              <p>A. {f.a}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      sources.length > 0 && (
+        <section class="sources" aria-label="出典">
+          <h2>出典</h2>
+          <ul>
+            {sources.map((s) => (
+              <li>
+                {s.url ? <a href={s.url}>{s.label}</a> : s.label}
+              </li>
+            ))}
+          </ul>
+          <p class="sources-note">情報は{fmt(checkedDate)}時点の確認です。</p>
+        </section>
+      )
+    }
+
+    {
+      sheetSteps.length > 0 && (
+        <section class="print-sheet" aria-label="手順シート">
+          <h2>手順シート：{title}</h2>
+          <p>このページを印刷すると、確認項目をそのままチェックリストとして使えます。</p>
+          <div class="sheet-cols">
+            <div>
+              <h3>段取り</h3>
+              <ol>
+                {sheetSteps.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h3>持っていくもの</h3>
+              <ul>
+                {sheetBring.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <div class="print-actions">
+      <button type="button" onclick="window.print()">この記事を印刷する</button>
+      {
+        sheetSteps.length > 0 && (
+          <button
+            type="button"
+            class="secondary"
+            onclick="document.body.classList.add('sheet-only'); window.print();"
+          >
+            手順シートだけ印刷する
+          </button>
+        )
+      }
+    </div>
+  </article>
+  <script is:inline>
+    window.addEventListener('afterprint', () =>
+      document.body.classList.remove('sheet-only'),
+    );
+  </script>
+</BaseLayout>

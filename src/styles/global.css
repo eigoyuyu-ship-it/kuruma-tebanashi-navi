@@ -1,0 +1,379 @@
+:root {
+  --ink: #1d2733;
+  --muted: #5b6b7c;
+  --accent: #0b5c4d;
+  --accent-soft: #e6f4f1;
+  --line: #cfe0da;
+  --paper: #ffffff;
+  --bg: #f6f8fa;
+  /* Senior-readable defaults: large type, generous line height. */
+  --font-size: 18px;
+  --line-height: 1.85;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+
+.site-header {
+  background: var(--paper);
+  border-top: 5px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .inner,
+.site-main,
+.site-footer .inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.site-header .inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+.site-name img { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; }
+.site-tagline {
+  color: var(--muted);
+  font-size: 0.88rem;
+  order: 3;
+  flex-basis: 100%;
+  line-height: 1.5;
+}
+/* Nav links are buttons: filled, rounded, at least 44px tall. */
+.site-nav { margin-left: auto; display: flex; gap: 10px; font-size: 0.95rem; flex-shrink: 0; }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a:last-child {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.site-nav a:active { opacity: 0.85; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Primary call-to-action button (e.g. "see all recruitments"). */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+.cta-button::after { content: " ›"; font-size: 1.2em; }
+.cta-button:active { opacity: 0.85; }
+
+.site-main { padding-top: 28px; padding-bottom: 48px; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.site-footer .inner { padding-top: 18px; padding-bottom: 24px; }
+
+h1 { font-size: 1.9rem; line-height: 1.45; margin: 0 0 12px; }
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  margin: 40px 0 12px;
+  padding-left: 12px;
+  border-left: 5px solid var(--accent);
+}
+h3 { font-size: 1.12rem; margin: 28px 0 8px; }
+
+.article-meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+.pillar-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 1px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* Affiliate / PR disclosure box — required on every article. */
+.pr-disclosure {
+  border: 1px solid var(--line);
+  background: #fffdf5;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+/* Breadcrumb (matches the BreadcrumbList JSON-LD). */
+.breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+.breadcrumb a { color: var(--muted); }
+
+/* Conclusion box at the top of the article: conclusion and key figures
+   first, so both readers and AI assistants can pick them up immediately. */
+.summary-box {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 14px 20px 6px;
+  margin: 0 0 28px;
+}
+.summary-box h2 { font-size: 1.05rem; margin: 0 0 8px; border: none; padding: 0; }
+.summary-box li { margin-bottom: 8px; font-weight: 600; }
+
+/* Visible HowTo / FAQ / sources sections (paired with their JSON-LD). */
+.howto-section, .faq-section, .sources { margin: 36px 0 0; }
+.howto-steps { padding-left: 1.6em; }
+.howto-steps li { margin-bottom: 14px; }
+.howto-steps p { margin: 4px 0 0; }
+.faq-item h3 { margin: 18px 0 4px; font-size: 1rem; }
+.faq-item p { margin: 0; }
+.sources ul { padding-left: 1.4em; }
+.sources-note { color: var(--muted); font-size: 0.88rem; }
+
+/* Comparison tables (job types, skills, services). Wide tables scroll on phones. */
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  background: var(--paper);
+  font-size: 0.95rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); font-weight: 700; }
+td.check, th.check { text-align: center; width: 3.2em; }
+
+/* Numbered procedure lists. Markdown ordered lists get big, tappable numbers. */
+.prose ol {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+}
+.prose ol > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3.1em;
+  margin-bottom: 18px;
+}
+.prose ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.prose ul { padding-left: 1.4em; }
+.prose li { margin-bottom: 8px; }
+.prose blockquote {
+  margin: 16px 0;
+  padding: 10px 16px;
+  border-left: 4px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+}
+
+/* Article cards on the top / list pages. The whole card is tappable:
+   the title link is stretched over the card, and a chevron + shadow
+   make the affordance visible. */
+.card-list { list-style: none; padding: 0; display: grid; gap: 16px; }
+.card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 44px 18px 20px;
+  box-shadow: 0 1px 3px rgba(29, 39, 51, 0.08);
+  cursor: pointer;
+}
+.card::after {
+  content: "›";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.card:active { background: var(--accent-soft); }
+.card a { font-weight: 700; font-size: 1.08rem; text-decoration: none; }
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.card p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+/* Body text links stay clearly identifiable: colour + underline. */
+.site-main p a, .site-main li a, .site-main td a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card a, .site-nav a, .cta-button { text-decoration: none; }
+
+/* Recruitments table: the source link in each row is a chip button. */
+.recruitments-table tbody tr:nth-child(even) { background: #fbfcfe; }
+.recruitments-table td a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.recruitments-table td a::after { content: " ↗"; }
+.recruitments-table td a:active { background: var(--accent); color: #fff; }
+
+/* Article eyecatch image under the title block. */
+.eyecatch { margin: 0 0 26px; }
+.eyecatch img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+img { max-width: 100%; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.55rem; }
+  .site-name { font-size: 1.12rem; }
+  .site-name img { width: 27px; height: 27px; }
+  .site-nav a { padding: 8px 14px; font-size: 0.9rem; }
+  .site-header .inner { padding-left: 14px; padding-right: 14px; }
+  .site-main, .site-footer .inner { padding-left: 14px; padding-right: 14px; }
+  .print-sheet .sheet-cols { grid-template-columns: 1fr; }
+  table { font-size: 0.88rem; }
+  th, td { padding: 8px 9px; }
+  .summary-box { padding: 12px 16px 4px; }
+  .card { padding: 16px 40px 16px 16px; }
+}
+
+.print-actions { margin: 32px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
+.print-actions button {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.print-actions button.secondary { background: var(--paper); color: var(--accent); }
+
+/* ---- Printable one-page procedure sheet ---- */
+.print-sheet {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-top: 40px;
+}
+.print-sheet h2 { border: none; padding: 0; margin: 0 0 8px; font-size: 1.25rem; }
+.print-sheet ol { margin: 8px 0; padding-left: 1.5em; }
+.print-sheet li { margin-bottom: 6px; }
+.print-sheet .sheet-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+.print-sheet h3 { margin: 12px 0 4px; font-size: 1rem; }
+
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  body { background: #fff; font-size: 11.5pt; line-height: 1.7; }
+  .site-header, .site-footer, .print-actions, .pr-disclosure { display: none !important; }
+  .site-main { max-width: none; padding: 0; }
+  a { color: var(--ink); text-decoration: none; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0; font-size: 10pt; }
+
+  /* Procedure-sheet-only print mode: the sheet alone, fitted to one A4 page. */
+  body.sheet-only .article-body,
+  body.sheet-only .article-header,
+  body.sheet-only .article-meta,
+  body.sheet-only .breadcrumb,
+  body.sheet-only .summary-box,
+  body.sheet-only .howto-section,
+  body.sheet-only .faq-section,
+  body.sheet-only .sources { display: none !important; }
+  body.sheet-only .print-sheet {
+    border: none;
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.65;
+  }
+}
+
+/* Car site additions: whole-card tap + ledger table */
+.card { position: relative; }
+.card a::after { content:""; position:absolute; inset:0; }
+.card-list { list-style:none; padding:0; display:grid; gap:14px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+.card p { margin:6px 0 0; color:var(--muted); font-size:.92rem; }

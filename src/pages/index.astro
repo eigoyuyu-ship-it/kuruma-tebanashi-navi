@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import procedures from '../data/procedures.json';
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '車の手放し方ナビ',
+  url: new URL('/', Astro.site).href,
+  inLanguage: 'ja',
+  description: '親の車・自分の車を手放すときの手続き（廃車・名義変更・税金の還付・免許返納）を、公的機関の一次情報を確認日つきで台帳化したサイト。査定の出口も整理する。',
+}];
+---
+<BaseLayout title="車の手放し方ナビ" jsonLd={jsonLd}>
+  <h1>親の車・自分の車を手放す手続きを、確認日つき台帳で整理する</h1>
+  <p>車の手放し方ナビは、車を手放すときに必要になる手続きを、国土交通省・国税庁・警察庁・軽自動車検査協会などの一次情報で確認し、確認日つきで整理するサイトです。廃車、名義変更、税金の還付、免許返納は、窓口も順番もバラバラで、順番を間違えると還付を受けられなかったり、その日に手続きできなかったりします。ここでは「台帳で引いて、手順シートで進める」形にします。</p>
+  <p>査定額や買取価格は、車の状態と時期で変わるため断定しません。体験談や査定額の事例も作りません。数字は、公式の計算式や手数料など、裏取りできるものだけを出典つきで示します。</p>
+
+  <h2>まず手続き台帳で引く</h2>
+  <p>手放し方が決まったら、対応する手続きの窓口・必要書類・手数料を台帳で確認してください。普通車は運輸支局、軽自動車は軽自動車検査協会です。</p>
+  <ul>
+    {procedures.slice(0,5).map((r) => (<li><strong>{r.name}</strong>（{r.carType}／窓口：{r.window}／{r.checkedDate}確認）</li>))}
+  </ul>
+  <p><a class="cta-button" href="/procedures/">手続き台帳をすべて見る（{procedures.length}件）</a></p>
+
+  <h2>5つの柱</h2>
+  <ul>
+    <li><strong>廃車手続き</strong>：一時抹消と永久抹消の違い、動かない車・車検切れの車の段取り</li>
+    <li><strong>税金・還付</strong>：自動車税の月割と、重量税還付の同時申請と計算式</li>
+    <li><strong>名義変更・相続</strong>：親から子への譲渡、相続した車を売る前の順番</li>
+    <li><strong>免許返納</strong>：自主返納の手順、運転経歴証明書（返納後5年以内）、自治体の支援制度の調べ方</li>
+    <li><strong>査定・手放し方</strong>：査定前の書類、一括査定の仕組み、輸入車の選択肢、手放す／買い替えの総費用比較</li>
+  </ul>
+
+  <h2>手放し方で入口が変わる</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>手放し方</th><th>最初に行うこと</th><th>まず読む記事</th></tr></thead>
+      <tbody>
+        <tr><th>解体して廃車にする</th><td>引取業者へ引き渡し、解体連絡日を記録する</td><td><a href="/articles/haisha-tetsuzuki-flow/">廃車手続きの全体フロー</a></td></tr>
+        <tr><th>家族に譲る</th><td>車検証の所有者を確認し、名義変更の窓口を決める</td><td><a href="/articles/meigi-henko-oya-kara-ko/">名義変更（親から子へ）</a></td></tr>
+        <tr><th>相続した車をどうするか</th><td>相続人への名義変更を先に行う</td><td><a href="/articles/sozoku-shita-kuruma/">相続した車の手続き</a></td></tr>
+        <tr><th>売る</th><td>車検証・自賠責・リサイクル券を揃える</td><td><a href="/articles/satei-mae-shorui/">査定前に用意する書類</a></td></tr>
+        <tr><th>運転をやめる</th><td>代替の移動手段と支援制度を確認する</td><td><a href="/articles/menkyo-henno-shien/">免許返納と支援制度</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>新しい記事</h2>
+  {articles.length === 0 ? (<p>記事は準備中です。</p>) : (
+    <ul class="card-list">
+      {articles.map((a) => (
+        <li class="card">
+          <span class="pillar-badge">{a.data.pillar}</span>
+          <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+          <p>{a.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>

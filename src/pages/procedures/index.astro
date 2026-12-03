@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import procedures from '../../data/procedures.json';
+const lastChecked = procedures.reduce((m, r) => (r.checkedDate > m ? r.checkedDate : m), '');
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '車の手続き台帳（確認日つき）',
+  url: new URL('/procedures/', Astro.site).href,
+  inLanguage: 'ja',
+  description: '廃車・名義変更・税金還付・免許返納の手続き先、必要書類、手数料を確認日・出典つきで整理した台帳。',
+}];
+---
+<BaseLayout title="手続き台帳（確認日つき）" jsonLd={jsonLd}>
+  <h1>車の手続き台帳（確認日・出典つき）</h1>
+  <p>廃車、名義変更、税金の還付、免許返納について、手続き先・必要書類・手数料を一次情報で確認して整理した台帳です。最終確認日：{lastChecked}。ここに載っているのは確認日時点の一般的な案内です。管轄や個別の事情で必要書類が変わるため、手続きの前に必ず出典の公式ページと管轄窓口で再確認してください。</p>
+  <p>普通車（登録車）の窓口は運輸支局、軽自動車の窓口は軽自動車検査協会です。窓口を取り違えるとその日に手続きできません。まず車検証で「普通車か軽自動車か」を確認してください。</p>
+  <h2>手続き一覧（{procedures.length}件）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>手続き</th><th>区分</th><th>窓口</th><th>必要書類（主なもの）</th><th>手数料</th><th>確認日・出典</th></tr></thead>
+      <tbody>
+        {procedures.map((r) => (
+          <tr>
+            <td><strong>{r.name}</strong><br/><span>{r.note}</span></td>
+            <td>{r.carType}</td>
+            <td>{r.window}</td>
+            <td>{r.documents}</td>
+            <td>{r.fee}</td>
+            <td>{r.checkedDate}<br/><a href={r.sourceUrl} rel="noopener" target="_blank">{r.source}</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>台帳の使い方</h2>
+  <ul>
+    <li>手放し方（売る／廃車にする／家族に譲る）が決まったら、対応する手続きをこの台帳で引く</li>
+    <li>必要書類は「発行後3か月以内」などの期限があるものが多いため、揃える順番を記事の手順シートで確認する</li>
+    <li>税金の還付は「手続きと同時」でないと受けられないものがある（重量税）。順番を間違えない</li>
+  </ul>
+</BaseLayout>

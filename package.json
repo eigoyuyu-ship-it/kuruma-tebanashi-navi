@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^5.18.2"
+  },
+  "overrides": {
+    "rollup": "4.59.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "kuruma-tebanashi-navi",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
