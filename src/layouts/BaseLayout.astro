@@ -34,7 +34,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- GA4: set measurement ID after deployment -->
+    <!-- Google tag (gtag.js) — GA4 車の手放し方ナビ -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-42PPYJZJGZ"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-42PPYJZJGZ');
+    </script>
     {
       jsonLd.map((data) => (
         <script type="application/ld+json" set:html={JSON.stringify(data)} />
