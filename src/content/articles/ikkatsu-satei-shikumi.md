@@ -57,3 +57,12 @@ sheetBring:
 ## 向いていないケース
 
 親の車など、名義が本人でない車や相続した車は、名義変更が済むまで一括査定の契約が進まないことがあります。その場合は、先に名義変更の手続きを行ってから査定に進んでください。
+
+## 査定サービスの申込先（PR）
+
+申込先の例として、広告（PR）を掲載します。この記事では特定のサービスの優劣は扱いません。申込前に、各サービスの対応エリアや、申込後に連絡が来る方法を確認してください。
+
+- 複数の買取店へ一括で査定を申し込むタイプ：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow">【中古車買取カーネクスト】</a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HVFKY" alt="">
+- 1回の査定で複数の買取店から金額提示を受けるタイプ：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" rel="nofollow">1回の査定で最大8000店が金額提示！【ユーカーパック】</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" alt="">
