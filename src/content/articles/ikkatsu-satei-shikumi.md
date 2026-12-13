@@ -3,6 +3,7 @@ title: "一括査定の仕組みと、申込後に起きること｜電話対応
 description: "車の一括査定がどのような仕組みで、申込後に何が起きるかを整理します。複数業者から連絡が来る前提で、対応時間を決める、査定日をまとめる、断る文句を用意するなど、申込前に決めておくことを示します。"
 pillar: "査定・手放し方"
 pubDate: 2026-12-04
+updatedDate: 2026-12-13
 checkedDate: 2026-12-10
 eyecatch: "/eyecatch/ikkatsu-satei-shikumi.png"
 summary:
@@ -60,9 +61,7 @@ sheetBring:
 
 ## 査定サービスの申込先（PR）
 
-申込先の例として、広告（PR）を掲載します。この記事では特定のサービスの優劣は扱いません。申込前に、各サービスの対応エリアや、申込後に連絡が来る方法を確認してください。
+申込先の例として、広告（PR）を含むページへの案内を掲載します。この記事では特定のサービスの優劣は扱いません。申込前に、各サービスの対応エリアや、申込後に連絡が来る方法を確認してください。
 
-- 買取業者へ直接申し込むタイプ（申込先の会社が提携業者と連携して買い取る。一括査定ではない）：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow">【中古車買取カーネクスト】</a>
-<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HVFKY" alt="">
-- 1回の査定で複数の買取店から金額提示を受けるタイプ：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" rel="nofollow">1回の査定で最大8000店が金額提示！【ユーカーパック】</a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" alt="">
+- 買取業者へ直接申し込むタイプ（申込先の会社が提携業者と連携して買い取る。一括査定ではない）：カーネクストの申込手順・費用条件は[カーネクストの査定申込の流れと注意点](/articles/carnext-satei-flow/)で確認できます
+- 1回の査定で複数の買取店から金額提示を受けるタイプ：ユーカーパックとの仕組みの違いは[カーネクストの査定申込の流れと注意点（ユーカーパックとの違い）](/articles/carnext-satei-flow/#ユーカーパックとの違い)で確認できます
