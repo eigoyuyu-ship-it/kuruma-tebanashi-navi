@@ -14,7 +14,8 @@
   "scripts": {
     "build": "astro build",
     "dev": "astro dev",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "postbuild": "node scripts/check-public-surface.mjs"
   },
   "type": "module",
   "version": "0.1.0"
