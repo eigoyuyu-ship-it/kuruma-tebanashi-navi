@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 export default defineConfig({
-  site: 'https://kuruma-tebanashi-navi.pages.dev',
+  site: 'https://kurumauri.com',
   trailingSlash: 'always',
   integrations: [sitemap()],
 });

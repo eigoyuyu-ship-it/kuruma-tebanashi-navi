@@ -19,19 +19,19 @@
 
 ## 主要ページ
 
-- [トップページ](https://kuruma-tebanashi-navi.pages.dev/): サイトの概要と新しい記事
-- [手続き台帳](https://kuruma-tebanashi-navi.pages.dev/procedures/): 確認日・出典つきの手続き一覧（10件）
-- [記事一覧](https://kuruma-tebanashi-navi.pages.dev/articles/): 全記事の一覧
+- [トップページ](https://kurumauri.com/): サイトの概要と新しい記事
+- [手続き台帳](https://kurumauri.com/procedures/): 確認日・出典つきの手続き一覧（10件）
+- [記事一覧](https://kurumauri.com/articles/): 全記事の一覧
 
 ## 記事
 
-- [廃車手続きの全体フロー](https://kuruma-tebanashi-navi.pages.dev/articles/haisha-tetsuzuki-flow/): 一時抹消と永久抹消の違い、手続き先と必要書類
-- [自動車税・自動車重量税の還付](https://kuruma-tebanashi-navi.pages.dev/articles/jidosha-zei-kanpu/): 重量税は同時申請が必須、計算式は国税庁
-- [名義変更（親から子へ）](https://kuruma-tebanashi-navi.pages.dev/articles/meigi-henko-oya-kara-ko/): 普通車と軽自動車で窓口と書類が違う
-- [免許返納と支援制度の調べ方](https://kuruma-tebanashi-navi.pages.dev/articles/menkyo-henno-shien/): 運転経歴証明書は返納後5年以内
-- [相続した車の手続き](https://kuruma-tebanashi-navi.pages.dev/articles/sozoku-shita-kuruma/): 売る前に名義変更を行う順番
-- [動かない車・車検切れの車を手放す方法](https://kuruma-tebanashi-navi.pages.dev/articles/ugokanai-shaken-gire/): 公道は走れない前提で段取りを決める
-- [査定前に用意する書類と相場の調べ方](https://kuruma-tebanashi-navi.pages.dev/articles/satei-mae-shorui/): 書類の不足で査定を止めない準備
-- [一括査定の仕組みと電話対応](https://kuruma-tebanashi-navi.pages.dev/articles/ikkatsu-satei-shikumi/): 申込後に起きることと断り方
-- [輸入車を売るときの選択肢](https://kuruma-tebanashi-navi.pages.dev/articles/yunyu-sha-uri-kata/): 専門買取と一般買取の違い
-- [手放すだけ vs 買い替えの総費用比較](https://kuruma-tebanashi-navi.pages.dev/articles/tebanasu-vs-kaikae-souhiyou/): 税金・保険・車検の残りで比べる手順
+- [廃車手続きの全体フロー](https://kurumauri.com/articles/haisha-tetsuzuki-flow/): 一時抹消と永久抹消の違い、手続き先と必要書類
+- [自動車税・自動車重量税の還付](https://kurumauri.com/articles/jidosha-zei-kanpu/): 重量税は同時申請が必須、計算式は国税庁
+- [名義変更（親から子へ）](https://kurumauri.com/articles/meigi-henko-oya-kara-ko/): 普通車と軽自動車で窓口と書類が違う
+- [免許返納と支援制度の調べ方](https://kurumauri.com/articles/menkyo-henno-shien/): 運転経歴証明書は返納後5年以内
+- [相続した車の手続き](https://kurumauri.com/articles/sozoku-shita-kuruma/): 売る前に名義変更を行う順番
+- [動かない車・車検切れの車を手放す方法](https://kurumauri.com/articles/ugokanai-shaken-gire/): 公道は走れない前提で段取りを決める
+- [査定前に用意する書類と相場の調べ方](https://kurumauri.com/articles/satei-mae-shorui/): 書類の不足で査定を止めない準備
+- [一括査定の仕組みと電話対応](https://kurumauri.com/articles/ikkatsu-satei-shikumi/): 申込後に起きることと断り方
+- [輸入車を売るときの選択肢](https://kurumauri.com/articles/yunyu-sha-uri-kata/): 専門買取と一般買取の違い
+- [手放すだけ vs 買い替えの総費用比較](https://kurumauri.com/articles/tebanasu-vs-kaikae-souhiyou/): 税金・保険・車検の残りで比べる手順
