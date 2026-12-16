@@ -3,7 +3,8 @@ title: "カーネクストの査定申込の流れと注意点｜廃車・中古
 description: "カーネクストの無料査定の申込手順（Web・電話）、引取りから入金までの流れ、費用がかかる条件とかからない条件、成約後キャンセルの扱い、自動車税の還付までを公式情報で確認して整理します。"
 pillar: "査定・手放し方"
 pubDate: 2026-12-13
-checkedDate: 2026-12-12
+updatedDate: 2026-12-16
+checkedDate: 2026-12-16
 eyecatch: "/eyecatch/carnext-satei-flow.png"
 summary:
   - "査定・申込は無料。訪問査定（実車査定）はなく、Webフォーム（入力最短20秒〜）または電話（8:00〜22:00・年中無休）で完結する"
@@ -56,7 +57,7 @@ sheetBring:
 
 「カーネクストに申し込もうと考えているけれど、手続きの具体的な流れや、あとから費用を請求される条件がないか不安」という方向けに、カーネクスト公式の「車買取の流れ」「利用規約」「公式案内ページ」の一次情報をもとに、申込から入金までの手順と注意点を整理しました。
 
-【PR】動かない車・車検切れ・低年式の車を手放す方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="1"">下取り0円の車も高価買取いたします！</a>
+【PR】動かない車・車検切れ・低年式の車を手放す方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" rel="nofollow" data-aff-service="carnext" data-aff-program="a8-carnext-haisha" data-aff-placement="article-body" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="1">下取り0円の車も高価買取いたします！</a>
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" alt="">
 
 ## 廃車買取と中古車買取、どちらに寄るか
@@ -104,7 +105,7 @@ Webフォーム（入力は最短20秒〜）または電話（フリーダイヤ
 
 必要書類に不備がないことを確認したうえで、**手続き完了から1〜2週間程度**で指定口座へ買取金額が振り込まれます。振込完了の通知もショートメッセージで届きます。
 
-【PR】まだ走る車・中古車としての査定を申し込みたい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="2"">【中古車買取カーネクスト】</a>
+【PR】まだ走る車・中古車としての査定を申し込みたい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow" data-aff-service="carnext" data-aff-program="a8-carnext-chuko" data-aff-placement="article-body" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="2">【中古車買取カーネクスト】</a>
 <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HVFKY" alt="">
 
 ## 費用がかかる条件／かからない条件
@@ -132,13 +133,13 @@ Webフォーム（入力は最短20秒〜）または電話（フリーダイヤ
 一方で、キャンセル時の手数料には注意が必要です。
 
 - **成約後のキャンセルには手数料がかかる**：金額と条件は申込時に確認が必要です。利用規約（第3章第4条4項）では「申込後に契約解除する場合、契約解除手数料として一律30,000円を負担」と定められている一方、公式の「車買取の流れ」（STEP1注記）では「ご成約後のキャンセルは契約解除手数料（30,000円）を頂戴する場合がある」と記載されており、**公式ページ間で発生時点（「申込後」か「成約後」か）の表現が食い違っています**。そのため、本記事では発生時点を断定せず、申込時に必ず確認することを推奨します。
+- **契約後の減額は原則なし**：公式FAQで「原則として減額はありません。ただし、事前に伝えた内容（ヒアリング内容）と実車の状態に大きな相違があった場合のみ、例外的に価格変更・再査定となることがあります」と確認できました（2026年12月16日確認）。減額の金額算定や上限などの具体的な定めは利用規約では確認できていません。
 
-また、以下の4点は**公式ページでは確認できなかったため、申込時に確認してください**。
+また、以下の3点は**公式ページでは確認できなかったため、申込時に確認してください**。
 
 1. **キャンセル料の正確な発生時点**（「申込後」からかかるのか、「成約後」からかかるのか）
 2. **リサイクル料金が未払いの車**の場合の扱い
-3. **査定額が後から下がる（減額）条件**の有無と範囲
-4. **引取日指定の可否・範囲**（何日先まで指定できるか）
+3. **引取日指定の可否・範囲**（何日先まで指定できるか）
 
 ## 申込前に聞く3点
 
@@ -189,11 +190,11 @@ STEP2の引取りは立ち会いなしでも完了できるため、引き渡し
 
 ## まとめ
 
-カーネクストは、訪問査定なしでWeb（入力最短20秒〜）または電話（8:00〜22:00・年中無休）から査定を申し込み、引取り（レッカー含む）や各種手続きの代行を無料で任せられるサービスです。一方で、契約成立のタイミングやキャンセル料の発生条件、未確認の4項目（キャンセル料の正確な発生時点・リサイクル料金未払い時の扱い・減額条件の有無と範囲・引取日指定の範囲）については、申込・合意の前に必ず確認しておくことが大切です。
+カーネクストは、訪問査定なしでWeb（入力最短20秒〜）または電話（8:00〜22:00・年中無休）から査定を申し込み、引取り（レッカー含む）や各種手続きの代行を無料で任せられるサービスです。契約後の減額は原則ありませんが、契約成立のタイミングやキャンセル料の発生条件、未確認の3項目（キャンセル料の正確な発生時点・リサイクル料金未払い時の扱い・引取日指定の範囲）については、申込・合意の前に必ず確認しておくことが大切です。
 
 ご自身の車の状態にあわせて、以下から詳細を確認・お申し込みください。
 
-- 【PR】動かない車・車検切れ・古い車を廃車として手放す場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+64C3M" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="4"">カーネクスト</a>
+- 【PR】動かない車・車検切れ・古い車を廃車として手放す場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+64C3M" rel="nofollow" data-aff-service="carnext" data-aff-program="a8-carnext-haisha" data-aff-placement="article-body" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="4">カーネクスト</a>
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK83+8LM2HU+32YG+64C3M" alt="">
-- 【PR】まだ走行でき、中古車として査定を申し込む場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HYFLU" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="5"">カーネクスト</a>
+- 【PR】まだ走行でき、中古車として査定を申し込む場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HYFLU" rel="nofollow" data-aff-service="carnext" data-aff-program="a8-carnext-chuko" data-aff-placement="article-body" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="5">カーネクスト</a>
 <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HYFLU" alt="">
