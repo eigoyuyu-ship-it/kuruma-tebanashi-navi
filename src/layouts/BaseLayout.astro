@@ -126,14 +126,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header">
       <div class="inner">
-        <a class="site-name" href="/"><img src="/favicon.svg" alt="" width="32" height="32" />{siteName}</a>
-        <span class="site-tagline">親の車・自分の車を手放す手続きを、確認日つきで整理する台帳</span>
-        <nav class="site-nav">
-          <a href="/tebanashi-saki-hikaku/">手放し先の比較</a>
-          <a href="/tedori-meyasu/">手取り目安</a>
-          <a href="/services/">サービス台帳</a>
-          <a href="/procedures/">手続き台帳</a>
-          <a href="/articles/">記事一覧</a>
+        <a class="site-name" href="/"><img src="/images/icons/logo-mark.svg" alt="" width="34" height="34" />{siteName}</a>
+        <nav class="header-nav">
+          <a class="nav-sub" href="/tebanashi-saki-hikaku/">手放し先の比較</a>
+          <a class="nav-sub" href="/procedures/">手続き台帳</a>
+          <details class="nav-menu">
+            <summary>メニュー</summary>
+            <div class="nav-menu-list">
+              <a href="/tebanashi-saki-hikaku/">手放し先の比較</a>
+              <a href="/tedori-meyasu/">手取り目安</a>
+              <a href="/tools/tedori-simulator/">手取り内訳シミュレーター</a>
+              <a href="/services/">サービス台帳</a>
+              <a href="/procedures/">手続き台帳</a>
+              <a href="/articles/">記事一覧</a>
+              <a href="/about/">運営方針・比較基準</a>
+            </div>
+          </details>
         </nav>
       </div>
     </header>

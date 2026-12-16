@@ -1,10 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PurposeCards from '../components/PurposeCards.astro';
 import { getCollection } from 'astro:content';
+import services from '../data/services.json';
 import procedures from '../data/procedures.json';
-const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+// 数字チップは実数だけを使う：比べる会社＝台帳10社＋台帳未収録の観測済み4社
+// （比較ページの extraRows と同じ範囲）、手続き台帳＝procedures.json の件数、
+// 最終確認日＝台帳の確認日の最大値。
+const compareCount = services.length + 4;
+const lastCheckedRaw = services.reduce((m, r) => (r.checkedDate > m ? r.checkedDate : m), '');
+const [cy, cm, cd] = lastCheckedRaw.split('-').map(Number);
+const lastChecked = `${cy}年${cm}月${cd}日`;
+const fmtDate = (d: Date) => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+const situations = [
+  {
+    icon: '/images/icons/situation-house.svg',
+    name: '親の車をどうするか',
+    desc: '実家の車を譲る・売る・処分する',
+    href: '/articles/meigi-henko-oya-kara-ko/',
+  },
+  {
+    icon: '/images/icons/situation-inheritance.svg',
+    name: '相続した車',
+    desc: '名義変更から売却・廃車までの順番',
+    href: '/articles/sozoku-shita-kuruma/',
+  },
+  {
+    icon: '/images/icons/situation-battery.svg',
+    name: '動かない・車検切れ',
+    desc: '公道を走れない車の手放し方',
+    href: '/articles/ugokanai-shaken-gire/',
+  },
+  {
+    icon: '/images/icons/situation-license.svg',
+    name: '免許返納と車',
+    desc: '返納の手順と自治体の支援制度',
+    href: '/articles/menkyo-henno-shien/',
+  },
+];
+
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -15,50 +54,104 @@ const jsonLd = [{
 }];
 ---
 <BaseLayout title="車の手放し方ナビ" jsonLd={jsonLd}>
-  <h1>親の車・自分の車を手放す手続きを、確認日つき台帳で整理する</h1>
-  <p>車の手放し方ナビは、車を手放すときに必要になる手続きを、国土交通省・国税庁・警察庁・軽自動車検査協会などの一次情報で確認し、確認日つきで整理するサイトです。廃車、名義変更、税金の還付、免許返納は、窓口も順番もバラバラで、順番を間違えると還付を受けられなかったり、その日に手続きできなかったりします。ここでは「台帳で引いて、手順シートで進める」形にします。</p>
-  <p>査定額や買取価格は、車の状態と時期で変わるため断定しません。体験談や査定額の事例も作りません。数字は、公式の計算式や手数料など、裏取りできるものだけを出典つきで示します。</p>
+  <section class="hero">
+    <img class="hero-photo" src="/images/hero-house-car.webp" alt="実家の一軒家の前に停めたセダン" width="1560" height="900" />
+    <div class="hero-band">
+      <h1>親の車・自分の車の、手放し方を比べる</h1>
+      <p class="hero-sub">買取・廃車・名義変更の条件を、公式情報と確認日つきで整理しています</p>
+    </div>
+  </section>
 
-  <h2>まず手続き台帳で引く</h2>
-  <p>手放し方が決まったら、対応する手続きの窓口・必要書類・手数料を台帳で確認してください。普通車は運輸支局、軽自動車は軽自動車検査協会です。</p>
-  <ul>
-    {procedures.slice(0,5).map((r) => (<li><strong>{r.name}</strong>（{r.carType}／窓口：{r.window}／{r.checkedDate}確認）</li>))}
-  </ul>
-  <p><a class="cta-button" href="/procedures/">手続き台帳をすべて見る（{procedures.length}件）</a></p>
-
-  <h2>5つの柱</h2>
-  <ul>
-    <li><strong>廃車手続き</strong>：一時抹消と永久抹消の違い、動かない車・車検切れの車の段取り</li>
-    <li><strong>税金・還付</strong>：自動車税の月割と、重量税還付の同時申請と計算式</li>
-    <li><strong>名義変更・相続</strong>：親から子への譲渡、相続した車を売る前の順番</li>
-    <li><strong>免許返納</strong>：自主返納の手順、運転経歴証明書（返納後5年以内）、自治体の支援制度の調べ方</li>
-    <li><strong>査定・手放し方</strong>：査定前の書類、一括査定の仕組み、輸入車の選択肢、手放す／買い替えの総費用比較</li>
-  </ul>
-
-  <h2>手放し方で入口が変わる</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>手放し方</th><th>最初に行うこと</th><th>まず読む記事</th></tr></thead>
-      <tbody>
-        <tr><th>解体して廃車にする</th><td>引取業者へ引き渡し、解体連絡日を記録する</td><td><a href="/articles/haisha-tetsuzuki-flow/">廃車手続きの全体フロー</a></td></tr>
-        <tr><th>家族に譲る</th><td>車検証の所有者を確認し、名義変更の窓口を決める</td><td><a href="/articles/meigi-henko-oya-kara-ko/">名義変更（親から子へ）</a></td></tr>
-        <tr><th>相続した車をどうするか</th><td>相続人への名義変更を先に行う</td><td><a href="/articles/sozoku-shita-kuruma/">相続した車の手続き</a></td></tr>
-        <tr><th>売る</th><td>車検証・自賠責・リサイクル券を揃える</td><td><a href="/articles/satei-mae-shorui/">査定前に用意する書類</a></td></tr>
-        <tr><th>運転をやめる</th><td>代替の移動手段と支援制度を確認する</td><td><a href="/articles/menkyo-henno-shien/">免許返納と支援制度</a></td></tr>
-      </tbody>
-    </table>
+  <div class="num-chips">
+    <div class="num-chip"><span class="n">{compareCount}社</span><span class="l">比べる会社</span></div>
+    <div class="num-chip"><span class="n">{procedures.length}件</span><span class="l">手続き台帳</span></div>
+    <div class="num-chip"><span class="n small">{cm}月{cd}日</span><span class="l">最終確認（{cy}年）</span></div>
   </div>
 
+  <p class="eyebrow">By Situation</p>
+  <h2>状況から手放し方を選ぶ</h2>
+  <div class="situation-grid">
+    {situations.map((s) => (
+      <a class="situation-card" href={s.href}>
+        <img src={s.icon} alt="" width="42" height="42" />
+        <span class="sc-name">{s.name}</span>
+        <span class="sc-desc">{s.desc}</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="cta-stack">
+    <a class="btn btn-blue" href="/tebanashi-saki-hikaku/">手放し先を比べる</a>
+    <a class="btn btn-green-outline" href="/tools/tedori-simulator/">手取りの目安を計算する</a>
+  </div>
+
+  <p class="eyebrow">Compare</p>
+  <h2>手放し先の比較</h2>
+  <p><strong>手放し先は、連絡が来る相手の数とキャンセル費用で選ぶのが先です。</strong>「一括査定」と名乗っていても、連絡が来る相手は1社だけのものから最大30社まで差があります。査定額や買取価格は車の状態と時期で変わるため、このサイトでは断定しません。数字は、公式の計算式や手数料など、裏取りできるものだけを出典つきで示します。</p>
+  <p>目的別に、条件が確認できた会社だけを載せています。並びは目的の順で、会社間の順位ではありません。</p>
+  <PurposeCards placement="top-purpose" page="/" />
+  <p><a href="/tebanashi-saki-hikaku/">手放し先の比較（比べる表と各社の条件）</a></p>
+
+  <p class="eyebrow">Procedure</p>
+  <h2>廃車手続きの流れ</h2>
+  <p><strong>廃車は、窓口と順番を間違えると還付を受けられなくなります。</strong>普通車の窓口は運輸支局、軽自動車は軽自動車検査協会です。解体して廃車にする場合の流れは次のとおりです。</p>
+  <img class="chapter-img" src="/images/chapter-towtruck.webp" alt="積載車（レッカー車）に車を載せた様子" width="1560" height="700" loading="lazy" />
+  <ol class="steps-v">
+    <li><span class="step-title">引取業者へ車を引き渡す</span><p>解体連絡日を記録しておきます。後の手続きの日付の基準になります。</p></li>
+    <li><span class="step-title">運輸支局で永久抹消登録をする</span><p>普通車は運輸支局、軽自動車は軽自動車検査協会が窓口です。</p></li>
+    <li><span class="step-title">重量税の還付を同時に申請する</span><p>還付申請は抹消登録と同時が原則で、後から単独では申請できません。</p></li>
+    <li><span class="step-title">自賠責保険の解約を申し出る</span><p>返戻金は保険会社の解約保険料表で決まります。</p></li>
+    <li><span class="step-title">自動車税の還付を待つ</span><p>還付先は4月1日時点の所有者です。抹消した月の翌月分から戻ります。</p></li>
+  </ol>
+  <p><a class="btn btn-green" href="/procedures/">手続き台帳をすべて見る（{procedures.length}件）</a></p>
+
+  <p class="eyebrow">Money</p>
+  <h2>手取りの目安</h2>
+  <p><strong>手放したときに戻るお金は、計算で決まる分と、査定で決まる分に分かれます。</strong>下は、車検の残りが8か月ある普通車を解体・永久抹消した場合の計算例です。前提と計算式は手取り目安のページにあります。</p>
+  <div class="refund-bars">
+    <div class="refund-row">
+      <div class="rb-head"><span>自動車税の還付</span><span class="rb-amount">15,000円</span></div>
+      <div class="rb-track"><div class="rb-fill" style="width:100%"></div></div>
+    </div>
+    <div class="refund-row">
+      <div class="rb-head"><span>自動車重量税の還付</span><span class="rb-amount">8,200円</span></div>
+      <div class="rb-track"><div class="rb-fill" style="width:55%"></div></div>
+    </div>
+    <div class="refund-row">
+      <div class="rb-head"><span>自賠責保険の返戻金（目安）</span><span class="rb-amount">約5,883円</span></div>
+      <div class="rb-track"><div class="rb-fill orange" style="width:39%"></div></div>
+    </div>
+  </div>
+  <p class="source-line">計算例の前提：排気量1.5L超2.0L以下・車両重量1.0t超1.5t以下、10月に抹消登録。制度上の還付額の合計は23,200円（受け取る人は契約で決まります）。</p>
+  <div class="cta-stack">
+    <a class="btn btn-green-outline" href="/tools/tedori-simulator/">自分の車の数字で計算する</a>
+  </div>
+  <p><a href="/tedori-meyasu/">状態別の手取り目安（計算例と前提）</a></p>
+
+  <p class="eyebrow">Articles</p>
   <h2>新しい記事</h2>
   {articles.length === 0 ? (<p>記事は準備中です。</p>) : (
-    <ul class="card-list">
+    <ul class="post-list">
       {articles.map((a) => (
-        <li class="card">
-          <span class="pillar-badge">{a.data.pillar}</span>
-          <a href={`/articles/${a.id}/`}>{a.data.title}</a>
-          <p>{a.data.description}</p>
+        <li class="post-card">
+          {a.data.eyecatch && <img src={a.data.eyecatch} alt="" width="1200" height="630" loading="lazy" />}
+          <div class="post-card-body">
+            <div class="post-meta"><span class="chip">{a.data.pillar}</span><span class="post-date">確認日：{fmtDate(a.data.checkedDate)}</span></div>
+            <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+            <p>{a.data.description}</p>
+          </div>
         </li>
       ))}
     </ul>
   )}
+  <p><a href="/articles/">記事一覧をすべて見る</a></p>
+
+  <p class="eyebrow">Policy</p>
+  <h2>このサイトの方針</h2>
+  <ul>
+    <li>手続きと各社の条件は、官公庁と各社の公式ページ・利用規約で確認し、確認日と出典を明記します</li>
+    <li>確認できない条件は「確認中」と書き、推測で埋めません。体験談や査定額の事例は作りません</li>
+    <li>広告（アフィリエイトリンク）を含むページにはPR表記を付けます。広告の有無で比較の内容は変えません</li>
+  </ul>
+  <p><a href="/about/">運営者情報・編集方針・比較基準・広告方針</a></p>
 </BaseLayout>

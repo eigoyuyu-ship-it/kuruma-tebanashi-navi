@@ -1,0 +1,99 @@
+---
+import services from '../data/services.json';
+
+// 目的別カード（比較LABO型）。載せるのは条件が確認できた会社の事実だけ。
+// 順位・王冠・星は付けない。公式サイトへの広告リンクは、条件の確認が済んだ
+// 提携先（現時点ではカーネクスト）だけに置く（第6弾の掲載規則と同じ）。
+// affiliate_click 計測用に data 属性を付け、placement は設置ページから渡す。
+interface Props {
+  placement: string;
+  page: string;
+}
+const { placement, page } = Astro.props;
+const carnext = services.find((s) => s.slug === 'carnext');
+const aff = (programId: string) =>
+  carnext?.affiliate.find((a) => a.programId === programId);
+const chuko = aff('a8-carnext-chuko');
+const haisha = aff('a8-carnext-haisha');
+
+type Card = {
+  tab: string;
+  color: string;
+  name: string;
+  num: string;
+  text: string;
+  official?: { url: string; pixel: string; programId?: string };
+  detailHref: string;
+  detailLabel: string;
+};
+const cards: Card[] = [
+  {
+    tab: '電話を少なく',
+    color: 'pc-green',
+    name: 'カーネクスト',
+    num: '1社',
+    text: '連絡が来るのはカーネクスト1社だけです。一括査定のように何社からも電話が来ることはありません。ただし、金額への合意は電話で行います。',
+    official: chuko,
+    detailHref: '/services/carnext/',
+    detailLabel: 'くわしく見る',
+  },
+  {
+    tab: '動かない車',
+    color: 'pc-blue',
+    name: 'カーネクスト（廃車買取）',
+    num: '0円',
+    text: '引取り・レッカー・解体・手続き代行はいずれも無料です（公式確認。一部離島を除く）。動かない車・車検切れの車も対象です。',
+    official: haisha,
+    detailHref: '/services/carnext/',
+    detailLabel: 'くわしく見る',
+  },
+  {
+    tab: '減額が心配',
+    color: 'pc-orange',
+    name: 'カーネクスト',
+    num: '原則なし',
+    text: '契約後の減額は原則ありません。事前に伝えた内容と実車の状態に大きな相違があった場合だけ、例外的に価格変更・再査定になることがあります。',
+    official: chuko,
+    detailHref: '/services/carnext/',
+    detailLabel: 'くわしく見る',
+  },
+  {
+    tab: 'たくさんの会社で比べたい',
+    color: 'pc-purple',
+    name: 'カーセンサー車買取',
+    num: '最大30社',
+    text: '一括査定では最大30社へ査定を依頼できます。電話が1社だけのオークション型プランもあります。キャンセル条件は確認中のため、比べる表で確認してください。',
+    detailHref: '/tebanashi-saki-hikaku/',
+    detailLabel: '比べる表を見る',
+  },
+];
+---
+
+<div class="purpose-grid">
+  {cards.map((c, i) => (
+    <article class={`purpose-card ${c.color}`}>
+      <div class="purpose-tab">{c.tab}</div>
+      <div class="purpose-body">
+        <span class="purpose-name">{c.name}</span>
+        <div class="purpose-num">{c.num}</div>
+        <p>{c.text}</p>
+        <div class="purpose-links">
+          {c.official && (
+            <a
+              class="btn btn-blue btn-sm"
+              href={c.official.url}
+              rel="nofollow"
+              data-aff-service="carnext"
+              data-aff-program={c.official.programId}
+              data-aff-placement={placement}
+              data-aff-page={page}
+              data-aff-position={i + 1}
+            >公式サイトで見る</a>
+          )}
+          <a class="detail-link" href={c.detailHref}>{c.detailLabel}</a>
+        </div>
+        {c.official && <img border="0" width="1" height="1" src={c.official.pixel} alt="" />}
+      </div>
+    </article>
+  ))}
+</div>

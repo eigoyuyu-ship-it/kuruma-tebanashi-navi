@@ -18,6 +18,7 @@ const jsonLd = [{
 ---
 <BaseLayout title="状態別の手取り目安｜制度上の還付額と、査定で決まる部分を分けて見る" description="車を手放したときに戻るお金は、計算で出せる「制度上の還付額」（自動車税・自動車重量税の還付）と、査定でしか決まらない「車両価値」に分かれます。状態別に、制度上の還付額がいくらになるかを一次情報ベースの計算例で示します。車種別の相場額は出しません。" jsonLd={jsonLd}>
 <h1>状態別の手取り目安｜制度上の還付額と、査定で決まる部分を分けて見る</h1>
+<img class="chapter-img" src="/images/chapter-calculator.webp" alt="電卓とノートを置いた机" width="1560" height="700" />
 <div class="summary-box">
 <h2>結論（先に要点）</h2>
 <ul>
@@ -82,7 +83,7 @@ const jsonLd = [{
 <tbody>
 <tr><td rowspan="2"><strong>制度上の還付額</strong></td><td>自動車税の還付</td><td>36,000円 −（36,000円 × 7か月 ÷ 12 = 21,000円）</td><td>15,000円</td></tr>
 <tr><td>自動車重量税の還付</td><td>24,600円 × 残り8か月 ÷ 24か月（永久抹消と同時申請した場合）</td><td>8,200円</td></tr>
-<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td><strong>23,200円</strong></td></tr>
+<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td class="amount-key">23,200円</td></tr>
 <tr><td>単純月割りの目安</td><td>自賠責保険の返戻金</td><td>17,650円 × 残り8か月 ÷ 24か月（単純月割りで計算した目安。実際の額は解約保険料表で決まります）</td><td>約5,883円（目安）</td></tr>
 <tr><td>査定で決まる部分</td><td>車両の価値</td><td>不動車でも部品・資源としての価値が付く場合がある。金額は査定で決まるため、ここでは出さない</td><td>査定による</td></tr>
 </tbody>
@@ -101,7 +102,7 @@ const jsonLd = [{
 <tbody>
 <tr><td><strong>制度上の還付額</strong></td><td>自動車税の還付</td><td>36,000円 −（36,000円 × 7か月 ÷ 12 = 21,000円）。車検切れでも、抹消登録をすれば還付は発生する</td><td>15,000円</td></tr>
 <tr><td><strong>制度上の還付額</strong></td><td>自動車重量税の還付</td><td>車検の残存期間がないため対象外</td><td>0円</td></tr>
-<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td><strong>15,000円</strong></td></tr>
+<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td class="amount-key">15,000円</td></tr>
 <tr><td>単純月割りの目安</td><td>自賠責保険の返戻金</td><td>保険期間が満了しているため対象外</td><td>0円</td></tr>
 <tr><td>査定で決まる部分</td><td>車両の価値</td><td>車検切れでも買取の対象になる場合がある。金額は査定で決まる</td><td>査定による</td></tr>
 </tbody>
@@ -136,7 +137,7 @@ const jsonLd = [{
 <tbody>
 <tr><td rowspan="2"><strong>制度上の還付額</strong></td><td>自動車税の還付</td><td>36,000円 −（36,000円 × 3か月 ÷ 12 = 9,000円）</td><td>27,000円</td></tr>
 <tr><td>自動車重量税の還付</td><td>24,600円 × 残り20か月 ÷ 24か月（永久抹消と同時申請した場合）</td><td>20,500円</td></tr>
-<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td><strong>47,500円</strong></td></tr>
+<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td class="amount-key">47,500円</td></tr>
 <tr><td>単純月割りの目安</td><td>自賠責保険の返戻金</td><td>17,650円 × 残り20か月 ÷ 24か月（単純月割りで計算した目安。実際の額は解約保険料表で決まります）</td><td>約14,708円（目安）</td></tr>
 <tr><td>査定で決まる部分</td><td>車両の価値</td><td>事故車でも部品・資源としての価値が付く場合がある。金額は査定で決まる</td><td>査定による</td></tr>
 </tbody>
@@ -155,7 +156,7 @@ const jsonLd = [{
 <tbody>
 <tr><td><strong>制度上の還付額</strong></td><td>軽自動車税の還付</td><td>軽自動車税には月割還付の制度がない（代わりに、翌年度に課税されないよう「税止め」の確認が必要）</td><td>0円</td></tr>
 <tr><td><strong>制度上の還付額</strong></td><td>自動車重量税の還付</td><td>6,600円 × 残り8か月 ÷ 24か月（解体返納の手続きと同時に還付申請した場合）</td><td>2,200円</td></tr>
-<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td><strong>2,200円</strong></td></tr>
+<tr><td colspan="3"><strong>制度上の還付額の合計（受け取る人は契約で決まります）</strong></td><td class="amount-key">2,200円</td></tr>
 <tr><td>単純月割りの目安</td><td>自賠責保険の返戻金</td><td>17,540円 × 残り8か月 ÷ 24か月（単純月割りで計算した目安。実際の額は解約保険料表で決まります）</td><td>約5,846円（目安）</td></tr>
 </tbody>
 </table>
