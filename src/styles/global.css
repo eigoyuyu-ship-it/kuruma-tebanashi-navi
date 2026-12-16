@@ -66,7 +66,10 @@ a { color: var(--accent); }
   line-height: 1.5;
 }
 /* Nav links are buttons: filled, rounded, at least 44px tall. */
-.site-nav { margin-left: auto; display: flex; gap: 10px; font-size: 0.95rem; flex-shrink: 0; }
+/* flex-shrink must stay enabled and min-width 0: with flex-shrink: 0 the nav
+   box keeps its max-content width (569px) inside the wrapping header flex,
+   so its own flex-wrap never engages and the last links overflow the screen. */
+.site-nav { margin-left: auto; display: flex; gap: 10px; font-size: 0.95rem; flex: 0 1 auto; min-width: 0; max-width: 100%; }
 .site-nav a {
   display: inline-flex;
   align-items: center;
@@ -112,7 +115,7 @@ a:focus-visible, button:focus-visible {
   border-top: 1px solid var(--line);
   background: var(--paper);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 .site-footer .inner { padding-top: 18px; padding-bottom: 24px; }
 
@@ -133,7 +136,7 @@ h3 { font-size: 1.12rem; margin: 28px 0 8px; }
   color: var(--accent);
   border-radius: 999px;
   padding: 1px 12px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   margin-right: 8px;
 }
@@ -144,13 +147,13 @@ h3 { font-size: 1.12rem; margin: 28px 0 8px; }
   background: #fffdf5;
   border-radius: 8px;
   padding: 10px 16px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--muted);
   margin: 0 0 24px;
 }
 
 /* Breadcrumb (matches the BreadcrumbList JSON-LD). */
-.breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+.breadcrumb { font-size: 0.875rem; color: var(--muted); margin-bottom: 14px; }
 .breadcrumb a { color: var(--muted); }
 
 /* Conclusion box at the top of the article: conclusion and key figures
@@ -381,7 +384,7 @@ img { max-width: 100%; }
 /* Box v1 additions (2026-12-16): comparison page + service ledger.
    Wide tables are first narrowed to a few columns per table, then scroll
    horizontally with a visible note (standard v3 smartphone rule). */
-.scroll-note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.scroll-note { font-size: 0.875rem; color: var(--muted); margin: 8px 0 0; }
 .site-nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
 @media (max-width: 640px) {
   .site-nav { margin-left: 0; justify-content: flex-start; }
