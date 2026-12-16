@@ -116,6 +116,11 @@ const allRows: Row[] = [...fromLedger, ...extraRows];
 const mainRows: Row[] = [...allRows.filter((r) => filledCount(r) >= 5).sort(byRule), selfRow];
 const pendingRows: Row[] = allRows.filter((r) => filledCount(r) < 5).sort(byRule);
 const checkedDate = '2026-12-16';
+// 申し込む（PR）のリンク一覧。affiliate_click 計測用に、会社スラッグと
+// このブロック内での並び位置（1始まり）を data 属性でアンカーに付ける。
+const ctaLinks = services.flatMap((s) =>
+  s.affiliate.map((a) => ({ ...a, slug: s.slug })),
+);
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -210,9 +215,9 @@ const jsonLd = [{
 
 <h2>申し込む（広告提携先（PR））</h2>
 <p>動かない車・車検切れ・低年式の車は廃車買取、まだ走る車は中古車買取、電話の相手を1社に絞りたい場合はオークション型が入口になります。いずれも、金額を聞いたその場で承諾せず、キャンセル条件を確認してから進めてください。</p>
-{services.flatMap((s) => s.affiliate.map((a) => (
-<p><a href={a.url} rel="nofollow">{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
-)))}
+{ctaLinks.map((a, i) => (
+<p><a href={a.url} rel="nofollow" data-aff-service={a.slug} data-aff-page="/tebanashi-saki-hikaku/" data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
+))}
 <p>カーネクストの申込の流れと注意点は<a href="/articles/carnext-satei-flow/">カーネクストの査定申込の流れと注意点</a>に整理しています。一括査定の仕組み自体は<a href="/articles/ikkatsu-satei-shikumi/">一括査定の仕組みと、申込後に起きること</a>を見てください。</p>
 
 <section class="sources">

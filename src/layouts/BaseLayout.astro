@@ -1,5 +1,19 @@
 ---
 import '../styles/global.css';
+import services from '../data/services.json';
+
+// Fallback map for affiliate_click measurement: raw-HTML links inside
+// Markdown articles lose their HTML attributes during Markdown processing,
+// so those clicks are identified by the A8 program code (3rd segment of
+// the a8mat parameter) instead of data attributes.
+const affProgramMap: Record<string, string> = {};
+for (const s of services) {
+  for (const a of s.affiliate) {
+    const m = /a8mat=([^&"]+)/.exec(a.url);
+    const seg = m?.[1].split('+')[2];
+    if (seg) affProgramMap[seg] = s.slug;
+  }
+}
 
 interface Props {
   title: string;
@@ -9,9 +23,12 @@ interface Props {
   // Structured data objects (JSON-LD). Each entry is rendered as its own
   // <script type="application/ld+json"> tag in <head>.
   jsonLd?: Record<string, unknown>[];
+  // When true, emit <meta name="robots" content="noindex">. Used for
+  // service-ledger pages whose conditions are not yet confirmed.
+  noindex?: boolean;
 }
 
-const { title, description, ogImage, jsonLd = [] } = Astro.props;
+const { title, description, ogImage, jsonLd = [], noindex = false } = Astro.props;
 const siteName = '車の手放し方ナビ';
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -23,6 +40,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
@@ -43,6 +61,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       }
       gtag('js', new Date());
       gtag('config', 'G-42PPYJZJGZ');
+    </script>
+    <!-- Affiliate link clicks -> GA4 custom event "affiliate_click".
+         Anchors opt in with data-aff-service / data-aff-page /
+         data-aff-position attributes (comparison page, service pages).
+         Raw-HTML links inside Markdown articles lose their attributes
+         in Markdown processing, so they fall back to identification by
+         the A8 program code in the URL (affProgramMap). -->
+    <script is:inline define:vars={{ affProgramMap }}>
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest || typeof gtag !== 'function') return;
+        var a = t.closest('a[data-aff-service]');
+        if (a) {
+          var pos = parseInt(a.getAttribute('data-aff-position') || '', 10);
+          gtag('event', 'affiliate_click', {
+            service: a.getAttribute('data-aff-service'),
+            page: a.getAttribute('data-aff-page') || window.location.pathname,
+            position: isNaN(pos) ? undefined : pos,
+            link_url: a.href,
+            transport_type: 'beacon',
+          });
+          return;
+        }
+        var link = t.closest('a[href*="a8.net"]');
+        if (!link) return;
+        var m = /a8mat=[^+&]*\+[^+&]*\+([^&+]+)/.exec(link.href);
+        var service = m ? affProgramMap[m[1]] : undefined;
+        if (!service) return;
+        var links = document.querySelectorAll('a[href*="a8.net"]');
+        var idx = Array.prototype.indexOf.call(links, link);
+        gtag('event', 'affiliate_click', {
+          service: service,
+          page: window.location.pathname,
+          position: idx >= 0 ? idx + 1 : undefined,
+          link_url: link.href,
+          transport_type: 'beacon',
+        });
+      });
     </script>
     {
       jsonLd.map((data) => (

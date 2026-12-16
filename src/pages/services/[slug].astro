@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import services from '../../data/services.json';
+import { isConfirmedService } from '../../lib/serviceStatus.mjs';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
 const { service: s } = Astro.props;
+// 条件6項目中5項目以上を確認できていない会社の個別ページは、確認が
+// そろうまで noindex にし、サイトマップからも外す（astro.config.mjs）。
+const noindex = !isConfirmedService(s);
 const hasAffiliate = s.affiliate && s.affiliate.length > 0;
 const specRows: [string, string][] = [
   ['種別', s.type],
@@ -29,7 +33,7 @@ const jsonLd = [{
   description: `${s.name}の申込経路、連絡が来る相手の数、減額・キャンセル・入金・還付金の条件を公式情報で確認して整理した台帳ページ。確認日：${s.checkedDate}。`,
 }];
 ---
-<BaseLayout title={`${s.name}の条件｜買取サービス台帳`} description={`${s.name}（${s.type}）の申込経路、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、相続対応を、公式情報の確認日・出典つきで整理。確認できない条件は「確認中」と明記します。`} jsonLd={jsonLd}>
+<BaseLayout title={`${s.name}の条件｜買取サービス台帳`} description={`${s.name}（${s.type}）の申込経路、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、相続対応を、公式情報の確認日・出典つきで整理。確認できない条件は「確認中」と明記します。`} jsonLd={jsonLd} noindex={noindex}>
   <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/services/">買取サービス台帳</a> ＞ {s.name}</p>
   {hasAffiliate && (
     <p class="pr-disclosure">
@@ -61,8 +65,8 @@ const jsonLd = [{
   {hasAffiliate && (
     <>
       <h2>申込先</h2>
-      {s.affiliate.map((a) => (
-        <p><a href={a.url} rel="nofollow">{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
+      {s.affiliate.map((a, i) => (
+        <p><a href={a.url} rel="nofollow" data-aff-service={s.slug} data-aff-page={`/services/${s.slug}/`} data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
       ))}
     </>
   )}

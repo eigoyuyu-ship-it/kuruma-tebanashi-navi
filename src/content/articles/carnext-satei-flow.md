@@ -56,7 +56,7 @@ sheetBring:
 
 「カーネクストに申し込もうと考えているけれど、手続きの具体的な流れや、あとから費用を請求される条件がないか不安」という方向けに、カーネクスト公式の「車買取の流れ」「利用規約」「公式案内ページ」の一次情報をもとに、申込から入金までの手順と注意点を整理しました。
 
-【PR】動かない車・車検切れ・低年式の車を手放す方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" rel="nofollow">下取り0円の車も高価買取いたします！</a>
+【PR】動かない車・車検切れ・低年式の車を手放す方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="1"">下取り0円の車も高価買取いたします！</a>
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" alt="">
 
 ## 廃車買取と中古車買取、どちらに寄るか
@@ -104,7 +104,7 @@ Webフォーム（入力は最短20秒〜）または電話（フリーダイヤ
 
 必要書類に不備がないことを確認したうえで、**手続き完了から1〜2週間程度**で指定口座へ買取金額が振り込まれます。振込完了の通知もショートメッセージで届きます。
 
-【PR】まだ走る車・中古車としての査定を申し込みたい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow">【中古車買取カーネクスト】</a>
+【PR】まだ走る車・中古車としての査定を申し込みたい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="2"">【中古車買取カーネクスト】</a>
 <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HVFKY" alt="">
 
 ## 費用がかかる条件／かからない条件
@@ -185,7 +185,7 @@ STEP2の引取りは立ち会いなしでも完了できるため、引き渡し
 
 カーネクスト以外の手放し先も含めて、連絡が来る相手の数・キャンセル費用・入金の起算日を横に比べたいときは、[手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる](/tebanashi-saki-hikaku/)を確認してください。カーネクストを含む各社の条件と出典は、[買取サービス台帳（確認日・出典つき）](/services/)に整理しています。
 
-【PR】別の売却サービスと仕組みを比べて検討したい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" rel="nofollow">1回の査定で最大8000店が金額提示！【ユーカーパック】</a>
+【PR】別の売却サービスと仕組みを比べて検討したい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" rel="nofollow data-aff-service="ucarpac" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="3"">1回の査定で最大8000店が金額提示！【ユーカーパック】</a>
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" alt="">
 
 ## まとめ
@@ -194,7 +194,7 @@ STEP2の引取りは立ち会いなしでも完了できるため、引き渡し
 
 ご自身の車の状態にあわせて、以下から詳細を確認・お申し込みください。
 
-- 【PR】動かない車・車検切れ・古い車を廃車として手放す場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+64C3M" rel="nofollow">カーネクスト</a>
+- 【PR】動かない車・車検切れ・古い車を廃車として手放す場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+64C3M" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="4"">カーネクスト</a>
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK83+8LM2HU+32YG+64C3M" alt="">
-- 【PR】まだ走行でき、中古車として査定を申し込む場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HYFLU" rel="nofollow">カーネクスト</a>
+- 【PR】まだ走行でき、中古車として査定を申し込む場合：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HYFLU" rel="nofollow data-aff-service="carnext" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="5"">カーネクスト</a>
 <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HYFLU" alt="">
