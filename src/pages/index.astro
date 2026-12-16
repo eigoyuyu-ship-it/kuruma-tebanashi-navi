@@ -8,10 +8,10 @@ import procedures from '../data/procedures.json';
 const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 6);
-// 数字チップは実数だけを使う：比べる会社＝台帳10社＋台帳未収録の観測済み4社
-// （比較ページの extraRows と同じ範囲）、手続き台帳＝procedures.json の件数、
+// 数字チップは実数だけを使う：比べる会社＝台帳（services.json）の全社数
+// （第17弾で全14社を台帳へ収録）、手続き台帳＝procedures.json の件数、
 // 最終確認日＝台帳の確認日の最大値。
-const compareCount = services.length + 4;
+const compareCount = services.length;
 const lastCheckedRaw = services.reduce((m, r) => (r.checkedDate > m ? r.checkedDate : m), '');
 const [cy, cm, cd] = lastCheckedRaw.split('-').map(Number);
 const lastChecked = `${cy}年${cm}月${cd}日`;

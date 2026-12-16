@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PurposeCards from '../../components/PurposeCards.astro';
 import LeadText from '../../components/LeadText.astro';
+import AffiliateButtons, { type AffLink } from '../../components/AffiliateButtons.astro';
 import services from '../../data/services.json';
 import {
   confirmedCount,
@@ -10,7 +11,8 @@ import {
 } from '../../lib/serviceStatus.mjs';
 
 // 比較表の行は、一次確認済みの範囲（各社公式LP・利用規約・公式案内の観測）だけで作る。
-// 台帳（services.json）の10社はそこから読み、台帳未収録の観測済み4社は下に足す。
+// 全14社を台帳（services.json）から読む（第17弾で、直書きだったガリバー・廃車ラボ・
+// カーセンサー・チョージンも台帳へ収録し、各社ページと表示文を一本化した）。
 // 条件が確認できないセルは「確認中」と明記し、推測値は入れない。
 // 掲載の規則（/about の比較基準と一致させること）：
 // - 比べるのは種別＋条件6項目（連絡の数／申込経路／減額条件／キャンセル／入金の起算日／還付金の受取人）。
@@ -27,6 +29,13 @@ import {
 type Row = {
   name: string;
   slug?: string;
+  // affiliate_click 計測の service キー（各社ページがある会社は slug と同じ。
+  // 台帳未収録の会社も、コード取得後にそのまま使えるよう行ごとに持つ）。
+  affId: string;
+  // 公式ボタン（広告リンク）。置けるのは「提携済みでコードがあり、条件確認が
+  // 済んだ会社」だけ。承認待ち・コード未取得の会社は空配列にし、揃った時点で
+  // ここへ足すだけで各社カードと基準2・3のカードにボタンが差し込まれる。
+  affiliate: AffLink[];
   type: string;
   yomi: string;
   contacts: string;
@@ -43,6 +52,10 @@ const st = (status: string) => ({ status });
 const fromLedger: Row[] = services.map((s) => ({
   name: s.name,
   slug: s.slug,
+  affId: s.slug,
+  // 公式ボタンを置くのは「提携済みでコードがあり、条件確認が済んだ会社」だけ。
+  // 未確認の会社は affiliate が台帳にあっても行へ渡さない（第16弾・第17弾で共通）。
+  affiliate: isConfirmedService(s) ? s.affiliate : [],
   type: s.type,
   yomi: s.yomi,
   contacts: s.contacts,
@@ -53,58 +66,10 @@ const fromLedger: Row[] = services.map((s) => ({
   refundRecipient: refundRecipientFor(s),
   itemStatus: s.itemStatus,
 }));
-const extraRows: Row[] = [
-  {
-    name: '車買取のチョージン',
-    type: '一括査定（紹介型）',
-    yomi: 'ちょーじん',
-    contacts: '1社のみ（最高額の提携店1社だけを紹介）',
-    route: '電話必須（金額提示は電話。申込はWebフォーム約20秒）',
-    reduction: '確認中',
-    cancel: '成約後の契約解除手数料30,000円がかかる場合あり（契約前のキャンセルは無料）',
-    payment: '必要書類を不備なく預けてから1週間以内に振込',
-    refundRecipient: '記載なし',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('confirmed'), payment: st('confirmed'), refundRecipient: st('no-description') },
-  },
-  {
-    name: '廃車ラボ',
-    type: '廃車買取',
-    yomi: 'はいしゃらぼ',
-    contacts: '1社（相談窓口が直接対応）',
-    route: '電話・メール・LINE中心',
-    reduction: '事前に提示した金額から、年式相応の傷や劣化を理由に細かく交渉することはない（公式トップ）。ただし申告されていない大きな不具合・大きな事故修復歴がある場合は、内容を確認されることがある',
-    cancel: '原則無料（公式FAQ）',
-    payment: '引き取り日から2営業日以内を予定（公式「廃車の流れ」）',
-    refundRecipient: '記載なし（還付金込みで判定する案内あり）',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('confirmed'), cancel: st('confirmed'), payment: st('confirmed'), refundRecipient: st('no-description') },
-  },
-  {
-    name: 'カーセンサー車買取',
-    type: '一括査定／オークション型',
-    yomi: 'かーせんさー',
-    contacts: '一括査定は最大30社／オークションは電話1社のみ（2つのプランから選べる）',
-    route: 'Web（個人情報なしで使える相場シミュレーションあり）',
-    reduction: '公式に記載なし',
-    cancel: '契約後は基本的にキャンセルできない。解約すると違約金を請求される可能性がある（公式FAQ。金額・期間の定めは記載なし）',
-    payment: '公式に記載なし',
-    refundRecipient: '別途の還付はなく、未経過分は査定額に織り込まれて買取される（公式FAQ）',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('no-description'), cancel: st('confirmed'), payment: st('no-description'), refundRecipient: st('confirmed') },
-  },
-  {
-    name: 'ガリバー',
-    type: '買取（店舗・出張査定）',
-    yomi: 'がりばー',
-    contacts: '1社（店舗査定／出張査定）',
-    route: 'Web申込→電話連絡→店舗／出張査定',
-    reduction: '契約後に買取金額を不当に減額することは一切ない（公式FAQ）。ただし引き渡しまでの間の車両状態の著しい変化（事故・破損・冠水等）や、故意の不申告・虚偽申告があった場合は、契約条項に則り再契約をお願いする場合がある',
-    cancel: '契約済みでも未入庫なら無償でキャンセルできる（契約解除の書面の取り交わしが必要）。入庫後は契約書面の約款によりキャンセル可否が分かれ、違約金を請求される場合がある。違約金の金額・率は公式サイトに記載なし',
-    payment: '売却車両と書類を預かってから最短3〜4営業日以内に振込',
-    refundRecipient: '自賠責保険料・自動車税の未経過相当額は買取価格に含めて提示される（公式FAQ）。自動車重量税の扱いは公式に記載なし',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('confirmed'), cancel: st('confirmed'), payment: st('confirmed'), refundRecipient: st('confirmed') },
-  },
-];
 const selfRow: Row = {
   name: '自分で抹消手続きをする（広告ではありません）',
+  affId: 'self',
+  affiliate: [],
   type: '自分で手続き',
   yomi: 'じぶん',
   contacts: 'なし（自分で窓口へ）',
@@ -126,7 +91,7 @@ const typeRank = (t: string) =>
   t.includes('一括査定') ? 4 : 5;
 const byRule = (a: Row, b: Row) =>
   typeRank(a.type) - typeRank(b.type) || a.yomi.localeCompare(b.yomi, 'ja');
-const allRows: Row[] = [...fromLedger, ...extraRows];
+const allRows: Row[] = fromLedger;
 const mainRows: Row[] = [...allRows.filter(isMainRow).sort(byRule), selfRow];
 const pendingRows: Row[] = allRows.filter((r) => !isMainRow(r)).sort(byRule);
 // 各社カードは五十音順に全社＋最後に「自分で抹消」。
@@ -136,13 +101,11 @@ const [cy, cm, cd] = checkedDate.split('-').map(Number);
 const checkedDateJp = `${cy}年${cm}月${cd}日`;
 // 未確認（未調査）の項目セルは黄色で示す。
 const warn = (r: Row, key: string) => (r.itemStatus[key]?.status === 'unresearched' ? 'cell-warn' : undefined);
-// 申し込む（PR）のリンク。広告リンクを置くのは、条件の確認が済んだ会社
-// （メイン表の条件を満たす会社）だけ。それ以外の提携先は、条件が確認できる
-// まで直接申込できるリンクを置かない。affiliate_click 計測用に、会社スラッグ、
-// プログラムID、設置場所、このブロック内での並び位置（1始まり）を data 属性で付ける。
-const ctaLinks = services
-  .filter((s) => isConfirmedService(s))
-  .flatMap((s) => s.affiliate.map((a) => ({ ...a, slug: s.slug })));
+// 申し込む（PR）のリンクは各行の affiliate に持つ（上の Row 定義のコメント参照）。
+// 描画は AffiliateButtons 部品に一本化し、affiliate_click 計測の data 属性
+// （会社・プログラムID・設置場所・ページ・並び位置）は部品側で付ける。
+// 設置場所は表示箇所ごとに分ける：各社カード＝comparison-spec、
+// 基準2のカード＝comparison-kijun2、基準3のカード＝comparison-kijun3。
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -223,6 +186,7 @@ const jsonLd = [{
       <div class="spec-item"><dt>契約後の減額条件</dt><dd class={warn(r, 'reduction')}><LeadText text={r.reduction} /></dd></div>
       <div class="spec-item"><dt>キャンセル期間と費用</dt><dd class={warn(r, 'cancel')}><LeadText text={r.cancel} /></dd></div>
     </dl>
+    <AffiliateButtons links={r.affiliate} service={r.affId} placement="comparison-kijun2" page="/tebanashi-saki-hikaku/" />
   </article>
 ))}
 </div>
@@ -256,6 +220,7 @@ const jsonLd = [{
       <div class="spec-item"><dt>入金の起算日</dt><dd class={warn(r, 'payment')}><LeadText text={r.payment} /></dd></div>
       <div class="spec-item"><dt>還付金（重量税・自賠責）の受取人は誰か</dt><dd class={warn(r, 'refundRecipient')}><LeadText text={r.refundRecipient} /></dd></div>
     </dl>
+    <AffiliateButtons links={r.affiliate} service={r.affId} placement="comparison-kijun3" page="/tebanashi-saki-hikaku/" />
   </article>
 ))}
 </div>
@@ -280,16 +245,7 @@ const jsonLd = [{
       <div class="spec-item"><dt>還付金の扱い</dt><dd class={warn(r, 'refundRecipient')}><LeadText text={r.refundRecipient} /></dd></div>
       <div class="spec-item"><dt>確認日</dt><dd>{checkedDateJp}</dd></div>
     </dl>
-    {ctaLinks.filter((a) => a.slug === r.slug).length > 0 && (
-      <div class="cta-stack">
-        {ctaLinks.filter((a) => a.slug === r.slug).map((a, i) => (
-          <a class="btn btn-blue" href={a.url} rel="nofollow" data-aff-service={a.slug} data-aff-program={a.programId} data-aff-placement="comparison-spec" data-aff-page="/tebanashi-saki-hikaku/" data-aff-position={i + 1}>{a.label}</a>
-        ))}
-        {ctaLinks.filter((a) => a.slug === r.slug).map((a) => (
-          <img border="0" width="1" height="1" src={a.pixel} alt="" />
-        ))}
-      </div>
-    )}
+    <AffiliateButtons links={r.affiliate} service={r.affId} placement="comparison-spec" page="/tebanashi-saki-hikaku/" />
   </article>
 ))}
 <article class="spec-card">

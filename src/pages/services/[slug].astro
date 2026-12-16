@@ -19,8 +19,10 @@ const noindex = !isConfirmedService(s);
 const hasAffiliate = s.affiliate && s.affiliate.length > 0;
 // 直接申し込める広告リンクを置くのは、条件の確認が済んだ会社だけ。
 // 未確認の提携先は、公式サイトへの案内までに留める。
+// （第16弾の仕分けと同一の規則：ボタンは「提携済み×コードあり×条件確認済み」の会社だけ）
 const showAffiliate = hasAffiliate && isConfirmedService(s);
 const showOfficialGuide = hasAffiliate && !isConfirmedService(s);
+const g = s.guide;
 const itemLabels: Record<string, string> = {
   contacts: '連絡が来る相手の数',
   route: '申込経路',
@@ -51,31 +53,52 @@ const specRows: [string, string][] = [
   ['還付金の内訳', s.refund],
   ['故人名義・相続でも進められるか', s.inheritance],
 ];
+// 条件の読み解き（スペックの原文ではなく、一次確認の結果を読み解いた解説）。
+// 並びは読者の関心順：減額→キャンセル→入金→還付→相続。
+const readingRows: [string, string][] = [
+  ['契約後の減額条件', g.readings.reduction],
+  ['キャンセル期間と費用', g.readings.cancel],
+  ['入金の起算日', g.readings.payment],
+  ['還付金（重量税・自賠責）の扱い', g.readings.refund],
+  ['故人名義・相続した車', g.readings.inheritance],
+];
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: `${s.name}の条件（買取サービス台帳）`,
+  name: `${s.name}の条件と申込の流れ`,
   url: new URL(`/services/${s.slug}/`, Astro.site).href,
   inLanguage: 'ja',
-  description: `${s.name}の申込経路、連絡が来る相手の数、減額・キャンセル・入金・還付金の条件を公式情報で確認して整理した台帳ページ。確認日：${s.checkedDate}。`,
+  description: `${s.name}の申込経路、連絡が来る相手の数、減額・キャンセル・入金・還付金の条件を公式情報で確認して解説。向いている人・向いていない人、申込から入金までの流れと注意点も整理。確認日：${s.checkedDate}。`,
 }];
 ---
-<BaseLayout title={`${s.name}の条件｜買取サービス台帳`} description={`${s.name}（${s.type}）の申込経路、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、相続対応を、公式情報の確認日・出典つきで整理。確認できない条件は「確認中」と明記します。`} jsonLd={jsonLd} noindex={noindex}>
+<BaseLayout title={`${s.name}の条件と申込の流れ｜減額・キャンセル・入金を公式情報で確認`} description={`${s.name}（${s.type}）を、公式情報の一次確認にもとづいて解説。どんな人に向くか、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、相続対応、申込から入金までの流れと注意点を、確認日・出典つきで整理。確認できない条件は「確認中」と明記します。`} jsonLd={jsonLd} noindex={noindex}>
   <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/services/">買取サービス台帳</a> ＞ {s.name}</p>
   {showAffiliate && (
     <p class="pr-disclosure">
       このページは広告を含みます。条件は公式情報で確認しています。
     </p>
   )}
-  <h1>{s.name}の条件</h1>
+  <h1>{s.name}の条件と申込の流れ</h1>
+  <p class="meta-line">{s.type}／運営：{s.company}／条件の最終確認 <strong>{s.checkedDate}</strong></p>
   <div class="summary-box">
     <h2>結論（先に要点）</h2>
+    <p>{g.verdict}</p>
     <ul>
-      <li><strong>種別：</strong>{s.type}。申込経路は{s.route}</li>
+      <li><strong>申込経路：</strong>{s.route}</li>
       <li><strong>連絡が来る相手の数：</strong>{s.contacts}</li>
       <li><strong>キャンセル：</strong>{s.cancel}</li>
     </ul>
   </div>
+
+  <h2>条件の解説（確認日：{s.checkedDate}）</h2>
+  <p>各社の公式LP・利用規約・公式FAQで一次確認した条件を、項目ごとに読み解いた解説です。原文のままの一覧は、この下の「条件の一覧」にあります。公式に確認できなかった項目は、その旨をそのまま書いています。</p>
+  {readingRows.map(([label, body]) => (
+    <>
+      <h3>{label}</h3>
+      <p>{body}</p>
+    </>
+  ))}
+
   <h2>条件の一覧（確認日：{s.checkedDate}）</h2>
   <p class="scroll-note">「確認中」は公式LP・利用規約で確認できなかった項目です。</p>
   <dl class="spec-list">
@@ -83,6 +106,26 @@ const jsonLd = [{
       <div class="spec-item"><dt>{k}</dt><dd>{v}</dd></div>
     ))}
   </dl>
+
+  <h2>向いている人・向いていない人</h2>
+  <h3>向いている人</h3>
+  <ul>
+    {g.fitFor.map((t) => <li>{t}</li>)}
+  </ul>
+  <h3>向いていない人</h3>
+  <ul>
+    {g.notFitFor.map((t) => <li>{t}</li>)}
+  </ul>
+
+  <h2>申込から入金までの流れ</h2>
+  <ol>
+    {g.flow.map((t) => <li>{t}</li>)}
+  </ol>
+  <h3>注意点</h3>
+  <ul>
+    {g.cautions.map((t) => <li>{t}</li>)}
+  </ul>
+
   <h2>特徴と注意点</h2>
   <p>{s.features}</p>
   <h2>項目ごとの確認状況</h2>
@@ -95,9 +138,14 @@ const jsonLd = [{
   {showAffiliate && (
     <>
       <h2>申込先</h2>
-      {s.affiliate.map((a, i) => (
-        <p><a href={a.url} rel="nofollow" data-aff-service={s.slug} data-aff-program={a.programId} data-aff-placement="service-detail" data-aff-page={`/services/${s.slug}/`} data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
-      ))}
+      <div class="cta-stack">
+        {s.affiliate.map((a, i) => (
+          <a class="btn btn-blue" href={a.url} rel="nofollow" data-aff-service={s.slug} data-aff-program={a.programId} data-aff-placement="service-detail" data-aff-page={`/services/${s.slug}/`} data-aff-position={i + 1}>{a.label}</a>
+        ))}
+        {s.affiliate.map((a) => (
+          <img border="0" width="1" height="1" src={a.pixel} alt="" />
+        ))}
+      </div>
     </>
   )}
   {showOfficialGuide && (

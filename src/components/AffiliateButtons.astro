@@ -1,0 +1,33 @@
+---
+// 公式ボタン（外部CTA・青）の共通部品。比較ページの各社カードと
+// 基準2・基準3のカード表示で使う。affiliate_click 計測の data 属性
+// （service / program / placement / page / position）は BaseLayout の
+// 計測スクリプトと対で、付与はこの部品に一本化する。
+// リンクを渡すかどうか（提携済みでコードがあり、条件確認が済んだ会社だけ）
+// の判定は呼び出し側のデータ（services.json の affiliate と掲載規則）で行い、
+// この部品は「渡されたリンクを描く」ことだけをする。空配列なら何も描かない
+// ため、承認・コード取得が済んだ会社はデータに足すだけでボタンが差し込める。
+export type AffLink = {
+  label: string;
+  url: string;
+  pixel: string;
+  programId: string;
+};
+interface Props {
+  links: AffLink[];
+  service: string;
+  placement: string;
+  page: string;
+}
+const { links, service, placement, page } = Astro.props as Props;
+---
+{links.length > 0 && (
+  <div class="cta-stack">
+    {links.map((a, i) => (
+      <a class="btn btn-blue" href={a.url} rel="nofollow" data-aff-service={service} data-aff-program={a.programId} data-aff-placement={placement} data-aff-page={page} data-aff-position={i + 1}>{a.label}</a>
+    ))}
+    {links.map((a) => (
+      <img border="0" width="1" height="1" src={a.pixel} alt="" />
+    ))}
+  </div>
+)}
