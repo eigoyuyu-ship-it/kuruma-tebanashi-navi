@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PurposeCards from '../../components/PurposeCards.astro';
+import LeadText from '../../components/LeadText.astro';
 import services from '../../data/services.json';
 import {
   confirmedCount,
@@ -196,7 +197,7 @@ const jsonLd = [{
 
 <h2>基準2｜契約後の減額とキャンセル</h2>
 <p><strong>キャンセルの費用は「無料」から「確定買取金額の10%」まで差があり、会社によっては金額を口頭で承諾した時点で契約が成立する作りになっています。</strong>金額を聞いた場で承諾しないことが大切です。具体例は下の「よくある質問と注意点」に、提携の有無にかかわらず確認できたものを並べています。</p>
-<div class="table-wrap">
+<div class="table-wrap sp-source">
 <table class="compare-table fit">
 <thead>
 <tr><th>会社・方法</th><th>契約後の減額条件</th><th>キャンセル期間と費用</th></tr>
@@ -205,18 +206,31 @@ const jsonLd = [{
 {mainRows.map((r) => (
 <tr>
 <td>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}</td>
-<td class={warn(r, 'reduction')}>{r.reduction}</td>
-<td class={warn(r, 'cancel')}>{r.cancel}</td>
+<td class={warn(r, 'reduction')}><LeadText text={r.reduction} /></td>
+<td class={warn(r, 'cancel')}><LeadText text={r.cancel} /></td>
 </tr>
 ))}
 </tbody>
 </table>
 </div>
+<div class="sp-cards">
+{mainRows.map((r) => (
+  <article class="spec-card">
+    <div class="spec-card-head">
+      <span class="spec-card-name">{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}</span>
+    </div>
+    <dl class="spec-list">
+      <div class="spec-item"><dt>契約後の減額条件</dt><dd class={warn(r, 'reduction')}><LeadText text={r.reduction} /></dd></div>
+      <div class="spec-item"><dt>キャンセル期間と費用</dt><dd class={warn(r, 'cancel')}><LeadText text={r.cancel} /></dd></div>
+    </dl>
+  </article>
+))}
+</div>
 <p class="source-line">「確認中」は、公式LP・利用規約で確認できなかった項目です。申込時に各社へ確認してください。</p>
 
 <h2>基準3｜入金の時期と還付金の受取人</h2>
 <p><strong>還付金（重量税・自賠責）が、本人に直接返るのか買取額に含まれるのかは会社ごとに違います。</strong>総額で比べるときは、「還付金の受取人」の列まで含めて見てください。なお、自動車税の還付は、誰が抹消しても4月1日時点の納税者に県から戻るため、列にしていません。</p>
-<div class="table-wrap">
+<div class="table-wrap sp-source">
 <table class="compare-table fit">
 <thead>
 <tr><th>会社・方法</th><th>入金の起算日</th><th>還付金（重量税・自賠責）の受取人は誰か</th></tr>
@@ -225,12 +239,25 @@ const jsonLd = [{
 {mainRows.map((r) => (
 <tr>
 <td>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}</td>
-<td class={warn(r, 'payment')}>{r.payment}</td>
-<td class={warn(r, 'refundRecipient')}>{r.refundRecipient}</td>
+<td class={warn(r, 'payment')}><LeadText text={r.payment} /></td>
+<td class={warn(r, 'refundRecipient')}><LeadText text={r.refundRecipient} /></td>
 </tr>
 ))}
 </tbody>
 </table>
+</div>
+<div class="sp-cards">
+{mainRows.map((r) => (
+  <article class="spec-card">
+    <div class="spec-card-head">
+      <span class="spec-card-name">{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}</span>
+    </div>
+    <dl class="spec-list">
+      <div class="spec-item"><dt>入金の起算日</dt><dd class={warn(r, 'payment')}><LeadText text={r.payment} /></dd></div>
+      <div class="spec-item"><dt>還付金（重量税・自賠責）の受取人は誰か</dt><dd class={warn(r, 'refundRecipient')}><LeadText text={r.refundRecipient} /></dd></div>
+    </dl>
+  </article>
+))}
 </div>
 <p class="source-line">出典：各社の公式LP・利用規約・公式案内（{checkedDateJp}確認）。会社ごとの出典は<a href="/services/">サービス台帳</a>の各社ページに記載しています。</p>
 
@@ -244,19 +271,15 @@ const jsonLd = [{
       <span class="chip">{r.type}</span>
       <span class="spec-count">条件6項目中{confirmedCount(r)}項目を一次確認済み</span>
     </div>
-    <div class="table-wrap">
-    <table class="spec-table">
-      <tbody>
-        <tr><th>方式</th><td>{r.type}</td></tr>
-        <tr><th>連絡が来る相手</th><td class={warn(r, 'contacts')}>{r.contacts}</td></tr>
-        <tr><th>契約後の減額</th><td class={warn(r, 'reduction')}>{r.reduction}</td></tr>
-        <tr><th>キャンセル</th><td class={warn(r, 'cancel')}>{r.cancel}</td></tr>
-        <tr><th>入金の目安</th><td class={warn(r, 'payment')}>{r.payment}</td></tr>
-        <tr><th>還付金の扱い</th><td class={warn(r, 'refundRecipient')}>{r.refundRecipient}</td></tr>
-        <tr><th>確認日</th><td>{checkedDateJp}</td></tr>
-      </tbody>
-    </table>
-    </div>
+    <dl class="spec-list">
+      <div class="spec-item"><dt>方式</dt><dd>{r.type}</dd></div>
+      <div class="spec-item"><dt>連絡が来る相手</dt><dd class={warn(r, 'contacts')}>{r.contacts}</dd></div>
+      <div class="spec-item"><dt>契約後の減額</dt><dd class={warn(r, 'reduction')}><LeadText text={r.reduction} /></dd></div>
+      <div class="spec-item"><dt>キャンセル</dt><dd class={warn(r, 'cancel')}><LeadText text={r.cancel} /></dd></div>
+      <div class="spec-item"><dt>入金の目安</dt><dd class={warn(r, 'payment')}><LeadText text={r.payment} /></dd></div>
+      <div class="spec-item"><dt>還付金の扱い</dt><dd class={warn(r, 'refundRecipient')}><LeadText text={r.refundRecipient} /></dd></div>
+      <div class="spec-item"><dt>確認日</dt><dd>{checkedDateJp}</dd></div>
+    </dl>
     {ctaLinks.filter((a) => a.slug === r.slug).length > 0 && (
       <div class="cta-stack">
         {ctaLinks.filter((a) => a.slug === r.slug).map((a, i) => (
@@ -274,19 +297,15 @@ const jsonLd = [{
     <span class="spec-card-name">{selfRow.name}</span>
     <span class="chip">{selfRow.type}</span>
   </div>
-  <div class="table-wrap">
-  <table class="spec-table">
-    <tbody>
-      <tr><th>方式</th><td>{selfRow.type}</td></tr>
-      <tr><th>連絡が来る相手</th><td>{selfRow.contacts}</td></tr>
-      <tr><th>契約後の減額</th><td>{selfRow.reduction}</td></tr>
-      <tr><th>キャンセル</th><td>{selfRow.cancel}</td></tr>
-      <tr><th>入金の目安</th><td>{selfRow.payment}</td></tr>
-      <tr><th>還付金の扱い</th><td>{selfRow.refundRecipient}</td></tr>
-      <tr><th>確認日</th><td>手続き台帳の各手続きに記載</td></tr>
-    </tbody>
-  </table>
-  </div>
+  <dl class="spec-list">
+    <div class="spec-item"><dt>方式</dt><dd>{selfRow.type}</dd></div>
+    <div class="spec-item"><dt>連絡が来る相手</dt><dd>{selfRow.contacts}</dd></div>
+    <div class="spec-item"><dt>契約後の減額</dt><dd>{selfRow.reduction}</dd></div>
+    <div class="spec-item"><dt>キャンセル</dt><dd>{selfRow.cancel}</dd></div>
+    <div class="spec-item"><dt>入金の目安</dt><dd>{selfRow.payment}</dd></div>
+    <div class="spec-item"><dt>還付金の扱い</dt><dd>{selfRow.refundRecipient}</dd></div>
+    <div class="spec-item"><dt>確認日</dt><dd>手続き台帳の各手続きに記載</dd></div>
+  </dl>
   <p><a href="/procedures/">手続き台帳で窓口・必要書類・手数料を見る</a></p>
 </article>
 <p>カーネクストの申込の流れと注意点は<a href="/articles/carnext-satei-flow/">カーネクストの査定申込の流れと注意点</a>に整理しています。一括査定の仕組み自体は<a href="/articles/ikkatsu-satei-shikumi/">一括査定の仕組みと、申込後に起きること</a>を見てください。</p>

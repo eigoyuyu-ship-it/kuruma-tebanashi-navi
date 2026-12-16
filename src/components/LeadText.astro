@@ -1,0 +1,21 @@
+---
+// 長文セルの二段構成（box v15）：条件文を「結論の一言＋根拠の詳細」に分けて
+// 描画する。分割点は、括弧（（））の外側にある最初の文末（。）まで。
+// 括弧の中の句点では切らない。文面そのものは一切変えず、元の文字列を
+// そのまま2つの断片として返す。
+// - 分割できる場合：最初の文を .cell-lead（太字・独立行）で先に置く。
+// - 分割できず短い文（30字以下）の場合：文全体が結論なので丸ごと太字にする。
+// - 分割できず長い文の場合：一文で完結した説明なので太字にせずそのまま出す。
+const { text } = Astro.props as { text: string };
+let depth = 0;
+let cut = -1;
+for (let i = 0; i < text.length; i++) {
+  const ch = text[i];
+  if (ch === '（') depth++;
+  else if (ch === '）') depth = Math.max(0, depth - 1);
+  else if (ch === '。' && depth === 0 && i < text.length - 1) { cut = i; break; }
+}
+const lead = cut >= 0 ? text.slice(0, cut + 1) : text.length <= 30 ? text : '';
+const rest = cut >= 0 ? text.slice(cut + 1) : lead ? '' : text;
+---
+{lead && <span class="cell-lead">{lead}</span>}{rest}

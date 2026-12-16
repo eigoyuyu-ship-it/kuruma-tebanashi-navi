@@ -370,7 +370,7 @@ img { max-width: 100%; }
   .site-header, .site-footer, .print-actions, .pr-disclosure, .article-cta { display: none !important; }
   .site-main { max-width: none; padding: 0; }
   a { color: var(--ink); text-decoration: none; }
-  .scroll-hint, .table-fade { display: none !important; }
+  .scroll-hint, .table-fade, .sp-cards { display: none !important; }
   .compare-table th:first-child, .compare-table td:first-child { position: static; box-shadow: none; }
   .table-wrap { overflow: visible; }
   table { min-width: 0; font-size: 10pt; }
@@ -410,11 +410,6 @@ img { max-width: 100%; }
 }
 .compare-table td:first-child { font-weight: 600; min-width: 8em; }
 .compare-table { min-width: 640px; }
-.spec-table { min-width: 0; }
-.spec-table th { width: 10em; white-space: nowrap; }
-@media (max-width: 640px) {
-  .spec-table th { width: auto; white-space: normal; }
-}
 
 /* Box v14 additions (2026-12-16): scroll affordance for wide tables.
    A plain cut-off at the right edge reads as "the table ends here", so
@@ -759,7 +754,7 @@ h3 {
 .spec-card-name a { color: var(--ink); text-decoration: none; }
 .spec-count { font-size: 0.82rem; color: var(--muted); }
 .spec-card .table-wrap { margin: 8px 0 4px; }
-.spec-card .spec-table th { width: 34%; background: var(--band); white-space: normal; }
+.spec-card .spec-list { margin: 8px 0 4px; }
 .spec-card .cta-stack { margin: 14px 0 0; }
 .cell-warn { background: var(--warn-bg); color: var(--warn-text); }
 
@@ -870,4 +865,22 @@ h3 {
   .spec-item { display: grid; grid-template-columns: 11em 1fr; }
   .spec-item dt { font-size: 0.95rem; padding: 10px 12px; }
   .spec-item dd { padding: 10px 12px; }
+}
+
+/* --- Box v15 (2026-12-16): tables whose cells hold long prose leave
+   table form on phones. A long text crushed into a ~110px column stacks
+   15-25 lines high and cannot be read, so below 600px the row becomes a
+   card with a stacked definition list (the round-13 .spec-list parts),
+   and the table returns at 600px and up. The card version is rendered
+   next to the table (marked .sp-source on the table's wrap) and shown
+   only under 600px; the table is hidden there instead. Long cell texts
+   are also split into two tiers by LeadText: the conclusion sentence
+   first (.cell-lead, bold, own line), the grounds after it. --- */
+.cell-lead { display: block; font-weight: 700; }
+.sp-cards { display: none; }
+.card-note { margin: 0 0 4px; font-size: 0.92rem; color: var(--muted); }
+@media (max-width: 599px) {
+  .sp-cards { display: grid; gap: 14px; margin: 16px 0 24px; }
+  .sp-cards .spec-card { margin: 0; }
+  .table-wrap.sp-source { display: none; }
 }
