@@ -610,7 +610,14 @@
     "yomi": "ゆにゅうしゃかいとりせんたー"
   },
   {
-    "affiliate": [],
+    "affiliate": [
+      {
+        "label": "廃車買取専門店ハイシャルはこちら（事故車・不動車・車検切れも対象）",
+        "pixel": "https://www.rentracks.jp/adx/p.gifx?idx=0.5764.395212.3527.5332&dna=76029",
+        "programId": "rentracks-haishall",
+        "url": "https://www.rentracks.jp/adx/r.html?idx=0.5764.395212.3527.5332&dna=76029"
+      }
+    ],
     "cancel": "成約後キャンセル料30,000円（LP内に明示）",
     "checkedDate": "2026-12-16",
     "company": "ユニオンエタニティ株式会社",
@@ -861,7 +868,14 @@
     "yomi": "かーびゅー"
   },
   {
-    "affiliate": [],
+    "affiliate": [
+      {
+        "label": "あなたの愛車は今いくら？ガリバーの【無料査定はこちら】",
+        "pixel": "https://www13.a8.net/0.gif?a8mat=4BIK83+8TCPCY+9QU+HZAGY",
+        "programId": "a8-gulliver-satei",
+        "url": "https://px.a8.net/svt/ejp?a8mat=4BIK83+8TCPCY+9QU+HZAGY"
+      }
+    ],
     "cancel": "契約済みでも未入庫なら無償でキャンセルできる（契約解除の書面の取り交わしが必要）。入庫後は契約書面の約款によりキャンセル可否が分かれ、違約金を請求される場合がある。違約金の金額・率は公式サイトに記載なし",
     "checkedDate": "2026-12-16",
     "company": "株式会社IDOM",
