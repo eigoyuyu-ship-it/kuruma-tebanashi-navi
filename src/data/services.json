@@ -77,8 +77,8 @@
     ],
     "cancel": "確認中",
     "checkedDate": "2026-12-16",
-    "company": "確認中",
-    "companyNote": "運営会社の正式名称・古物商許可番号は確認中",
+    "company": "ＵｃａｒＰＡＣ株式会社",
+    "companyNote": "公式の事業者向け利用規約（ＵｃａｒＢＩＤサービス利用規約）で社名を確認。古物商許可番号は確認中。ユーザー向け規約・FAQは公式サイト本体へ到達できず未確認",
     "contacts": "1社のみ（最大8,000店が入札するが、やりとりはユーカーパック1社だけ）",
     "features": "査定は1回だけで、最大8,000店のオークションで競る仕組み。営業電話が複数社から来ないことを訴求。手数料は一切なしと案内",
     "inheritance": "確認中",
@@ -131,15 +131,15 @@
     "affiliate": [],
     "cancel": "利用は無料で、キャンセル料なし（公式FAQ）",
     "checkedDate": "2026-12-16",
-    "company": "確認中",
+    "company": "株式会社MOTA",
     "companyNote": "運営会社の正式名称・古物商許可番号は確認中（仲介型のため買取の実体は加盟店側）",
     "contacts": "最大3社（最大20社がWeb入札し、高額上位の最大3社だけが連絡する）",
     "features": "入札結果は最短3時間でWeb開示され、上位3社とだけやりとりする。アンケート根拠（自社アンケート3,645件）を開示して「下取りより平均30.3万円お得」を裏付ける見せ方をしている。車選びドットコム買取の申込も実体はこのMOTAに遷移する",
-    "inheritance": "確認中",
+    "inheritance": "公式に記載なし",
     "name": "MOTA車買取",
     "yomi": "もた",
-    "payment": "確認中",
-    "reduction": "確認中",
+    "payment": "MOTAの規約上、買取代金は原則として売買契約の締結後1週間以内（車両の引き渡し完了と、必要書類が不備なく揃っていることが前提。公式FAQ）。店舗によっては引き渡し当日から3日後程度で入金されることもある",
+    "reduction": "加盟店に対し、正当な理由がない限り入札金額以上での買取を徹底するよう求めている（公式FAQ）。ただし現車確認で登録情報との相違や申告漏れが判明した場合、結果開示から1週間以上先の引き渡しになる場合などは、例外的に減額となることがある。MOTAは売買契約の当事者ではなく、最終条件は買取店との話し合いで決まる",
     "refund": "確認中",
     "route": "Web申込→上位3社から電話",
     "slug": "mota",
@@ -160,8 +160,8 @@
         "checkedDate": "2026-12-16"
       },
       "reduction": {
-        "status": "unresearched",
-        "sourceUrl": "https://autoc-one.jp/ullo/",
+        "status": "confirmed",
+        "sourceUrl": "https://mota-kaitori.faq.b-faq.run/articles/price-reduction",
         "checkedDate": "2026-12-16"
       },
       "cancel": {
@@ -170,30 +170,30 @@
         "checkedDate": "2026-12-16"
       },
       "payment": {
-        "status": "unresearched",
-        "sourceUrl": "https://autoc-one.jp/ullo/",
+        "status": "confirmed",
+        "sourceUrl": "https://mota-kaitori.faq.b-faq.run/articles/payment-schedule",
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "unresearched",
-        "sourceUrl": "https://autoc-one.jp/ullo/",
+        "status": "no-description",
+        "sourceUrl": "https://mota-kaitori.faq.b-faq.run/",
         "checkedDate": "2026-12-16"
       }
     }
   },
   {
     "affiliate": [],
-    "cancel": "確認中",
+    "cancel": "売買契約の前なら違約金なしでキャンセルできる（公式コラム）。CTNへ連絡すれば買取店への連絡を代行する。売買契約の後は、買取店の契約書で定める期間内なら可能な場合があるが、それ以降はキャンセル料がかかる場合がある（期間・金額は買取店ごとに異なる）",
     "checkedDate": "2026-12-16",
     "company": "株式会社CTN",
     "companyNote": "古物商許可番号・法人番号は確認中（仲介プラットフォーム型のため、買取自体の古物商は提携店側）",
     "contacts": "上位3社のみ（最大15社が査定し、専門店比較で上位3社を厳選）",
     "features": "メーカー・車種・ボディタイプ・廃車／輸出などの専門店同士を競らせる構造。WEB査定（概算）をあえて採らず、現車確認時の提示価格を基準に選定する。対応スピードは「最長で翌営業日」と自社比較表に明記",
-    "inheritance": "確認中",
+    "inheritance": "公式に記載なし",
     "name": "CTN車一括査定",
     "yomi": "しーてぃーえぬ",
-    "payment": "確認中",
-    "reduction": "確認中",
+    "payment": "契約する買取店による（利用規約で、代金支払を含む取引条件は利用者と買取店の間で直接行われると明記。CTNが一律の入金時期は定めていない）",
+    "reduction": "CTNは仲介型で、減額の有無・条件は契約する買取店による（利用規約で、CTNは売買契約の当事者にならず、取引条件は利用者と買取店の間で直接決まると明記）。査定価格提示後の価格変更が起きないよう、参加買取店に独自審査を行っている旨は公式LPに案内がある",
     "refund": "確認中",
     "route": "Web申込→上位3社から電話（電話必須）",
     "slug": "ctn",
@@ -214,48 +214,48 @@
         "checkedDate": "2026-12-16"
       },
       "reduction": {
-        "status": "unresearched",
-        "sourceUrl": "https://ctn-net.jp/kaitori/car/",
+        "status": "confirmed",
+        "sourceUrl": "https://ctn-net.jp/kaitori/car/terms/",
         "checkedDate": "2026-12-16"
       },
       "cancel": {
-        "status": "unresearched",
-        "sourceUrl": "https://ctn-net.jp/kaitori/car/",
+        "status": "confirmed",
+        "sourceUrl": "https://ctn-net.jp/kaitori/car/column/bulkassessment-cancel/",
         "checkedDate": "2026-12-16"
       },
       "payment": {
-        "status": "unresearched",
-        "sourceUrl": "https://ctn-net.jp/kaitori/car/",
+        "status": "confirmed",
+        "sourceUrl": "https://ctn-net.jp/kaitori/car/terms/",
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "unresearched",
-        "sourceUrl": "https://ctn-net.jp/kaitori/car/",
+        "status": "no-description",
+        "sourceUrl": "https://ctn-net.jp/kaitori/car/terms/",
         "checkedDate": "2026-12-16"
       }
     }
   },
   {
     "affiliate": [],
-    "cancel": "確認中（利用規約の本文を一次確認できていないため、具体的な条件は掲載していません）",
+    "cancel": "買取価格を承諾したのに個別売買契約に至らなかった場合は、査定手数料として1台あたり20,000円（利用規約第8条）。契約成立後は、1週間以内の解約で確定買取金額の10%のキャンセル料がかかり、引き取り済みの書類・車両の返却費用も負担する。1週間を過ぎた解約は受け付けない（第14条）。公式FAQは出張査定・レッカー等の通常手数料は無料と案内しており、キャンセル料との関係は公式に説明されていない",
     "checkedDate": "2026-12-16",
     "company": "株式会社タウ",
     "companyNote": "古物商許可番号・法人番号は確認中",
     "contacts": "1社（自社査定員が無料出張査定。約8割が実車査定）",
     "features": "1997年に日本で初めて損害車買取を始めたと案内し、事故車を海外へ輸出し現地修理するビジネスモデルで高く買える理由を説明している",
-    "inheritance": "確認中",
+    "inheritance": "公式に記載なし",
     "name": "事故車買取のタウ",
     "yomi": "たう",
-    "payment": "確認中",
+    "payment": "車両の引渡しを受けた日から、原則14営業日以内に振込（利用規約第15条）。トップ・売却の流れページでは「引き取り完了から1〜2週間後」と表記されており、目安の表現は規約と一致していない",
     "reduction": "査定後に提示した金額からの減額なし（公式明記）",
-    "refund": "確認中",
+    "refund": "抹消の場合は、自動車税は税事務所から、自動車重量税は税務署から、自賠責保険は保険会社から、それぞれ本人側へ還付される（自賠責の解約手続きは同社が無料代行）。名義変更の場合は還付はなく、自動車税・自賠責・リサイクル料金の還付金相当額をタウが支払う（公式「売却の流れ・還付金」ページ）",
     "route": "電話・Webフォーム・LINE",
     "slug": "tau",
-    "source": "タウ公式サイト（利用規約の条件は、規約本文の一次確認が取れるまで掲載しない）",
-    "sourceUrl": "https://tau-reuse.com/",
+    "source": "タウ公式サイト（利用規約・公式FAQ・売却の流れ）で一次確認",
+    "sourceUrl": "https://www.tau-reuse.com/policy/",
     "target": "事故車・水害車・故障車・不動車などの損害車。ローン残債ありは「ローン組替サービス」で対応",
     "type": "事故車・損害車専門の買取",
-    "refundRecipient": "記載なし",
+    "refundRecipient": "抹消なら税事務所・税務署・保険会社から本人へ。名義変更なら還付相当額をタウが支払う",
     "itemStatus": {
       "contacts": {
         "status": "confirmed",
@@ -273,34 +273,34 @@
         "checkedDate": "2026-12-16"
       },
       "cancel": {
-        "status": "unresearched",
-        "sourceUrl": "https://tau-reuse.com/",
+        "status": "confirmed",
+        "sourceUrl": "https://www.tau-reuse.com/policy/",
         "checkedDate": "2026-12-16"
       },
       "payment": {
-        "status": "unresearched",
-        "sourceUrl": "https://tau-reuse.com/",
+        "status": "confirmed",
+        "sourceUrl": "https://www.tau-reuse.com/policy/",
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "unresearched",
-        "sourceUrl": "https://tau-reuse.com/",
+        "status": "confirmed",
+        "sourceUrl": "https://www.tau-reuse.com/support/flow/",
         "checkedDate": "2026-12-16"
       }
     }
   },
   {
     "affiliate": [],
-    "cancel": "確認中",
+    "cancel": "公式に記載なし（公式ページ・FAQにキャンセル条件の案内なし）",
     "checkedDate": "2026-12-16",
     "company": "消費者向けページの運営：オーサムマーケティング株式会社／FC本部：サニーカーズ株式会社（2025年3月21日設立）",
     "companyNote": "店舗側の古物商許可番号：451380010081（会社概要に明示）。法人番号は確認中。A8案件の遷移先LPがこの加盟店ページと同一かは確認中",
     "contacts": "1社（LINEで写真を送って画像査定）",
     "features": "LINEで写真を送るだけの画像査定で店舗・出張のコストを削り、その分を買取額に上乗せする構造。陸送代・振込手数料・書類手数料は無料で全国対応。契約はLINEメッセージと書類のやり取りで完結するが、最終金額の提示は電話確認",
-    "inheritance": "確認中",
+    "inheritance": "公式に記載なし",
     "name": "サニーカーズ",
     "yomi": "さにーかーず",
-    "payment": "確認中",
+    "payment": "公式に記載なし（振込手数料が無料である旨のみ明記）",
     "reduction": "二重査定による減額なし、引取り後の減額なし（写真で判断不能なキズ・ヘコミは気にしない ※重過失を除く）",
     "refund": "確認中",
     "route": "LINE中心＋最終金額は電話で確認（来店不要）",
@@ -327,17 +327,17 @@
         "checkedDate": "2026-12-16"
       },
       "cancel": {
-        "status": "unresearched",
+        "status": "no-description",
         "sourceUrl": "https://awesomecarlife.jp/",
         "checkedDate": "2026-12-16"
       },
       "payment": {
-        "status": "unresearched",
+        "status": "no-description",
         "sourceUrl": "https://awesomecarlife.jp/",
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "unresearched",
+        "status": "no-description",
         "sourceUrl": "https://awesomecarlife.jp/",
         "checkedDate": "2026-12-16"
       }
@@ -345,13 +345,13 @@
   },
   {
     "affiliate": [],
-    "cancel": "確認中",
+    "cancel": "査定・金額提示の段階では売却の義務はなく、断っても費用はかからない（公式LP）。契約後のキャンセル条件（期間・違約金）は公式に記載なし",
     "checkedDate": "2026-12-16",
     "company": "株式会社YAMAI（資本金1億円）",
     "companyNote": "古物商許可番号・法人番号は確認中",
     "contacts": "1社（輸入車専門スタッフが直接査定）",
     "features": "完全オンライン査定で、自社店舗での直接販売による中間コストカットを訴求。入金スピード（2営業日後）を公式の比較表の列に使う数少ないLP。フォーム送信時のメールアドレス・電話番号はリマインド通知に使う旨が明記されている",
-    "inheritance": "確認中",
+    "inheritance": "公式に記載なし",
     "name": "輸入車買取センター",
     "yomi": "ゆにゅうしゃかいとりせんたー",
     "payment": "引揚げから2営業日後（引揚げと同時支払い・最短即日も対応と表記）",
@@ -381,7 +381,7 @@
         "checkedDate": "2026-12-16"
       },
       "cancel": {
-        "status": "unresearched",
+        "status": "confirmed",
         "sourceUrl": "https://yunyusha-pc.com/lp/kaitori/",
         "checkedDate": "2026-12-16"
       },
@@ -391,7 +391,7 @@
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "unresearched",
+        "status": "no-description",
         "sourceUrl": "https://yunyusha-pc.com/lp/kaitori/",
         "checkedDate": "2026-12-16"
       }
@@ -401,32 +401,32 @@
     "affiliate": [],
     "cancel": "成約後キャンセル料30,000円（LP内に明示）",
     "checkedDate": "2026-12-16",
-    "company": "確認中",
-    "companyNote": "運営会社は古物商許可番号を別ページで開示している（番号自体は確認中）",
-    "contacts": "確認中",
+    "company": "ユニオンエタニティ株式会社",
+    "companyNote": "本社：大阪府大阪市西区南堀江1-1-14 四ツ橋中埜ビル4F。古物商許可：大阪府公安委員会 第621120162041号（公式LPの会社情報で確認）",
+    "contacts": "公式に社数の明記なし（自社買取で、やりとりはハイシャルの専門スタッフ・コールセンター）",
     "features": "負担0円とスピード（最短20秒査定・最短当日引取・最短翌日振込）を訴求。満足度98%に自社アンケート（回答数451件）の根拠を明示している",
-    "inheritance": "故人名義も対象と明示",
+    "inheritance": "故人名義でも対象（公式FAQ）。引き取り・廃車手続きの費用は無料で、必要書類は通常のケースと異なる",
     "name": "ハイシャル",
     "yomi": "はいしゃる",
     "payment": "最短翌日振込",
     "reduction": "査定後の減額なし",
-    "refund": "還付金を金額で訴求するLP（例：「12月中に廃車すると最大23,000円」。月をまたぐと減る仕組みと条件を明記）",
-    "route": "確認中（LP内に査定フォーム内蔵。電話必須かは確認中）",
+    "refund": "自動車税は、廃車手続きの完了後に都道府県税事務所から本人へ全額還付（買取金とは別）。自動車重量税・自賠責保険の返戻分は買取金額に含めて提示され、ハイシャルが立て替えて支払う（公式FAQ・流れページ）",
+    "route": "電話・Webフォーム・LINEで申込。査定額の提示は電話が軸（公式「廃車買取の流れ」）。写真はメール・LINEでも送れる",
     "slug": "haishall",
     "source": "ハイシャル公式LP",
     "sourceUrl": "https://haishall.jp/",
     "target": "事故車・不動車・10万km超・車検切れ放置車・故人名義・ローン残債ありまで明示",
     "type": "廃車買取",
-    "refundRecipient": "記載なし（還付金の金額はLPで訴求しているが、受取人の明記はなし）",
+    "refundRecipient": "自動車税は本人へ直接（買取金とは別に全額）。重量税・自賠責の返戻分は買取金額に含めて提示",
     "itemStatus": {
       "contacts": {
-        "status": "unresearched",
-        "sourceUrl": "https://haishall.jp/",
+        "status": "no-description",
+        "sourceUrl": "https://haishall.jp/faq/",
         "checkedDate": "2026-12-16"
       },
       "route": {
-        "status": "unresearched",
-        "sourceUrl": "https://haishall.jp/",
+        "status": "confirmed",
+        "sourceUrl": "https://haishall.jp/nagare/",
         "checkedDate": "2026-12-16"
       },
       "reduction": {
@@ -445,33 +445,33 @@
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "no-description",
-        "sourceUrl": "https://haishall.jp/",
+        "status": "confirmed",
+        "sourceUrl": "https://haishall.jp/nagare/",
         "checkedDate": "2026-12-16"
       }
     }
   },
   {
     "affiliate": [],
-    "cancel": "確認中",
+    "cancel": "原則としてキャンセル料はかからない（公式FAQ）。ただし契約後の状況によっては、すでに発生した実費のみ負担する場合がある",
     "checkedDate": "2026-12-16",
     "company": "はなまる",
     "companyNote": "古物商許可番号・法人番号は確認中",
     "contacts": "1社（自社買取）",
     "features": "自社オークション＋自社物流＋世界110か国販路で中間コストを削る構造。「1万円以上買取保証」を訴求するが、保証の条件は公式に書かれていない点に注意。査定・引取・手続きは「3つのゼロ」で無料と案内",
-    "inheritance": "確認中",
+    "inheritance": "故人名義でも買取可（公式FAQ）。戸籍謄本や遺産分割協議書など、相続関係を確認する書類が必要になる場合がある",
     "name": "車買取ソコカラ",
     "yomi": "そこから",
-    "payment": "確認中",
-    "reduction": "査定後の減額なし",
-    "refund": "確認中",
+    "payment": "必要書類と車を引き渡した後、最短3営業日以内に振込（公式トップ・FAQ）",
+    "reduction": "ご契約後に不当な減額を行うことは一切ない（公式FAQ。JPUC＝日本自動車購入協会の加盟店）。ただし事前に伝えた車両情報と実際の状態に相違がある場合は、相談のうえ再査定を行う場合がある",
+    "refund": "自動車税は本人へ直接還付（廃車手続き完了後、約2か月程度で都道府県の税事務所から還付通知が届く。同社は還付に必要な手続きを無料代行）。自動車重量税・自賠責保険の返戻分は買取金額に含めて提示される（公式の還付金ページ）",
     "route": "Web・電話・LINEから選択可（電話査定か出張査定の2WAY査定）",
     "slug": "sokokara",
     "source": "ソコカラ公式サイト",
     "sourceUrl": "https://hanamaru870.net/",
     "target": "どんな車でも（事故車・不動車を含む）",
     "type": "廃車・事故車買取（自社オークション型）",
-    "refundRecipient": "記載なし",
+    "refundRecipient": "自動車税は本人へ直接。重量税・自賠責の返戻分は買取価格に含まれる",
     "itemStatus": {
       "contacts": {
         "status": "confirmed",
@@ -485,22 +485,22 @@
       },
       "reduction": {
         "status": "confirmed",
-        "sourceUrl": "https://hanamaru870.net/",
+        "sourceUrl": "https://www.hanamaru870.net/faq/",
         "checkedDate": "2026-12-16"
       },
       "cancel": {
-        "status": "unresearched",
-        "sourceUrl": "https://hanamaru870.net/",
+        "status": "confirmed",
+        "sourceUrl": "https://www.hanamaru870.net/faq/",
         "checkedDate": "2026-12-16"
       },
       "payment": {
-        "status": "unresearched",
-        "sourceUrl": "https://hanamaru870.net/",
+        "status": "confirmed",
+        "sourceUrl": "https://www.hanamaru870.net/faq/",
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
-        "status": "unresearched",
-        "sourceUrl": "https://hanamaru870.net/",
+        "status": "confirmed",
+        "sourceUrl": "https://www.hanamaru870.net/automobile-tax-refund/",
         "checkedDate": "2026-12-16"
       }
     }

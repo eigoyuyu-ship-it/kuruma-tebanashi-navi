@@ -71,11 +71,11 @@ const extraRows: Row[] = [
     yomi: 'はいしゃらぼ',
     contacts: '1社（相談窓口が直接対応）',
     route: '電話・メール・LINE中心',
-    reduction: '確認中',
-    cancel: '確認中',
-    payment: '確認中',
+    reduction: '事前に提示した金額から、年式相応の傷や劣化を理由に細かく交渉することはない（公式トップ）。ただし申告されていない大きな不具合・大きな事故修復歴がある場合は、内容を確認されることがある',
+    cancel: '原則無料（公式FAQ）',
+    payment: '引き取り日から2営業日以内を予定（公式「廃車の流れ」）',
     refundRecipient: '記載なし（還付金込みで判定する案内あり）',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('unresearched'), payment: st('unresearched'), refundRecipient: st('no-description') },
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('confirmed'), cancel: st('confirmed'), payment: st('confirmed'), refundRecipient: st('no-description') },
   },
   {
     name: 'カーセンサー車買取',
@@ -83,11 +83,11 @@ const extraRows: Row[] = [
     yomi: 'かーせんさー',
     contacts: '一括査定は最大30社／オークションは電話1社のみ（2つのプランから選べる）',
     route: 'Web（個人情報なしで使える相場シミュレーションあり）',
-    reduction: '確認中',
-    cancel: '確認中',
-    payment: '確認中',
-    refundRecipient: '記載なし',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('unresearched'), payment: st('unresearched'), refundRecipient: st('no-description') },
+    reduction: '公式に記載なし',
+    cancel: '契約後は基本的にキャンセルできない。解約すると違約金を請求される可能性がある（公式FAQ。金額・期間の定めは記載なし）',
+    payment: '公式に記載なし',
+    refundRecipient: '別途の還付はなく、未経過分は査定額に織り込まれて買取される（公式FAQ）',
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('no-description'), cancel: st('confirmed'), payment: st('no-description'), refundRecipient: st('confirmed') },
   },
   {
     name: 'ガリバー',
@@ -95,11 +95,11 @@ const extraRows: Row[] = [
     yomi: 'がりばー',
     contacts: '1社（店舗査定／出張査定）',
     route: 'Web申込→電話連絡→店舗／出張査定',
-    reduction: '確認中',
-    cancel: '確認中',
+    reduction: '契約後に買取金額を不当に減額することは一切ない（公式FAQ）。ただし引き渡しまでの間の車両状態の著しい変化（事故・破損・冠水等）や、故意の不申告・虚偽申告があった場合は、契約条項に則り再契約をお願いする場合がある',
+    cancel: '契約済みでも未入庫なら無償でキャンセルできる（契約解除の書面の取り交わしが必要）。入庫後は契約書面の約款によりキャンセル可否が分かれ、違約金を請求される場合がある。違約金の金額・率は公式サイトに記載なし',
     payment: '売却車両と書類を預かってから最短3〜4営業日以内に振込',
-    refundRecipient: '記載なし',
-    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('unresearched'), payment: st('confirmed'), refundRecipient: st('no-description') },
+    refundRecipient: '自賠責保険料・自動車税の未経過相当額は買取価格に含めて提示される（公式FAQ）。自動車重量税の扱いは公式に記載なし',
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('confirmed'), cancel: st('confirmed'), payment: st('confirmed'), refundRecipient: st('confirmed') },
   },
 ];
 const selfRow: Row = {
@@ -295,9 +295,9 @@ const jsonLd = [{
 <h2>車の状態と事情で、先に絞る</h2>
 <img class="chapter-img" src="/images/chapter-key.webp" alt="車のキーを受け渡す手元" width="1560" height="700" loading="lazy" />
 <ul>
-<li><strong>動かない・車検切れ・事故車</strong>：廃車買取の行（カーネクスト）から見てください。ソコカラと事故車専門のタウは、条件の確認が済み次第この表に載せます（上の「各社の条件」参照）</li>
-<li><strong>電話のやりとりを減らしたい</strong>：この表では、連絡が来る相手の数が1社に絞られる型（カーネクスト）が候補です。ただし、カーネクストも金額への合意は電話で行います。「電話必須かWeb・LINE完結か」の列で、申込だけでなく金額の提示・合意までWebで済むかを確認してください。連絡先が1社だけのチョージンや、Webで進められる輸入車買取センターは、条件の確認が済むまで比べる表には載せていません</li>
-<li><strong>輸入車</strong>：輸入車買取センターは条件を確認中のため、上の「各社の条件」と<a href="/services/">サービス台帳</a>の同社のページを見てください（国産車は対象外寄りです）</li>
+<li><strong>動かない・車検切れ・事故車</strong>：廃車買取の行（カーネクスト・廃車ラボ・ハイシャル・ソコカラ）と事故車専門のタウの行から見てください</li>
+<li><strong>電話のやりとりを減らしたい</strong>：この表では、連絡が来る相手の数が1社に絞られる型（カーネクスト、Webで進められる輸入車買取センターなど）が候補です。ただし、カーネクストも金額への合意は電話で行います。「電話必須かWeb・LINE完結か」の列で、申込だけでなく金額の提示・合意までWebで済むかを確認してください。連絡先が1社だけのチョージンは、減額条件の確認が済むまで比べる表には載せていません</li>
+<li><strong>輸入車</strong>：輸入車買取センターの行を見てください（国産車は対象外寄りです）。契約後のキャンセル条件は同社の公式ページに記載がないため、申込前に直接確認してください</li>
 <li><strong>名義人が故人・相続が絡む</strong>：先に<a href="/procedures/">手続き台帳</a>で名義と抹消の手順を確認してください。相続でも進められるかは、可否だけでは会社ごとの差が出にくいため、この表の列にはしていません。各社の案内（書類の案内や代行の有無）は<a href="/services/">サービス台帳</a>の各社ページの「故人名義・相続でも進められるか」の項目で確認してください</li>
 <li><strong>業者に頼まず自分で手続きしたい</strong>：最後の行「自分で抹消手続きをする」と<a href="/procedures/">手続き台帳</a>を見てください</li>
 </ul>
@@ -311,7 +311,7 @@ const jsonLd = [{
 </details>
 <details>
 <summary>キャンセル費用はどれくらい違いますか</summary>
-<p>提携の有無にかかわらず、確認できたものを並べると、カーネクストは契約解除手数料30,000円（発生する時点は、利用規約と公式案内で表現が異なり確認中）、ハイシャルは成約後のキャンセル料30,000円、チョージンは成約後の契約解除手数料30,000円がかかる場合あり、とそれぞれ公式に書いています。</p>
+<p>提携の有無にかかわらず、確認できたものを並べると、カーネクストは契約解除手数料30,000円（発生する時点は、利用規約と公式案内で表現が異なり確認中）、ハイシャルは成約後のキャンセル料30,000円、チョージンは成約後の契約解除手数料30,000円がかかる場合あり、タウは契約成立後1週間以内の解約で確定買取金額の10%（利用規約）、とそれぞれ公式に書いています。</p>
 </details>
 <details>
 <summary>「還付金の受取人」が「記載なし」の会社が多いのはなぜですか</summary>
@@ -335,7 +335,7 @@ const jsonLd = [{
 <h2>出典</h2>
 <ul>
 <li>各社の公式LP・利用規約・公式案内（{checkedDateJp}確認）。会社ごとの出典は<a href="/services/">サービス台帳</a>の各社ページに記載しています</li>
-<li>タウの利用規約の条件は、規約本文の一次確認が取れていないため、このページには載せていません。確認が取れ次第、出典つきで追記します</li>
+<li>タウの条件は利用規約本文（第8条・第14条・第15条）で一次確認しました。規約と公式FAQで表現が異なる項目（手数料の扱い・入金の目安）は、両方の表現を各社ページに併記しています</li>
 <li>自分で抹消手続きをする場合の手数料・還付の扱いは<a href="/procedures/">手続き台帳</a>（国土交通省・国税庁等の一次情報、確認日つき）に基づきます</li>
 </ul>
 </section>
