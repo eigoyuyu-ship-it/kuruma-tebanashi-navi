@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import type { CollectionEntry } from 'astro:content';
+import { articleCtas } from '../data/articleCtas';
+import services from '../data/services.json';
 
 interface Props {
   article: CollectionEntry<'articles'>;
@@ -25,6 +27,16 @@ const {
 } = article.data;
 
 const fmt = (d: Date) => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+// End-of-article CTA (funnel design: every article ends with a next action
+// toward the comparison page, a service page, or the simulator). External
+// buttons resolve the carnext 廃車買取 program from services.json, the same
+// source PurposeCards and the service pages use.
+const cta = articleCtas[article.id];
+const carnextHaisha = services
+  .find((s) => s.slug === 'carnext')
+  ?.affiliate.find((a) => a.programId === 'a8-carnext-haisha');
+const ctaHasExternal = cta?.buttons.some((b) => b.kind === 'carnext-haisha');
 
 const siteName = '車の手放し方ナビ';
 const siteUrl = Astro.site!;
@@ -202,6 +214,48 @@ if (howtoSteps.length > 0) {
               </ul>
             </div>
           </div>
+        </section>
+      )
+    }
+
+    {
+      cta && (
+        <section class="article-cta" aria-label="次の行動">
+          <h2>{cta.heading}</h2>
+          <p>{cta.lead}</p>
+          <div class="cta-stack">
+            {cta.buttons.map((b, i) =>
+              b.kind === 'carnext-haisha' && carnextHaisha ? (
+                <a
+                  class="btn btn-blue"
+                  href={carnextHaisha.url}
+                  rel="nofollow"
+                  data-aff-service="carnext"
+                  data-aff-program={carnextHaisha.programId}
+                  data-aff-placement="article-cta"
+                  data-aff-page={`/articles/${article.id}/`}
+                  data-aff-position={i + 1}
+                >
+                  {b.label}
+                </a>
+              ) : b.kind === 'internal' ? (
+                <a
+                  class={`btn ${b.style === 'green' ? 'btn-green' : 'btn-green-outline'}`}
+                  href={b.href}
+                >
+                  {b.label}
+                </a>
+              ) : null,
+            )}
+          </div>
+          {ctaHasExternal && carnextHaisha && (
+            <img border="0" width="1" height="1" src={carnextHaisha.pixel} alt="" />
+          )}
+          {cta.subLink && (
+            <p class="article-cta-sub">
+              <a href={cta.subLink.href}>{cta.subLink.label}</a>
+            </p>
+          )}
         </section>
       )
     }

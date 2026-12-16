@@ -145,17 +145,17 @@ const ctaLinks = services
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: '車の手放し先を、条件で比べる',
+  name: '車の手放し方を、条件で比べる',
   url: new URL('/tebanashi-saki-hikaku/', Astro.site).href,
   inLanguage: 'ja',
-  description: '車の手放し先を、種別・連絡が来る相手の数・減額条件・キャンセル費用・入金の起算日・還付金（重量税・自賠責）の受取人・申込経路で比べる比較ページ。条件は一次情報で確認し、確認できない項目は「確認中」と明記する。条件6項目のうち5項目以上を確認でき、キャンセル条件も確認できた会社だけを表に載せる。',
+  description: '車の手放し方を、種別・連絡が来る相手の数・減額条件・キャンセル費用・入金の起算日・還付金（重量税・自賠責）の受取人・申込経路で比べる比較ページ。条件は一次情報で確認し、確認できない項目は「確認中」と明記する。条件6項目のうち5項目以上を確認でき、キャンセル条件も確認できた会社だけを表に載せる。',
 }];
 ---
-<BaseLayout title="手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる" description="車の手放し先（廃車買取・一括査定・オークション型・自分で抹消）を、種別、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金（重量税・自賠責）の受取人は誰か、電話必須かWeb・LINE完結かで比較。確認できない条件は「確認中」と明記し、条件を5項目以上確認でき、キャンセル条件も確認できた会社だけを表に載せます。" jsonLd={jsonLd}>
+<BaseLayout title="手放し方の比較｜連絡の数・キャンセル費用・入金時期で比べる" description="車の手放し方（廃車買取・一括査定・オークション型・自分で抹消）を、種別、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金（重量税・自賠責）の受取人は誰か、電話必須かWeb・LINE完結かで比較。確認できない条件は「確認中」と明記し、条件を5項目以上確認でき、キャンセル条件も確認できた会社だけを表に載せます。" jsonLd={jsonLd}>
 <p class="pr-disclosure">このページは広告を含みます。条件は公式情報で確認しています。</p>
-<p class="breadcrumb"><a href="/">トップ</a> ＞ 手放し先の比較</p>
+<p class="breadcrumb"><a href="/">トップ</a> ＞ 手放し方の比較</p>
 <div class="chip-row"><span class="chip">買取・廃車</span><span class="chip chip-orange">条件で比べる</span></div>
-<h1>車の手放し先を、条件で比べる</h1>
+<h1>車の手放し方を、条件で比べる</h1>
 <p class="meta-line">掲載 <strong>{allRows.length}社</strong>／最終確認 <strong>{checkedDateJp}</strong>（各社の公式LP・利用規約・公式案内を確認）</p>
 
 <div class="summary-box">
@@ -178,7 +178,7 @@ const jsonLd = [{
 <div class="table-wrap">
 <table class="compare-table">
 <thead>
-<tr><th>手放し先</th><th>種別</th><th>連絡が来る相手の数</th><th>電話必須かWeb・LINE完結か</th></tr>
+<tr><th>会社・方法</th><th>種別</th><th>連絡が来る相手の数</th><th>電話必須かWeb・LINE完結か</th></tr>
 </thead>
 <tbody>
 {mainRows.map((r) => (
@@ -199,7 +199,7 @@ const jsonLd = [{
 <div class="table-wrap">
 <table class="compare-table fit">
 <thead>
-<tr><th>手放し先</th><th>契約後の減額条件</th><th>キャンセル期間と費用</th></tr>
+<tr><th>会社・方法</th><th>契約後の減額条件</th><th>キャンセル期間と費用</th></tr>
 </thead>
 <tbody>
 {mainRows.map((r) => (
@@ -219,7 +219,7 @@ const jsonLd = [{
 <div class="table-wrap">
 <table class="compare-table fit">
 <thead>
-<tr><th>手放し先</th><th>入金の起算日</th><th>還付金（重量税・自賠責）の受取人は誰か</th></tr>
+<tr><th>会社・方法</th><th>入金の起算日</th><th>還付金（重量税・自賠責）の受取人は誰か</th></tr>
 </thead>
 <tbody>
 {mainRows.map((r) => (
