@@ -1,13 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import services from '../../data/services.json';
+import {
+  confirmedCount,
+  isConfirmedService,
+  refundRecipientFor,
+} from '../../lib/serviceStatus.mjs';
 
 // 比較表の行は、一次確認済みの範囲（各社公式LP・利用規約・公式案内の観測）だけで作る。
 // 台帳（services.json）の10社はそこから読み、台帳未収録の観測済み4社は下に足す。
 // 条件が確認できないセルは「確認中」と明記し、推測値は入れない。
 // 掲載の規則（/about の比較基準と一致させること）：
 // - 比べるのは種別＋条件6項目（連絡の数／申込経路／減額条件／キャンセル／入金の起算日／還付金の受取人）。
-// - 条件6項目のうち5項目以上を確認できた行だけをメイン表に載せ、4項目以下は「条件を確認中の会社」に分ける。
+// - 項目の状態は4区分（一次確認済み／公式に記載なし／未調査／対象外）で持ち、判定は
+//   src/lib/serviceStatus.mjs の共通ロジックを使う（台帳・サイトマップと同一）。
+//   メイン表に載せるのは、6項目中5項目以上が一次確認済みで、かつキャンセル条件も
+//   確認できた行だけ。それ以外は「条件を確認中の会社」に分ける。
 // - 並び順は種別の順（廃車買取→事故車専門→輸入車専門→オークション型→一括査定→その他の買取）、
 //   同じ種別の中では会社名の五十音順。提携の有無で並び順は変えない。最後に「自分で抹消」の行を置く。
 // - 「還付金の受取人」は重量税・自賠責についての列（自動車税の還付は抹消登録の場合に
@@ -25,15 +33,11 @@ type Row = {
   cancel: string;
   payment: string;
   refundRecipient: string;
+  itemStatus: Record<string, { status: string }>;
 };
-// 台帳の refund（還付金の内訳の詳しい説明）から、比較表の「受取人」列を作る。
-// 原則は「記載なし」だが、カーネクストは重量税・自賠責の車検残り分を買取金額に
-// 含める扱いと、自動車税の扱い（抹消なら本人へ直接還付／名義変更なら同社が
-// 相当額を支払う）が公式に確認できたため、その内容を書く。
-const refundRecipientBySlug: Record<string, string> = {
-  carnext: '買取金額に含まれる（重量税・自賠責の車検残り分は、別途の返金ではなく買取金額に含めて支払われる。自動車税は抹消登録なら税事務所から本人へ直接還付、名義変更なら同社が相当額を支払う）',
-  haishall: '記載なし（還付金の金額はLPで訴求しているが、受取人の明記はなし）',
-};
+// 「受取人」列の表示文は台帳（services.json）の refundRecipient を正本とし、
+// serviceStatus.mjs の refundRecipientFor で読む（このページでは再定義しない）。
+const st = (status: string) => ({ status });
 const fromLedger: Row[] = services.map((s) => ({
   name: s.name,
   slug: s.slug,
@@ -44,7 +48,8 @@ const fromLedger: Row[] = services.map((s) => ({
   reduction: s.reduction,
   cancel: s.cancel,
   payment: s.payment,
-  refundRecipient: refundRecipientBySlug[s.slug] ?? '記載なし',
+  refundRecipient: refundRecipientFor(s),
+  itemStatus: s.itemStatus,
 }));
 const extraRows: Row[] = [
   {
@@ -57,6 +62,7 @@ const extraRows: Row[] = [
     cancel: '成約後の契約解除手数料30,000円がかかる場合あり（契約前のキャンセルは無料）',
     payment: '必要書類を不備なく預けてから1週間以内に振込',
     refundRecipient: '記載なし',
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('confirmed'), payment: st('confirmed'), refundRecipient: st('no-description') },
   },
   {
     name: '廃車ラボ',
@@ -68,6 +74,7 @@ const extraRows: Row[] = [
     cancel: '確認中',
     payment: '確認中',
     refundRecipient: '記載なし（還付金込みで判定する案内あり）',
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('unresearched'), payment: st('unresearched'), refundRecipient: st('no-description') },
   },
   {
     name: 'カーセンサー車買取',
@@ -79,6 +86,7 @@ const extraRows: Row[] = [
     cancel: '確認中',
     payment: '確認中',
     refundRecipient: '記載なし',
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('unresearched'), payment: st('unresearched'), refundRecipient: st('no-description') },
   },
   {
     name: 'ガリバー',
@@ -90,6 +98,7 @@ const extraRows: Row[] = [
     cancel: '確認中',
     payment: '売却車両と書類を預かってから最短3〜4営業日以内に振込',
     refundRecipient: '記載なし',
+    itemStatus: { contacts: st('confirmed'), route: st('confirmed'), reduction: st('unresearched'), cancel: st('unresearched'), payment: st('confirmed'), refundRecipient: st('no-description') },
   },
 ];
 const selfRow: Row = {
@@ -102,10 +111,11 @@ const selfRow: Row = {
   cancel: 'なし',
   payment: 'なし（還付は各窓口・税務署等から）',
   refundRecipient: '本人（自分で申請する）',
+  itemStatus: { contacts: st('na'), route: st('na'), reduction: st('na'), cancel: st('na'), payment: st('na'), refundRecipient: st('na') },
 };
-const isFilled = (v: string) => !v.startsWith('確認中');
-const filledCount = (r: Row) =>
-  [r.contacts, r.route, r.reduction, r.cancel, r.payment, r.refundRecipient].filter(isFilled).length;
+// メイン表の条件は serviceStatus.mjs の共通判定（確認5項目以上＋キャンセル確認済み）。
+// 「自分で抹消」の行は会社ではないため判定の対象外で、常時メイン表の最後に置く。
+const isMainRow = (r: Row) => isConfirmedService(r);
 const typeRank = (t: string) =>
   t.includes('廃車') ? 0 :
   t.includes('事故車') ? 1 :
@@ -115,24 +125,26 @@ const typeRank = (t: string) =>
 const byRule = (a: Row, b: Row) =>
   typeRank(a.type) - typeRank(b.type) || a.yomi.localeCompare(b.yomi, 'ja');
 const allRows: Row[] = [...fromLedger, ...extraRows];
-const mainRows: Row[] = [...allRows.filter((r) => filledCount(r) >= 5).sort(byRule), selfRow];
-const pendingRows: Row[] = allRows.filter((r) => filledCount(r) < 5).sort(byRule);
+const mainRows: Row[] = [...allRows.filter(isMainRow).sort(byRule), selfRow];
+const pendingRows: Row[] = allRows.filter((r) => !isMainRow(r)).sort(byRule);
 const checkedDate = '2026-12-16';
-// 申し込む（PR）のリンク一覧。affiliate_click 計測用に、会社スラッグと
-// このブロック内での並び位置（1始まり）を data 属性でアンカーに付ける。
-const ctaLinks = services.flatMap((s) =>
-  s.affiliate.map((a) => ({ ...a, slug: s.slug })),
-);
+// 申し込む（PR）のリンク一覧。広告リンクを置くのは、条件の確認が済んだ会社
+// （メイン表の条件を満たす会社）だけ。それ以外の提携先は、条件が確認できる
+// まで直接申込できるリンクを置かない。affiliate_click 計測用に、会社スラッグ、
+// プログラムID、設置場所、このブロック内での並び位置（1始まり）を data 属性で付ける。
+const ctaLinks = services
+  .filter((s) => isConfirmedService(s))
+  .flatMap((s) => s.affiliate.map((a) => ({ ...a, slug: s.slug })));
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: '手放し先の比較（連絡の数・キャンセル費用・入金時期）',
   url: new URL('/tebanashi-saki-hikaku/', Astro.site).href,
   inLanguage: 'ja',
-  description: '車の手放し先を、種別・連絡が来る相手の数・減額条件・キャンセル費用・入金の起算日・還付金（重量税・自賠責）の受取人・申込経路で比べる比較ページ。条件は一次情報で確認し、確認できない項目は「確認中」と明記する。条件6項目のうち5項目以上を確認できた会社だけを表に載せる。',
+  description: '車の手放し先を、種別・連絡が来る相手の数・減額条件・キャンセル費用・入金の起算日・還付金（重量税・自賠責）の受取人・申込経路で比べる比較ページ。条件は一次情報で確認し、確認できない項目は「確認中」と明記する。条件6項目のうち5項目以上を確認でき、キャンセル条件も確認できた会社だけを表に載せる。',
 }];
 ---
-<BaseLayout title="手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる" description="車の手放し先（廃車買取・一括査定・オークション型・自分で抹消）を、種別、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金（重量税・自賠責）の受取人は誰か、電話必須かWeb・LINE完結かで比較。確認できない条件は「確認中」と明記し、条件を5項目以上確認できた会社だけを表に載せます。" jsonLd={jsonLd}>
+<BaseLayout title="手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる" description="車の手放し先（廃車買取・一括査定・オークション型・自分で抹消）を、種別、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金（重量税・自賠責）の受取人は誰か、電話必須かWeb・LINE完結かで比較。確認できない条件は「確認中」と明記し、条件を5項目以上確認でき、キャンセル条件も確認できた会社だけを表に載せます。" jsonLd={jsonLd}>
 <p class="pr-disclosure">
 このページには広告（アフィリエイトリンク）が含まれます（PR）。掲載している条件は、各社の公式LP・利用規約・公式案内を{checkedDate}に確認した時点の情報です。確認できなかった条件は「確認中」と明記しています。申込の前に、必ず各社の公式案内と申込画面で最新の条件を再確認してください。査定額・買取価格は断定しません。
 </p>
@@ -143,15 +155,15 @@ const jsonLd = [{
 <li>「一括査定」と名乗っていても、実際に連絡が来る相手の数は1社だけのものから最大30社まで大きな差があります。電話が苦手なら、連絡先が絞られる型を選んでください</li>
 <li>キャンセルの費用は「無料」から「確定買取金額の10%」まで差があり、会社によっては金額を口頭で承諾した時点で契約が成立する作りになっています。金額を聞いた場で承諾しないことが大切です</li>
 <li>還付金（重量税・自賠責）が、本人に直接返るのか買取額に含まれるのかは会社ごとに違います。総額で比べるときは、「還付金の受取人」の列まで含めて見てください</li>
-<li>この表に載せているのは、条件6項目のうち5項目以上を一次情報で確認できた会社だけです。確認が済んでいない会社は、下の「条件を確認中の会社」に名前と種別だけを置いています</li>
+<li>この表に載せているのは、条件6項目のうち5項目以上を一次情報で確認でき、キャンセル条件（期間と費用）も確認できた会社だけです。確認が済んでいない会社は、下の「条件を確認中の会社」に名前と種別だけを置いています</li>
 </ul>
 </div>
 
 <h2>車の状態と事情で、先に絞る</h2>
 <ul>
-<li><strong>動かない・車検切れ・事故車</strong>：廃車買取の行（カーネクスト、ソコカラ）から見てください。事故車専門のタウは、条件の確認が済み次第この表に載せます（下の「条件を確認中の会社」参照）</li>
-<li><strong>電話のやりとりを減らしたい</strong>：連絡が来る相手の数が1社に絞られる型（カーネクスト、チョージン）と、Web完結の輸入車買取センターが候補です。ただし、チョージンは金額の提示が電話ですし、カーネクストも金額への合意は電話で行います。「電話必須かWeb・LINE完結か」の列で、申込だけでなく金額の提示・合意までWebで済むかを確認してください</li>
-<li><strong>輸入車</strong>：輸入車買取センターの行を見てください（国産車は対象外寄りです）</li>
+<li><strong>動かない・車検切れ・事故車</strong>：廃車買取の行（カーネクスト）から見てください。ソコカラと事故車専門のタウは、条件の確認が済み次第この表に載せます（下の「条件を確認中の会社」参照）</li>
+<li><strong>電話のやりとりを減らしたい</strong>：この表では、連絡が来る相手の数が1社に絞られる型（カーネクスト）が候補です。ただし、カーネクストも金額への合意は電話で行います。「電話必須かWeb・LINE完結か」の列で、申込だけでなく金額の提示・合意までWebで済むかを確認してください。連絡先が1社だけのチョージンや、Webで進められる輸入車買取センターは、条件の確認が済むまで下の「条件を確認中の会社」に置いています</li>
+<li><strong>輸入車</strong>：輸入車買取センターは条件を確認中のため、下の一覧と<a href="/services/">サービス台帳</a>の同社のページを見てください（国産車は対象外寄りです）</li>
 <li><strong>名義人が故人・相続が絡む</strong>：先に<a href="/procedures/">手続き台帳</a>で名義と抹消の手順を確認してください。相続でも進められるかは、可否だけでは会社ごとの差が出にくいため、この表の列にはしていません。各社の案内（書類の案内や代行の有無）は<a href="/services/">サービス台帳</a>の各社ページの「故人名義・相続でも進められるか」の項目で確認してください</li>
 <li><strong>業者に頼まず自分で手続きしたい</strong>：最後の行「自分で抹消手続きをする」と<a href="/procedures/">手続き台帳</a>を見てください</li>
 </ul>
@@ -198,10 +210,10 @@ const jsonLd = [{
 </div>
 
 <h2>条件を確認中の会社</h2>
-<p>次の会社は、条件6項目（連絡の数／申込経路／減額条件／キャンセル／入金の起算日／還付金の受取人）のうち確認できたのが4項目以下だったため、上の表には載せていません。確認が進み、5項目以上そろった会社から表へ移します。「確認中」は不利という意味ではありません。条件が公開されていない会社ほど、申込前の確認が大切です。</p>
+<p>次の会社は、条件6項目（連絡の数／申込経路／減額条件／キャンセル／入金の起算日／還付金の受取人）のうち一次確認できたのが4項目以下、またはキャンセル条件が未確認のため、上の表には載せていません。確認が進み、5項目以上がそろいキャンセル条件も確認できた会社から表へ移します。「確認中」は不利という意味ではありません。条件が公開されていない会社ほど、申込前の確認が大切です。</p>
 <ul>
 {pendingRows.map((r) => (
-<li>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}（{r.type}）：条件6項目中{filledCount(r)}項目を確認済み</li>
+<li>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}（{r.type}）：条件6項目中{confirmedCount(r)}項目を一次確認済み</li>
 ))}
 </ul>
 
@@ -216,9 +228,9 @@ const jsonLd = [{
 </ul>
 
 <h2>申し込む（広告提携先（PR））</h2>
-<p>動かない車・車検切れ・低年式の車は廃車買取、まだ走る車は中古車買取、電話の相手を1社に絞りたい場合はオークション型が入口になります。いずれも、金額を聞いたその場で承諾せず、キャンセル条件を確認してから進めてください。</p>
+<p>直接申し込める広告リンクを置くのは、上の表と同じ条件（条件6項目のうち5項目以上を一次確認でき、キャンセル条件も確認できた会社）を確認できた提携先だけです。条件の確認が済んでいない提携先については、直接申込できるリンクを置かず、各社の公式サイトで条件を確認してから申し込んでください。いずれも、金額を聞いたその場で承諾せず、キャンセル条件を確認してから進めてください。</p>
 {ctaLinks.map((a, i) => (
-<p><a href={a.url} rel="nofollow" data-aff-service={a.slug} data-aff-page="/tebanashi-saki-hikaku/" data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
+<p><a href={a.url} rel="nofollow" data-aff-service={a.slug} data-aff-program={a.programId} data-aff-placement="comparison-cta" data-aff-page="/tebanashi-saki-hikaku/" data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
 ))}
 <p>カーネクストの申込の流れと注意点は<a href="/articles/carnext-satei-flow/">カーネクストの査定申込の流れと注意点</a>に整理しています。一括査定の仕組み自体は<a href="/articles/ikkatsu-satei-shikumi/">一括査定の仕組みと、申込後に起きること</a>を見てください。</p>
 

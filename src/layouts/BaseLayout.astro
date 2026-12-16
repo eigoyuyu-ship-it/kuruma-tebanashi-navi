@@ -2,16 +2,23 @@
 import '../styles/global.css';
 import services from '../data/services.json';
 
-// Fallback map for affiliate_click measurement: raw-HTML links inside
+// Fallback maps for affiliate_click measurement: raw-HTML links inside
 // Markdown articles lose their HTML attributes during Markdown processing,
-// so those clicks are identified by the A8 program code (3rd segment of
-// the a8mat parameter) instead of data attributes.
-const affProgramMap: Record<string, string> = {};
+// so those clicks are identified from the a8mat parameter instead.
+// affProgramMap: a8mat 2nd segment (program/material code) ->
+// { service, programId } so the same advertiser's different programs
+// (e.g. carnext 廃車買取 vs 中古車査定) stay distinguishable.
+// affAdvertiserMap: a8mat 3rd segment (advertiser code) -> service slug,
+// used when the creative is not in services.json.
+const affProgramMap: Record<string, { service: string; programId?: string }> = {};
+const affAdvertiserMap: Record<string, string> = {};
 for (const s of services) {
   for (const a of s.affiliate) {
     const m = /a8mat=([^&"]+)/.exec(a.url);
-    const seg = m?.[1].split('+')[2];
-    if (seg) affProgramMap[seg] = s.slug;
+    const segs = m?.[1].split('+');
+    if (!segs) continue;
+    if (segs[1]) affProgramMap[segs[1]] = { service: s.slug, programId: a.programId };
+    if (segs[2]) affAdvertiserMap[segs[2]] = s.slug;
   }
 }
 
@@ -63,12 +70,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       gtag('config', 'G-42PPYJZJGZ');
     </script>
     <!-- Affiliate link clicks -> GA4 custom event "affiliate_click".
-         Anchors opt in with data-aff-service / data-aff-page /
-         data-aff-position attributes (comparison page, service pages).
+         Anchors opt in with data-aff-service / data-aff-program /
+         data-aff-placement / data-aff-page / data-aff-position attributes
+         (comparison page, service pages). program_id is a stable ID per
+         affiliate program (services.json の programId), placement_id is a
+         stable ID for where the link sits.
          Raw-HTML links inside Markdown articles lose their attributes
          in Markdown processing, so they fall back to identification by
-         the A8 program code in the URL (affProgramMap). -->
-    <script is:inline define:vars={{ affProgramMap }}>
+         the A8 program code in the URL (affProgramMap / affAdvertiserMap)
+         with placement_id "article-inline". -->
+    <script is:inline define:vars={{ affProgramMap, affAdvertiserMap }}>
       document.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest || typeof gtag !== 'function') return;
@@ -77,6 +88,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           var pos = parseInt(a.getAttribute('data-aff-position') || '', 10);
           gtag('event', 'affiliate_click', {
             service: a.getAttribute('data-aff-service'),
+            program_id: a.getAttribute('data-aff-program') || undefined,
+            placement_id: a.getAttribute('data-aff-placement') || undefined,
             page: a.getAttribute('data-aff-page') || window.location.pathname,
             position: isNaN(pos) ? undefined : pos,
             link_url: a.href,
@@ -86,13 +99,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         }
         var link = t.closest('a[href*="a8.net"]');
         if (!link) return;
-        var m = /a8mat=[^+&]*\+[^+&]*\+([^&+]+)/.exec(link.href);
-        var service = m ? affProgramMap[m[1]] : undefined;
+        var m = /a8mat=([^+&]*)\+([^+&]*)\+([^&+]+)/.exec(link.href);
+        if (!m) return;
+        var prog = affProgramMap[m[2]];
+        var service = prog ? prog.service : affAdvertiserMap[m[3]];
         if (!service) return;
         var links = document.querySelectorAll('a[href*="a8.net"]');
         var idx = Array.prototype.indexOf.call(links, link);
         gtag('event', 'affiliate_click', {
           service: service,
+          program_id: prog ? prog.programId : undefined,
+          placement_id: 'article-inline',
           page: window.location.pathname,
           position: idx >= 0 ? idx + 1 : undefined,
           link_url: link.href,

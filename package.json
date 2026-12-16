@@ -13,6 +13,7 @@
   "private": true,
   "scripts": {
     "build": "astro build",
+    "test": "node tests/tedori-simulator.test.mjs",
     "dev": "astro dev",
     "preview": "astro preview",
     "postbuild": "node scripts/check-public-surface.mjs"

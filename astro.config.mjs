@@ -4,8 +4,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { isConfirmedService } from './src/lib/serviceStatus.mjs';
 
-// 条件の確認が済んでいない会社（6項目中5項目未満）の /services/ 個別ページは
-// noindex（src/pages/services/[slug].astro）とあわせてサイトマップからも外す。
+// 掲載条件（確認5項目以上＋キャンセル条件の確認、serviceStatus.mjs の共通判定）を
+// 満たさない会社の /services/ 個別ページは、noindex（src/pages/services/[slug].astro）
+// とあわせてサイトマップからも外す。
 const services = JSON.parse(
   readFileSync(new URL('./src/data/services.json', import.meta.url), 'utf8'),
 );

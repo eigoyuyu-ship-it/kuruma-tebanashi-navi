@@ -185,8 +185,7 @@ STEP2の引取りは立ち会いなしでも完了できるため、引き渡し
 
 カーネクスト以外の手放し先も含めて、連絡が来る相手の数・キャンセル費用・入金の起算日を横に比べたいときは、[手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる](/tebanashi-saki-hikaku/)を確認してください。カーネクストを含む各社の条件と出典は、[買取サービス台帳（確認日・出典つき）](/services/)に整理しています。
 
-【PR】別の売却サービスと仕組みを比べて検討したい方はこちら：<a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" rel="nofollow data-aff-service="ucarpac" data-aff-page="/articles/carnext-satei-flow/" data-aff-position="3"">1回の査定で最大8000店が金額提示！【ユーカーパック】</a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" alt="">
+ユーカーパックは当サイトと広告提携がありますが、申込判断に必要な条件の確認がまだ済んでいないため、この記事からは直接申し込める広告リンクを置いていません。検討する場合は、[ユーカーパックの公式サイト](https://www.ucarpac.com/)で条件を確認してから進めてください。同社の確認状況は[買取サービス台帳のユーカーパックのページ](/services/ucarpac/)に整理しています。
 
 ## まとめ
 

@@ -1,16 +1,43 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import services from '../../data/services.json';
-import { isConfirmedService } from '../../lib/serviceStatus.mjs';
+import {
+  ITEM_KEYS,
+  STATUS_LABELS,
+  isConfirmedService,
+  itemStatusOf,
+} from '../../lib/serviceStatus.mjs';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
 const { service: s } = Astro.props;
-// 条件6項目中5項目以上を確認できていない会社の個別ページは、確認が
-// そろうまで noindex にし、サイトマップからも外す（astro.config.mjs）。
+// 掲載条件（確認5項目以上＋キャンセル条件の確認）を満たさない会社の個別ページは、
+// 条件がそろうまで noindex にし、サイトマップからも外す（astro.config.mjs）。
+// 判定は比較ページと共通（serviceStatus.mjs）。
 const noindex = !isConfirmedService(s);
 const hasAffiliate = s.affiliate && s.affiliate.length > 0;
+// 直接申し込める広告リンクを置くのは、条件の確認が済んだ会社だけ。
+// 未確認の提携先は、公式サイトへの案内までに留める。
+const showAffiliate = hasAffiliate && isConfirmedService(s);
+const showOfficialGuide = hasAffiliate && !isConfirmedService(s);
+const itemLabels: Record<string, string> = {
+  contacts: '連絡が来る相手の数',
+  route: '申込経路',
+  reduction: '契約後の減額条件',
+  cancel: 'キャンセル期間と費用',
+  payment: '入金の起算日',
+  refundRecipient: '還付金（重量税・自賠責）の受取人',
+};
+const statusRows = ITEM_KEYS.map((k) => {
+  const rec = itemStatusOf(s, k);
+  return {
+    label: itemLabels[k],
+    statusLabel: STATUS_LABELS[rec.status] ?? rec.status,
+    checkedDate: rec.checkedDate ?? s.checkedDate,
+    sourceUrl: rec.sourceUrl ?? s.sourceUrl,
+  };
+});
 const specRows: [string, string][] = [
   ['種別', s.type],
   ['運営会社', s.company],
@@ -35,7 +62,7 @@ const jsonLd = [{
 ---
 <BaseLayout title={`${s.name}の条件｜買取サービス台帳`} description={`${s.name}（${s.type}）の申込経路、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、相続対応を、公式情報の確認日・出典つきで整理。確認できない条件は「確認中」と明記します。`} jsonLd={jsonLd} noindex={noindex}>
   <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/services/">買取サービス台帳</a> ＞ {s.name}</p>
-  {hasAffiliate && (
+  {showAffiliate && (
     <p class="pr-disclosure">
       このページには広告（アフィリエイトリンク）が含まれます（PR）。掲載している条件は出典に基づく確認日（{s.checkedDate}）時点の情報です。申込の前に、必ず公式案内と申込画面で最新の条件を再確認してください。査定額・買取価格は断定しません。
     </p>
@@ -62,12 +89,32 @@ const jsonLd = [{
   </div>
   <h2>特徴と注意点</h2>
   <p>{s.features}</p>
-  {hasAffiliate && (
+  <h2>項目ごとの確認状況</h2>
+  <p>条件6項目について、項目単位の状態（一次確認済み／公式に記載なし／未調査／対象外）と、根拠を確認した出典・確認日です。「公式に記載なし」は調べた結果の記録で、条件を確認できたこととは区別しています。</p>
+  <div class="table-wrap">
+    <table class="spec-table">
+      <tbody>
+        {statusRows.map((r) => (
+          <tr>
+            <th>{r.label}</th>
+            <td>{r.statusLabel}（確認日：{r.checkedDate}、<a href={r.sourceUrl} rel="noopener" target="_blank">出典</a>）</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {showAffiliate && (
     <>
       <h2>申込先</h2>
       {s.affiliate.map((a, i) => (
-        <p><a href={a.url} rel="nofollow" data-aff-service={s.slug} data-aff-page={`/services/${s.slug}/`} data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
+        <p><a href={a.url} rel="nofollow" data-aff-service={s.slug} data-aff-program={a.programId} data-aff-placement="service-detail" data-aff-page={`/services/${s.slug}/`} data-aff-position={i + 1}>{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
       ))}
+    </>
+  )}
+  {showOfficialGuide && (
+    <>
+      <h2>公式サイトへの案内</h2>
+      <p>この会社は当サイトと広告提携がありますが、申込判断に必要な条件の確認がまだ済んでいないため、このページからは直接申し込める広告リンクを置いていません。申し込む場合は、<a href={s.sourceUrl} rel="noopener" target="_blank">{s.name}の公式サイト</a>で条件を確認してから進めてください。</p>
     </>
   )}
   <h2>出典・確認日</h2>
