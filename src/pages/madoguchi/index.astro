@@ -46,7 +46,7 @@ const jsonLd = [{
 
   <h2>市区町村名で窓口を検索する</h2>
   <div class="window-search">
-    <label for="madoguchi-q">市区町村名（例：香芝市、さっぽろし）</label>
+    <label for="madoguchi-q">市区町村名（例：札幌市、大阪市）</label>
     <input id="madoguchi-q" type="search" inputmode="search" autocomplete="off" placeholder="市区町村名を入力" />
     <div id="madoguchi-results" aria-live="polite"></div>
   </div>
@@ -97,7 +97,7 @@ const jsonLd = [{
           return as - bs;
         });
         if (hits.length === 0) {
-          box.innerHTML = '<p class="card-note">「' + esc(q) + '」に一致する市区町村が見つかりませんでした。正式名称（例：香芝市）で試してください。</p>';
+          box.innerHTML = '<p class="card-note">「' + esc(q) + '」に一致する市区町村が見つかりませんでした。正式名称（例：札幌市）で試してください。</p>';
           return;
         }
         var shown = hits.slice(0, 30);
