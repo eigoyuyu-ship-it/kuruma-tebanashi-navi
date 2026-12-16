@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import services from '../../data/services.json';
+const lastChecked = services.reduce((m, r) => (r.checkedDate > m ? r.checkedDate : m), '');
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '買取サービス台帳（確認日つき）',
+  url: new URL('/services/', Astro.site).href,
+  inLanguage: 'ja',
+  description: '車の買取・廃車買取サービスの条件（申込経路・減額・キャンセル・入金・還付金）を、公式LP・利用規約の一次確認と確認日・出典つきで整理した台帳。',
+}];
+---
+<BaseLayout title="買取サービス台帳（確認日・出典つき）" description="車の買取・廃車買取サービスについて、申込経路、連絡が来る相手の数、減額・キャンセル・入金・還付金の条件を公式情報で確認して整理した台帳。確認できない条件は「確認中」と明記します。" jsonLd={jsonLd}>
+  <h1>買取サービス台帳（確認日・出典つき）</h1>
+  <p>車の手放し先になる買取・廃車買取サービスについて、申込経路と契約条件を各社の公式LP・利用規約で確認して整理した台帳です。最終確認日：{lastChecked}。確認できなかった条件は「確認中」と明記し、推測では埋めていません。条件は変わることがあるため、申込の前に必ず各社の公式案内と申込画面で再確認してください。</p>
+  <p>7つの列（連絡が来る相手の数／減額条件／キャンセル期間と費用／入金の起算日／還付金の内訳／故人名義・相続でも進められるか／電話必須かWeb・LINE完結か）で横に比べたいときは、<a href="/tebanashi-saki-hikaku/">手放し先の比較</a>を見てください。この台帳は1社ごとの詳しい条件と出典を確認する場所です。</p>
+  <h2>サービス一覧（{services.length}社）</h2>
+  <ul class="card-list">
+    {services.map((s) => (
+      <li class="card">
+        <a href={`/services/${s.slug}/`}>{s.name}</a>
+        <p><span class="pillar-badge">{s.type}</span>{s.route}</p>
+        <p>対象：{s.target}</p>
+      </li>
+    ))}
+  </ul>
+  <h2>台帳の使い方</h2>
+  <ul>
+    <li>まず<a href="/tebanashi-saki-hikaku/">手放し先の比較</a>で、連絡の数とキャンセル費用から候補を2〜3社に絞る</li>
+    <li>候補の会社のページで、減額・キャンセル・入金・還付金の条件と出典を確認する</li>
+    <li>「確認中」の項目は、申込の前に各社へ直接確認する。特にキャンセル費用の発生時点は、金額に合意する前に聞く</li>
+    <li>名義変更・抹消などの手続き自体は<a href="/procedures/">手続き台帳</a>で引く</li>
+  </ul>
+</BaseLayout>

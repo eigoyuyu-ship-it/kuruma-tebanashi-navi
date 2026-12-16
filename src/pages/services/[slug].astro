@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import services from '../../data/services.json';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service: s } = Astro.props;
+const hasAffiliate = s.affiliate && s.affiliate.length > 0;
+const specRows: [string, string][] = [
+  ['種別', s.type],
+  ['運営会社', s.company],
+  ['運営会社の確認状況', s.companyNote],
+  ['対象', s.target],
+  ['申込経路', s.route],
+  ['連絡が来る相手の数', s.contacts],
+  ['契約後の減額条件', s.reduction],
+  ['キャンセル期間と費用', s.cancel],
+  ['入金の起算日', s.payment],
+  ['還付金の内訳', s.refund],
+  ['故人名義・相続でも進められるか', s.inheritance],
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${s.name}の条件（買取サービス台帳）`,
+  url: new URL(`/services/${s.slug}/`, Astro.site).href,
+  inLanguage: 'ja',
+  description: `${s.name}の申込経路、連絡が来る相手の数、減額・キャンセル・入金・還付金の条件を公式情報で確認して整理した台帳ページ。確認日：${s.checkedDate}。`,
+}];
+---
+<BaseLayout title={`${s.name}の条件｜買取サービス台帳`} description={`${s.name}（${s.type}）の申込経路、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、相続対応を、公式情報の確認日・出典つきで整理。確認できない条件は「確認中」と明記します。`} jsonLd={jsonLd}>
+  <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/services/">買取サービス台帳</a> ＞ {s.name}</p>
+  {hasAffiliate && (
+    <p class="pr-disclosure">
+      このページには広告（アフィリエイトリンク）が含まれます（PR）。掲載している条件は出典に基づく確認日（{s.checkedDate}）時点の情報です。申込の前に、必ず公式案内と申込画面で最新の条件を再確認してください。査定額・買取価格は断定しません。
+    </p>
+  )}
+  <h1>{s.name}の条件</h1>
+  <div class="summary-box">
+    <h2>結論（先に要点）</h2>
+    <ul>
+      <li>種別：{s.type}。申込経路は{s.route}</li>
+      <li>連絡が来る相手の数：{s.contacts}</li>
+      <li>キャンセル：{s.cancel}</li>
+    </ul>
+  </div>
+  <h2>条件の一覧（確認日：{s.checkedDate}）</h2>
+  <p class="scroll-note">表は横にスクロールできます。「確認中」は公式LP・利用規約で確認できなかった項目です。</p>
+  <div class="table-wrap">
+    <table class="spec-table">
+      <tbody>
+        {specRows.map(([k, v]) => (
+          <tr><th>{k}</th><td>{v}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>特徴と注意点</h2>
+  <p>{s.features}</p>
+  {hasAffiliate && (
+    <>
+      <h2>申込先</h2>
+      {s.affiliate.map((a) => (
+        <p><a href={a.url} rel="nofollow">{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
+      ))}
+    </>
+  )}
+  <h2>出典・確認日</h2>
+  <ul>
+    <li>出典：<a href={s.sourceUrl} rel="noopener" target="_blank">{s.source}</a></li>
+    <li>確認日：{s.checkedDate}</li>
+  </ul>
+  <p>他の会社と横に比べるときは<a href="/tebanashi-saki-hikaku/">手放し先の比較</a>を、名義変更・抹消などの手続きは<a href="/procedures/">手続き台帳</a>を見てください。<a href="/services/">買取サービス台帳の一覧へ戻る</a></p>
+</BaseLayout>

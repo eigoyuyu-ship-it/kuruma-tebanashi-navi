@@ -377,3 +377,19 @@ img { max-width: 100%; }
 .card-list { list-style:none; padding:0; display:grid; gap:14px; }
 .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
 .card p { margin:6px 0 0; color:var(--muted); font-size:.92rem; }
+
+/* Box v1 additions (2026-12-16): comparison page + service ledger.
+   Wide tables are first narrowed to a few columns per table, then scroll
+   horizontally with a visible note (standard v3 smartphone rule). */
+.scroll-note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.site-nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+@media (max-width: 640px) {
+  .site-nav { margin-left: 0; justify-content: flex-start; }
+}
+.compare-table td:first-child { font-weight: 600; min-width: 8em; }
+.compare-table { min-width: 640px; }
+.spec-table { min-width: 0; }
+.spec-table th { width: 10em; white-space: nowrap; }
+@media (max-width: 640px) {
+  .spec-table th { width: auto; white-space: normal; }
+}
