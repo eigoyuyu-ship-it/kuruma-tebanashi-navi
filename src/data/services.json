@@ -129,7 +129,7 @@
   },
   {
     "affiliate": [],
-    "cancel": "利用は無料で、キャンセル料なし（公式FAQ）",
+    "cancel": "MOTA自体の利用料・キャンセル料はなし。買取店との売買契約後も、車両引き渡し日の翌日までなら解除でき、キャンセル料はかからない。翌々日以降の取り扱いは買取店との個別契約による（公式FAQ）",
     "checkedDate": "2026-12-16",
     "company": "株式会社MOTA",
     "companyNote": "運営会社の正式名称・古物商許可番号は確認中（仲介型のため買取の実体は加盟店側）",
@@ -166,7 +166,7 @@
       },
       "cancel": {
         "status": "confirmed",
-        "sourceUrl": "https://autoc-one.jp/ullo/",
+        "sourceUrl": "https://mota-kaitori.faq.b-faq.run/articles/contract-cancel",
         "checkedDate": "2026-12-16"
       },
       "payment": {
@@ -408,7 +408,7 @@
     "inheritance": "故人名義でも対象（公式FAQ）。引き取り・廃車手続きの費用は無料で、必要書類は通常のケースと異なる",
     "name": "ハイシャル",
     "yomi": "はいしゃる",
-    "payment": "最短翌日振込",
+    "payment": "引き取り完了後、3営業日以内に振込（必要書類が本社に届いていることが条件。書類が先に届いていれば、最短で引き取りの翌日。公式FAQ）",
     "reduction": "査定後の減額なし",
     "refund": "自動車税は、廃車手続きの完了後に都道府県税事務所から本人へ全額還付（買取金とは別）。自動車重量税・自賠責保険の返戻分は買取金額に含めて提示され、ハイシャルが立て替えて支払う（公式FAQ・流れページ）",
     "route": "電話・Webフォーム・LINEで申込。査定額の提示は電話が軸（公式「廃車買取の流れ」）。写真はメール・LINEでも送れる",
@@ -441,7 +441,7 @@
       },
       "payment": {
         "status": "confirmed",
-        "sourceUrl": "https://haishall.jp/",
+        "sourceUrl": "https://haishall.jp/faq/",
         "checkedDate": "2026-12-16"
       },
       "refundRecipient": {
