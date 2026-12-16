@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import offices from '../../data/offices.json';
+import municipalities from '../../data/municipalities.json';
+
+export function getStaticPaths() {
+  const byPref = new Map<string, { prefSlug: string; prefName: string; prefCode: string }>();
+  for (const m of municipalities) {
+    if (!byPref.has(m.prefectureCode)) {
+      byPref.set(m.prefectureCode, {
+        prefSlug: m.slug.split('/')[0],
+        prefName: m.prefecture,
+        prefCode: m.prefectureCode,
+      });
+    }
+  }
+  return [...byPref.values()].map((p) => ({ params: { pref: p.prefSlug }, props: p }));
+}
+
+const { prefSlug, prefName, prefCode } = Astro.props;
+const officeBySlug = Object.fromEntries(offices.map((o) => [o.slug, o]));
+const munis = municipalities.filter((m) => m.prefectureCode === prefCode);
+// この都道府県の市区町村を管轄する事務所（所在地が県外でも管轄していれば含む）
+const servingSlugs = new Set<string>();
+for (const m of munis) {
+  if (m.mlitOffice) servingSlugs.add(m.mlitOffice);
+  if (m.keikenkyoOffice) servingSlugs.add(m.keikenkyoOffice);
+}
+const serving = offices.filter((o) => servingSlugs.has(o.slug));
+const lastChecked = offices.reduce((m, o) => (o.checkedDate > m ? o.checkedDate : m), '');
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${prefName}の手続き窓口一覧（市区町村別）`,
+  url: new URL(`/madoguchi/${prefSlug}/`, Astro.site).href,
+  inLanguage: 'ja',
+  description: `${prefName}の全市区町村について、普通車の窓口（運輸支局・自動車検査登録事務所）と軽自動車の窓口（軽自動車検査協会）を一覧にしたページ。`,
+}];
+---
+<BaseLayout title={`${prefName}の手続き窓口一覧（市区町村別）`} jsonLd={jsonLd}>
+  <h1>{prefName}の手続き窓口一覧（市区町村別）</h1>
+  <p>{prefName}の全{municipalities.filter((m) => m.prefectureCode === prefCode).length}市区町村について、住所地を管轄する窓口を一覧にしました。普通車（登録車）は運輸支局・自動車検査登録事務所、軽自動車は軽自動車検査協会です。最終確認日：{lastChecked}。市区町村名から直接探す場合は<a href="/madoguchi/">窓口DBの検索</a>を使ってください。</p>
+
+  <h2>市区町村ごとの管轄窓口</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>市区町村</th><th>普通車の窓口</th><th>軽自動車の窓口</th></tr></thead>
+      <tbody>
+        {munis.map((m) => (
+          <tr>
+            <td><strong>{m.name}</strong></td>
+            <td>{m.mlitOffice ? <a href={`/madoguchi/office/${m.mlitOffice}/`}>{officeBySlug[m.mlitOffice]?.name}</a> : '未確認'}</td>
+            <td>{m.keikenkyoOffice ? <a href={`/madoguchi/office/${m.keikenkyoOffice}/`}>{officeBySlug[m.keikenkyoOffice]?.name}</a> : '未確認'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>{prefName}を管轄する事務所（{serving.length}件）</h2>
+  <div class="office-cards">
+    {serving.map((o) => (
+      <article class="spec-card">
+        <div class="spec-card-head">
+          <span class="spec-card-name"><a href={`/madoguchi/office/${o.slug}/`}>{o.name}</a></span>
+          <span>{o.typeLabel}</span>
+        </div>
+        <dl class="spec-list">
+          <div class="spec-item"><dt>所在地</dt><dd>{o.address ? `〒${o.postalCode} ${o.address}` : '未確認'}</dd></div>
+          <div class="spec-item"><dt>電話</dt><dd>{o.phone || '未確認'}</dd></div>
+          <div class="spec-item"><dt>管轄市区町村数</dt><dd>{o.municipalityCodes.length}件</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+  <p><a href="/madoguchi/">窓口DBトップ（市区町村名で検索）</a>／<a href="/procedures/">手続き台帳</a></p>
+</BaseLayout>
+
+<style>
+  .office-cards { display: grid; gap: 14px; margin: 16px 0 24px; }
+  .office-cards .spec-card { margin: 0; }
+</style>
