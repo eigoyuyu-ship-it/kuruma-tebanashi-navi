@@ -156,5 +156,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <p><a href="/about/">運営者情報・編集方針・比較基準・広告方針</a></p>
       </div>
     </footer>
+    <script is:inline>
+      // Wide-table scroll affordance (box v14): wrap every .table-wrap in
+      // a .table-frame and, only while the table really overflows its
+      // frame, show a hint line above it and a fade on its right edge.
+      // The fade lifts when the reader reaches the end of the scroll.
+      // Tables that fit (desktop, narrowed "fit" tables) stay untouched.
+      (function () {
+        document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+          var frame = document.createElement('div');
+          frame.className = 'table-frame';
+          wrap.parentNode.insertBefore(frame, wrap);
+          var hint = document.createElement('p');
+          hint.className = 'scroll-hint';
+          hint.innerHTML =
+            '表は横にスクロールできます <span class="scroll-hint-arrow" aria-hidden="true">→</span>';
+          hint.hidden = true;
+          frame.appendChild(hint);
+          frame.appendChild(wrap);
+          var fade = document.createElement('div');
+          fade.className = 'table-fade';
+          fade.setAttribute('aria-hidden', 'true');
+          frame.appendChild(fade);
+          function update() {
+            var overflow = wrap.scrollWidth - wrap.clientWidth;
+            var scrollable = overflow > 1;
+            frame.classList.toggle('is-scrollable', scrollable);
+            hint.hidden = !scrollable;
+            if (scrollable) {
+              fade.style.top = wrap.offsetTop + 'px';
+              fade.style.height = wrap.offsetHeight + 'px';
+              frame.classList.toggle('at-end', wrap.scrollLeft >= overflow - 2);
+            }
+          }
+          wrap.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        });
+      })();
+    </script>
   </body>
 </html>

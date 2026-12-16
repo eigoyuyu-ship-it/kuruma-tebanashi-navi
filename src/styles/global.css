@@ -370,6 +370,8 @@ img { max-width: 100%; }
   .site-header, .site-footer, .print-actions, .pr-disclosure, .article-cta { display: none !important; }
   .site-main { max-width: none; padding: 0; }
   a { color: var(--ink); text-decoration: none; }
+  .scroll-hint, .table-fade { display: none !important; }
+  .compare-table th:first-child, .compare-table td:first-child { position: static; box-shadow: none; }
   .table-wrap { overflow: visible; }
   table { min-width: 0; font-size: 10pt; }
 
@@ -413,6 +415,53 @@ img { max-width: 100%; }
 @media (max-width: 640px) {
   .spec-table th { width: auto; white-space: normal; }
 }
+
+/* Box v14 additions (2026-12-16): scroll affordance for wide tables.
+   A plain cut-off at the right edge reads as "the table ends here", so
+   every .table-wrap is enhanced by the BaseLayout script into a
+   .table-frame that shows, only while the table actually overflows:
+   a hint line above the table and a fade on the right edge that lifts
+   once the reader has scrolled to the end. No-JS readers keep the plain
+   scrolling table. The first column of .compare-table sticks while
+   scrolling sideways so the company / method of each row stays visible;
+   its width is capped so it never takes more than ~40% of a phone screen. */
+.table-frame { position: relative; }
+.scroll-hint {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 14px 0 0;
+}
+.scroll-hint .scroll-hint-arrow { display: inline-block; margin-left: 2px; }
+.table-frame.is-scrollable .table-wrap { margin-top: 6px; }
+.table-fade {
+  position: absolute;
+  right: 0;
+  width: 34px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(253, 252, 248, 0), var(--bg));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+  z-index: 2;
+}
+.spec-card .table-fade {
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--paper));
+}
+.table-frame.is-scrollable:not(.at-end) .table-fade { opacity: 1; visibility: visible; }
+.compare-table th:first-child,
+.compare-table td:first-child {
+  position: sticky;
+  /* -2px: Chromium rasterises the scrolled layer a couple of pixels
+     over the sticky cell's left edge; sticking the cell slightly past
+     the edge covers that seam with the cell's own background. The cell
+     padding (12px) keeps the text fully clear of the clipped strip. */
+  left: -2px;
+  z-index: 1;
+  max-width: 9.5em;
+}
+.compare-table th:first-child { background: var(--accent-soft); box-shadow: 1px 0 0 var(--line); }
+.compare-table td:first-child { background: var(--paper); box-shadow: 1px 0 0 var(--line); }
 
 /* Box v2 additions (2026-12-16): tedori simulator form and result boxes. */
 .sim-form { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 1rem 1.1rem; margin: 1.2rem 0; }
