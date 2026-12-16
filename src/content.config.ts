@@ -5,6 +5,11 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(),
+    // Optional shorter H1 for very long titles: the part split off from the
+    // title (e.g. a parenthetical supplement) goes to `subtitle`, shown
+    // under the H1. `title` itself (SEO / og:title / JSON-LD) is unchanged.
+    h1Title: z.string().optional(),
+    subtitle: z.string().optional(),
     description: z.string(),
     // Pillars: "廃車手続き" / "税金・還付" / "名義変更・相続" /
     // "免許返納" / "査定・手放し方"

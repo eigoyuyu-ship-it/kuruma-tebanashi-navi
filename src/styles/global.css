@@ -8,7 +8,10 @@
   --accent-soft: #eaf3ef;
   --band: #eaf3ef;
   --cta-blue: #1e50a2;
-  --num-accent: #c2410c;
+  /* Estimate / attention amber (the old orange number accent is retired:
+     numbers are deep green now, orange survives only as this amber for
+     estimates and the warn cells / 未確認 chips). */
+  --estimate: #b7791f;
   --line: #d8e2dc;
   --paper: #ffffff;
   --bg: #fdfcf8;
@@ -59,7 +62,8 @@ a { color: var(--accent); }
   align-items: center;
   gap: 10px;
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
@@ -175,7 +179,7 @@ h3 { font-size: 1.12rem; margin: 28px 0 8px; }
   margin: 0 0 28px;
 }
 .summary-box h2 { font-size: 1.05rem; margin: 0 0 8px; border: none; padding: 0; }
-.summary-box li { margin-bottom: 8px; font-weight: 600; }
+.summary-box li { margin-bottom: 8px; }
 
 /* Visible HowTo / FAQ / sources sections (paired with their JSON-LD). */
 .howto-section, .faq-section, .sources { margin: 36px 0 0; }
@@ -192,7 +196,7 @@ h3 { font-size: 1.12rem; margin: 28px 0 8px; }
   border: 2px solid var(--accent);
   background: var(--paper);
   border-radius: 10px;
-  padding: 18px 20px 10px;
+  padding: 18px 20px 20px;
   margin: 40px 0 8px;
 }
 .article-cta h2 { font-size: 1.1rem; margin: 0 0 8px; border: none; border-radius: 0; padding: 0; background: none; }
@@ -316,15 +320,6 @@ td.check, th.check { text-align: center; width: 3.2em; }
 .recruitments-table td a::after { content: " ↗"; }
 .recruitments-table td a:active { background: var(--accent); color: #fff; }
 
-/* Article eyecatch image under the title block. */
-.eyecatch { margin: 0 0 26px; }
-.eyecatch img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-}
 img { max-width: 100%; }
 
 @media (max-width: 640px) {
@@ -400,7 +395,7 @@ img { max-width: 100%; }
 .card { position: relative; }
 .card a::after { content:""; position:absolute; inset:0; }
 .card-list { list-style:none; padding:0; display:grid; gap:14px; }
-.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px 20px; }
 .card p { margin:6px 0 0; color:var(--muted); font-size:.92rem; }
 
 /* Box v1 additions (2026-12-16): comparison page + service ledger.
@@ -456,7 +451,17 @@ img { max-width: 100%; }
 
 /* --- Type & rhythm --- */
 p { margin: 0 0 1.2em; }
-h1 { font-size: 1.875rem; line-height: 1.45; margin: 0 0 14px; }
+h1 {
+  font-size: 1.875rem;
+  line-height: 1.45;
+  margin: 0 0 14px;
+  /* Break at phrase boundaries (文節) instead of mid-word, and balance
+     the lines so a heading never ends in a one-character orphan line. */
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+/* Supplement split off from a long article title, shown under the H1. */
+.article-subtitle { font-size: 0.88rem; color: var(--muted); margin: -6px 0 12px; line-height: 1.6; }
 h2 {
   background: var(--band);
   border-left: 6px solid var(--accent);
@@ -482,7 +487,7 @@ h3 {
   background: var(--paper);
   border: 2px solid var(--accent);
   border-radius: 12px;
-  padding: 16px 20px 8px;
+  padding: 16px 20px 20px;
 }
 .summary-box li { font-size: 1.05rem; }
 
@@ -498,7 +503,7 @@ h3 {
 .eyebrow + h2 { margin-top: 0; }
 
 /* Key numbers stand alone, large, in the accent colour. */
-.key-number { font-size: 1.9rem; font-weight: 700; color: var(--num-accent); line-height: 1.3; }
+.key-number { font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1.3; }
 .amount-key { font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
 .meta-line { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
 .meta-line strong { color: var(--ink); }
@@ -597,23 +602,47 @@ h3 {
 .btn-sm { min-height: 48px; font-size: 0.95rem; padding: 8px 36px 8px 16px; }
 .cta-stack { display: grid; gap: 12px; margin: 20px 0 8px; }
 
-/* --- Hero (top page) --- */
+/* --- Hero (top page): the photo flows into the band through a
+   gradient instead of an opaque box overlapping the car. --- */
 .hero { margin: -28px -20px 26px; }
-.hero-photo { width: 100%; height: 300px; object-fit: cover; display: block; }
-.hero-band {
-  background: rgba(9, 74, 61, 0.94);
-  color: #fff;
-  margin: -64px 14px 0;
-  position: relative;
-  border-radius: 12px;
-  padding: 20px 20px 14px;
-  box-shadow: 0 6px 20px rgba(28, 43, 51, 0.18);
+.hero-photo-wrap { position: relative; }
+.hero-photo { width: 100%; height: 300px; object-fit: cover; object-position: 50% 60%; display: block; }
+.hero-photo-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 25%;
+  background: linear-gradient(to bottom, rgba(11, 92, 77, 0) 0%, var(--accent) 100%);
 }
-.hero-band h1 { color: #fff; margin: 0 0 8px; }
-.hero-sub { margin: 0; font-size: 0.98rem; }
+.hero-band {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 20px 20px;
+}
+.hero-band h1 { color: #fff; margin: 0 0 6px; }
+.hero-line { display: block; }
+.hero-sub { margin: 0 0 14px; font-size: 0.98rem; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1.5px solid #fff;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none !important;
+}
+.hero-chip:active { background: rgba(255, 255, 255, 0.18); }
 @media (max-width: 640px) {
   .hero { margin: -28px -14px 26px; }
   .hero-photo { height: 290px; }
+  .hero-band { padding-left: 14px; padding-right: 14px; }
 }
 
 /* --- Number chips --- */
@@ -626,9 +655,11 @@ h3 {
   padding: 10px 6px 8px;
   text-align: center;
 }
-.num-chip .n { display: block; font-size: 1.7rem; font-weight: 700; color: var(--num-accent); line-height: 1.25; }
+.num-chip .n { display: block; font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1.25; }
 .num-chip .l { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-.num-chip .n.small { font-size: 1.3rem; }
+/* The date chip stays on one line at the same visual height as the
+   big-number chips (it used to wrap to 3 lines and break the row). */
+.num-chip .n.date { font-size: 1rem; line-height: 2.25; white-space: nowrap; }
 
 /* --- Situation cards (2x2 on the top page) --- */
 .situation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
@@ -637,7 +668,7 @@ h3 {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 16px 16px 14px;
+  padding: 16px 16px 20px;
   text-decoration: none !important;
   color: var(--ink) !important;
   position: relative;
@@ -657,24 +688,23 @@ h3 {
 }
 .situation-card:active { background: var(--band); }
 
-/* --- Purpose cards (comparison) --- */
+/* --- Purpose cards (comparison): one colour system for every card —
+   white body, thin deep-green frame, pale-green tab band; the purpose
+   is told apart by the line icon in the tab, not by colour. --- */
 .purpose-grid { display: grid; gap: 16px; margin: 16px 0 8px; }
-.purpose-card { border: 3px solid var(--pc, var(--accent)); border-radius: 12px; background: var(--paper); overflow: hidden; }
-.pc-green { --pc: #0b5c4d; }
-.pc-blue { --pc: #1e50a2; }
-.pc-orange { --pc: #c2410c; }
-.pc-purple { --pc: #5b5bd6; }
-.purpose-tab { background: var(--pc); color: #fff; font-weight: 700; padding: 7px 16px; font-size: 0.98rem; }
-.purpose-body { padding: 14px 18px 18px; }
+.purpose-card { border: 1.5px solid var(--accent); border-radius: 12px; background: var(--paper); overflow: hidden; }
+.purpose-tab { background: var(--band); color: var(--accent); font-weight: 700; padding: 7px 16px; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.purpose-tab img { width: 22px; height: 22px; display: block; }
+.purpose-body { padding: 14px 18px 20px; }
 .purpose-name { font-weight: 700; font-size: 1.12rem; }
-.purpose-num { font-size: 2rem; font-weight: 700; color: var(--pc); line-height: 1.3; margin: 2px 0 4px; }
+.purpose-num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.3; margin: 2px 0 4px; }
 .purpose-body p { margin: 0 0 6px; font-size: 0.96rem; }
 .purpose-links { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 12px; }
 .purpose-links .btn { flex: 1 1 180px; }
 .purpose-links .detail-link { font-weight: 700; white-space: nowrap; }
 
 /* --- Per-company spec cards --- */
-.spec-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 18px; margin: 0 0 18px; }
+.spec-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 20px; margin: 0 0 18px; }
 .spec-card-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-bottom: 6px; }
 .spec-card-name { font-size: 1.15rem; font-weight: 700; }
 .spec-card-name a { color: var(--ink); text-decoration: none; }
@@ -736,13 +766,13 @@ h3 {
 .refund-row .rb-amount { font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
 .rb-track { background: var(--band); border-radius: 6px; height: 14px; margin-top: 6px; }
 .rb-fill { background: var(--accent); height: 100%; border-radius: 6px; }
-.rb-fill.orange { background: var(--num-accent); }
+.rb-fill.orange { background: var(--estimate); }
 
 /* --- Article cards with thumbnails (top page) --- */
 .post-list { list-style: none; padding: 0; display: grid; gap: 16px; margin: 16px 0 8px; }
 .post-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 1px 3px rgba(28, 43, 51, 0.07); }
 .post-card img { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 630; object-fit: cover; }
-.post-card-body { padding: 12px 16px 16px; }
+.post-card-body { padding: 12px 16px 20px; }
 .post-card a { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
 .post-card a::after { content: ""; position: absolute; inset: 0; }
 .post-card p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
@@ -750,7 +780,7 @@ h3 {
 .post-card .post-date { font-size: 0.8rem; color: var(--muted); }
 
 /* --- Lead box (article / section summaries) --- */
-.lead-box { background: var(--lead-bg); border-left: 6px solid var(--num-accent); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 24px; }
+.lead-box { background: var(--lead-bg); border-left: 6px solid var(--accent); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 24px; }
 .lead-box p { margin: 0; font-size: 0.98rem; }
 
 /* --- Chapter images --- */
@@ -765,4 +795,30 @@ h3 {
 
 /* Comparison tables: the 3-column splits can fit the phone width. */
 .compare-table.fit { min-width: 0; }
-.sim-box-estimate { border-left-color: var(--num-accent); }
+.sim-box-estimate { border-left-color: var(--estimate); }
+
+/* --- Service detail spec lists (round 13): on phones the 2-column
+   table collapses into unreadable vertical strips, so the detail
+   pages use a stacked definition list (band heading, then the value);
+   the 2-column form returns at 600px and up. --- */
+.spec-list {
+  margin: 16px 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.spec-item + .spec-item { border-top: 1px solid var(--line); }
+.spec-item dt {
+  background: var(--band);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 7px 14px 5px;
+}
+.spec-item dd { margin: 0; padding: 8px 14px 12px; font-size: 0.95rem; }
+@media (min-width: 600px) {
+  .spec-item { display: grid; grid-template-columns: 11em 1fr; }
+  .spec-item dt { font-size: 0.95rem; padding: 10px 12px; }
+  .spec-item dd { padding: 10px 12px; }
+}

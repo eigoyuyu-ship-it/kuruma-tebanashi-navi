@@ -55,17 +55,24 @@ const jsonLd = [{
 ---
 <BaseLayout title="車の手放し方ナビ" jsonLd={jsonLd}>
   <section class="hero">
-    <img class="hero-photo" src="/images/hero-house-car.webp" alt="実家の一軒家の前に停めたセダン" width="1560" height="900" />
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="/images/hero-house-car.webp" alt="実家のカーポートに停まったままの親の車と、鍵を手に立つ家族の後ろ姿" width="1568" height="896" />
+    </div>
     <div class="hero-band">
-      <h1>親の車・自分の車の、手放し方を比べる</h1>
-      <p class="hero-sub">買取・廃車・名義変更の条件を、公式情報と確認日つきで整理しています</p>
+      <h1><span class="hero-line">親の車・相続した車の</span><span class="hero-line">手放し方を比べる</span></h1>
+      <p class="hero-sub">公式情報を確認日つきで整理</p>
+      <div class="hero-chips">
+        <a class="hero-chip" href="/articles/sozoku-shita-kuruma/">相続した車</a>
+        <a class="hero-chip" href="/articles/ugokanai-shaken-gire/">動かない車</a>
+        <a class="hero-chip" href="/articles/menkyo-henno-shien/">免許返納</a>
+      </div>
     </div>
   </section>
 
   <div class="num-chips">
     <div class="num-chip"><span class="n">{compareCount}社</span><span class="l">比べる会社</span></div>
     <div class="num-chip"><span class="n">{procedures.length}件</span><span class="l">手続き台帳</span></div>
-    <div class="num-chip"><span class="n small">{cm}月{cd}日</span><span class="l">最終確認（{cy}年）</span></div>
+    <div class="num-chip"><span class="n date">{cy}.{String(cm).padStart(2, '0')}.{String(cd).padStart(2, '0')}</span><span class="l">最終確認</span></div>
   </div>
 
   <p class="eyebrow">By Situation</p>
@@ -81,7 +88,7 @@ const jsonLd = [{
   </div>
 
   <div class="cta-stack">
-    <a class="btn btn-blue" href="/tebanashi-saki-hikaku/">手放し方を比べる</a>
+    <a class="btn btn-green" href="/tebanashi-saki-hikaku/">手放し方を比べる</a>
     <a class="btn btn-green-outline" href="/tools/tedori-simulator/">手取りの目安を計算する</a>
   </div>
 
@@ -135,7 +142,6 @@ const jsonLd = [{
     <ul class="post-list">
       {articles.map((a) => (
         <li class="post-card">
-          {a.data.eyecatch && <img src={a.data.eyecatch} alt="" width="1200" height="630" loading="lazy" />}
           <div class="post-card-body">
             <div class="post-meta"><span class="chip">{a.data.pillar}</span><span class="post-date">確認日：{fmtDate(a.data.checkedDate)}</span></div>
             <a href={`/articles/${a.id}/`}>{a.data.title}</a>

@@ -18,7 +18,7 @@ const haisha = aff('a8-carnext-haisha');
 
 type Card = {
   tab: string;
-  color: string;
+  icon: string;
   name: string;
   num: string;
   text: string;
@@ -29,7 +29,7 @@ type Card = {
 const cards: Card[] = [
   {
     tab: '電話を少なく',
-    color: 'pc-green',
+    icon: '/images/icons/purpose-phone.svg',
     name: 'カーネクスト',
     num: '1社',
     text: '連絡が来るのはカーネクスト1社だけです。一括査定のように何社からも電話が来ることはありません。ただし、金額への合意は電話で行います。',
@@ -39,7 +39,7 @@ const cards: Card[] = [
   },
   {
     tab: '動かない車',
-    color: 'pc-blue',
+    icon: '/images/icons/purpose-tow.svg',
     name: 'カーネクスト（廃車買取）',
     num: '0円',
     text: '引取り・レッカー・解体・手続き代行はいずれも無料です（公式確認。一部離島を除く）。動かない車・車検切れの車も対象です。',
@@ -49,7 +49,7 @@ const cards: Card[] = [
   },
   {
     tab: '減額が心配',
-    color: 'pc-orange',
+    icon: '/images/icons/purpose-down.svg',
     name: 'カーネクスト',
     num: '原則なし',
     text: '契約後の減額は原則ありません。事前に伝えた内容と実車の状態に大きな相違があった場合だけ、例外的に価格変更・再査定になることがあります。',
@@ -62,8 +62,8 @@ const cards: Card[] = [
 
 <div class="purpose-grid">
   {cards.map((c, i) => (
-    <article class={`purpose-card ${c.color}`}>
-      <div class="purpose-tab">{c.tab}</div>
+    <article class="purpose-card">
+      <div class="purpose-tab"><img src={c.icon} alt="" width="22" height="22" />{c.tab}</div>
       <div class="purpose-body">
         <span class="purpose-name">{c.name}</span>
         <div class="purpose-num">{c.num}</div>

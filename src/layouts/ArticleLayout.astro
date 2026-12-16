@@ -11,6 +11,8 @@ interface Props {
 const { article } = Astro.props;
 const {
   title,
+  h1Title,
+  subtitle,
   description,
   pillar,
   pubDate,
@@ -108,7 +110,8 @@ if (howtoSteps.length > 0) {
     </nav>
 
     <div class="article-header">
-      <h1>{title}</h1>
+      <h1>{h1Title ?? title}</h1>
+      {subtitle && <p class="article-subtitle">{subtitle}</p>}
       <p class="article-meta">
         <span class="pillar-badge">{pillar}</span>
         公開：{fmt(pubDate)}
@@ -119,14 +122,6 @@ if (howtoSteps.length > 0) {
         この記事には広告が含まれる場合があります（PR）。条件は確認日時点の情報です。手続き前に公式案内で再確認してください。
       </p>
     </div>
-
-    {
-      eyecatch && (
-        <figure class="eyecatch">
-          <img src={eyecatch} alt={title} width="1200" height="630" />
-        </figure>
-      )
-    }
 
     {
       summary.length > 0 && (

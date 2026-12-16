@@ -71,38 +71,27 @@ const jsonLd = [{
   <div class="summary-box">
     <h2>結論（先に要点）</h2>
     <ul>
-      <li>種別：{s.type}。申込経路は{s.route}</li>
-      <li>連絡が来る相手の数：{s.contacts}</li>
-      <li>キャンセル：{s.cancel}</li>
+      <li><strong>種別：</strong>{s.type}。申込経路は{s.route}</li>
+      <li><strong>連絡が来る相手の数：</strong>{s.contacts}</li>
+      <li><strong>キャンセル：</strong>{s.cancel}</li>
     </ul>
   </div>
   <h2>条件の一覧（確認日：{s.checkedDate}）</h2>
-  <p class="scroll-note">表は横にスクロールできます。「確認中」は公式LP・利用規約で確認できなかった項目です。</p>
-  <div class="table-wrap">
-    <table class="spec-table">
-      <tbody>
-        {specRows.map(([k, v]) => (
-          <tr><th>{k}</th><td>{v}</td></tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <p class="scroll-note">「確認中」は公式LP・利用規約で確認できなかった項目です。</p>
+  <dl class="spec-list">
+    {specRows.map(([k, v]) => (
+      <div class="spec-item"><dt>{k}</dt><dd>{v}</dd></div>
+    ))}
+  </dl>
   <h2>特徴と注意点</h2>
   <p>{s.features}</p>
   <h2>項目ごとの確認状況</h2>
   <p>条件6項目について、項目単位の状態（一次確認済み／公式に記載なし／未調査／対象外）と、根拠を確認した出典・確認日です。「公式に記載なし」は調べた結果の記録で、条件を確認できたこととは区別しています。</p>
-  <div class="table-wrap">
-    <table class="spec-table">
-      <tbody>
-        {statusRows.map((r) => (
-          <tr>
-            <th>{r.label}</th>
-            <td>{r.statusLabel}（確認日：{r.checkedDate}、<a href={r.sourceUrl} rel="noopener" target="_blank">出典</a>）</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <dl class="spec-list">
+    {statusRows.map((r) => (
+      <div class="spec-item"><dt>{r.label}</dt><dd>{r.statusLabel}（確認日：{r.checkedDate}、<a href={r.sourceUrl} rel="noopener" target="_blank">出典</a>）</dd></div>
+    ))}
+  </dl>
   {showAffiliate && (
     <>
       <h2>申込先</h2>
