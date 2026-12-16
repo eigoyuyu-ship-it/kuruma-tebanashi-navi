@@ -5,92 +5,127 @@ import services from '../../data/services.json';
 // 比較表の行は、一次確認済みの範囲（各社公式LP・利用規約・公式案内の観測）だけで作る。
 // 台帳（services.json）の10社はそこから読み、台帳未収録の観測済み4社は下に足す。
 // 条件が確認できないセルは「確認中」と明記し、推測値は入れない。
+// 掲載の規則（/about の比較基準と一致させること）：
+// - 比べるのは種別＋条件6項目（連絡の数／申込経路／減額条件／キャンセル／入金の起算日／還付金の受取人）。
+// - 条件6項目のうち5項目以上を確認できた行だけをメイン表に載せ、4項目以下は「条件を確認中の会社」に分ける。
+// - 並び順は種別の順（廃車買取→事故車専門→輸入車専門→オークション型→一括査定→その他の買取）、
+//   同じ種別の中では会社名の五十音順。提携の有無で並び順は変えない。最後に「自分で抹消」の行を置く。
+// - 「還付金の受取人」は重量税・自賠責についての列（自動車税の還付は4月1日時点の納税者に県から戻り、
+//   業者で差が出ないため）。公式に受取人の明記が確認できない場合は「記載なし」と書く。
+// - 故人名義・相続の可否は差が出にくいため表の列にせず、サービス台帳の各社ページで扱う。
 type Row = {
-name: string;
-slug?: string;
-contacts: string;
-route: string;
-inheritance: string;
-reduction: string;
-cancel: string;
-payment: string;
-refund: string;
+  name: string;
+  slug?: string;
+  type: string;
+  yomi: string;
+  contacts: string;
+  route: string;
+  reduction: string;
+  cancel: string;
+  payment: string;
+  refundRecipient: string;
+};
+// 台帳の refund（還付金の内訳の詳しい説明）から、比較表の「受取人」列を作る。
+// 受取人の明記が公式に確認できた会社はないため、原則は「記載なし」。
+// 例外は、自動車税の扱いまで含めて案内が確認できたカーネクストだけ注記を付ける。
+const refundRecipientBySlug: Record<string, string> = {
+  carnext: '記載なし（重量税・自賠責について。自動車税は手続き代行のうえ本人へ還付）',
+  haishall: '記載なし（還付金の金額はLPで訴求しているが、受取人の明記はなし）',
 };
 const fromLedger: Row[] = services.map((s) => ({
-name: s.name,
-slug: s.slug,
-contacts: s.contacts,
-route: s.route,
-inheritance: s.inheritance,
-reduction: s.reduction,
-cancel: s.cancel,
-payment: s.payment,
-refund: s.refund,
+  name: s.name,
+  slug: s.slug,
+  type: s.type,
+  yomi: s.yomi,
+  contacts: s.contacts,
+  route: s.route,
+  reduction: s.reduction,
+  cancel: s.cancel,
+  payment: s.payment,
+  refundRecipient: refundRecipientBySlug[s.slug] ?? '記載なし',
 }));
 const extraRows: Row[] = [
-{
-name: '車買取のチョージン',
-contacts: '1社のみ（最高額の提携店1社だけを紹介）',
-route: '電話必須（金額提示は電話。申込はWebフォーム約20秒）',
-inheritance: '確認中',
-reduction: '確認中',
-cancel: '成約後の契約解除手数料30,000円がかかる場合あり（契約前のキャンセルは無料）',
-payment: '必要書類を不備なく預けてから1週間以内に振込',
-refund: '確認中',
-},
-{
-name: '廃車ラボ',
-contacts: '1社（相談窓口が直接対応）',
-route: '電話・メール・LINE中心',
-inheritance: '故人名義・書類不安も対象',
-reduction: '確認中',
-cancel: '確認中',
-payment: '確認中',
-refund: '重量税・自賠責・自動車税の還付の仕組みを体系的に説明し、買取か廃車かを還付金込みで判定する案内あり',
-},
-{
-name: 'カーセンサー車買取',
-contacts: '一括査定は最大30社／オークションは電話1社のみ（2つのプランから選べる）',
-route: 'Web（個人情報なしで使える相場シミュレーションあり）',
-inheritance: '確認中',
-reduction: '確認中',
-cancel: '確認中',
-payment: '確認中',
-refund: '確認中',
-},
-{
-name: 'ガリバー',
-contacts: '1社（店舗査定／出張査定）',
-route: 'Web申込→電話連絡→店舗／出張査定',
-inheritance: '確認中',
-reduction: '確認中',
-cancel: '確認中',
-payment: '売却車両と書類を預かってから最短3〜4営業日以内に振込',
-refund: '確認中',
-},
+  {
+    name: '車買取のチョージン',
+    type: '一括査定（紹介型）',
+    yomi: 'ちょーじん',
+    contacts: '1社のみ（最高額の提携店1社だけを紹介）',
+    route: '電話必須（金額提示は電話。申込はWebフォーム約20秒）',
+    reduction: '確認中',
+    cancel: '成約後の契約解除手数料30,000円がかかる場合あり（契約前のキャンセルは無料）',
+    payment: '必要書類を不備なく預けてから1週間以内に振込',
+    refundRecipient: '記載なし',
+  },
+  {
+    name: '廃車ラボ',
+    type: '廃車買取',
+    yomi: 'はいしゃらぼ',
+    contacts: '1社（相談窓口が直接対応）',
+    route: '電話・メール・LINE中心',
+    reduction: '確認中',
+    cancel: '確認中',
+    payment: '確認中',
+    refundRecipient: '記載なし（還付金込みで判定する案内あり）',
+  },
+  {
+    name: 'カーセンサー車買取',
+    type: '一括査定／オークション型',
+    yomi: 'かーせんさー',
+    contacts: '一括査定は最大30社／オークションは電話1社のみ（2つのプランから選べる）',
+    route: 'Web（個人情報なしで使える相場シミュレーションあり）',
+    reduction: '確認中',
+    cancel: '確認中',
+    payment: '確認中',
+    refundRecipient: '記載なし',
+  },
+  {
+    name: 'ガリバー',
+    type: '買取（店舗・出張査定）',
+    yomi: 'がりばー',
+    contacts: '1社（店舗査定／出張査定）',
+    route: 'Web申込→電話連絡→店舗／出張査定',
+    reduction: '確認中',
+    cancel: '確認中',
+    payment: '売却車両と書類を預かってから最短3〜4営業日以内に振込',
+    refundRecipient: '記載なし',
+  },
 ];
 const selfRow: Row = {
-name: '自分で抹消手続きをする（広告ではありません）',
-contacts: 'なし（自分で窓口へ）',
-route: '運輸支局／軽自動車検査協会の窓口（平日）',
-inheritance: '相続の場合は戸籍等の追加書類が必要になることがある',
-reduction: 'なし',
-cancel: 'なし',
-payment: 'なし（還付は各窓口・税務署等から）',
-refund: '自動車税・重量税・自賠責の還付は自分で申請する。重量税の還付は抹消登録と同時申請が必要',
+  name: '自分で抹消手続きをする（広告ではありません）',
+  type: '自分で手続き',
+  yomi: 'じぶん',
+  contacts: 'なし（自分で窓口へ）',
+  route: '運輸支局／軽自動車検査協会の窓口（平日）',
+  reduction: 'なし',
+  cancel: 'なし',
+  payment: 'なし（還付は各窓口・税務署等から）',
+  refundRecipient: '本人（自分で申請する）',
 };
-const rows: Row[] = [...fromLedger,...extraRows, selfRow];
+const isFilled = (v: string) => !v.startsWith('確認中');
+const filledCount = (r: Row) =>
+  [r.contacts, r.route, r.reduction, r.cancel, r.payment, r.refundRecipient].filter(isFilled).length;
+const typeRank = (t: string) =>
+  t.includes('廃車') ? 0 :
+  t.includes('事故車') ? 1 :
+  t.includes('輸入車') ? 2 :
+  t.includes('オークション') ? 3 :
+  t.includes('一括査定') ? 4 : 5;
+const byRule = (a: Row, b: Row) =>
+  typeRank(a.type) - typeRank(b.type) || a.yomi.localeCompare(b.yomi, 'ja');
+const allRows: Row[] = [...fromLedger, ...extraRows];
+const mainRows: Row[] = [...allRows.filter((r) => filledCount(r) >= 5).sort(byRule), selfRow];
+const pendingRows: Row[] = allRows.filter((r) => filledCount(r) < 5).sort(byRule);
 const checkedDate = '2026-12-16';
 const jsonLd = [{
-'@context': 'https://schema.org',
-'@type': 'WebPage',
-name: '手放し先の比較（連絡の数・キャンセル費用・入金時期）',
-url: new URL('/tebanashi-saki-hikaku/', Astro.site).href,
-inLanguage: 'ja',
-description: '車の手放し先を、連絡が来る相手の数・減額条件・キャンセル費用・入金の起算日・還付金の内訳・相続対応・申込経路の7点で比べる比較ページ。条件は一次情報で確認し、確認できない項目は「確認中」と明記する。',
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '手放し先の比較（連絡の数・キャンセル費用・入金時期）',
+  url: new URL('/tebanashi-saki-hikaku/', Astro.site).href,
+  inLanguage: 'ja',
+  description: '車の手放し先を、種別・連絡が来る相手の数・減額条件・キャンセル費用・入金の起算日・還付金（重量税・自賠責）の受取人・申込経路で比べる比較ページ。条件は一次情報で確認し、確認できない項目は「確認中」と明記する。条件6項目のうち5項目以上を確認できた会社だけを表に載せる。',
 }];
 ---
-<BaseLayout title="手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる" description="車の手放し先（廃車買取・一括査定・オークション型・自分で抹消）を、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金の内訳、故人名義・相続でも進められるか、電話必須かWeb・LINE完結かの7点で比較。確認できない条件は「確認中」と明記します。" jsonLd={jsonLd}>
+<BaseLayout title="手放し先の比較｜連絡の数・キャンセル費用・入金時期で比べる" description="車の手放し先（廃車買取・一括査定・オークション型・自分で抹消）を、種別、連絡が来る相手の数、契約後の減額条件、キャンセル期間と費用、入金の起算日、還付金（重量税・自賠責）の受取人は誰か、電話必須かWeb・LINE完結かで比較。確認できない条件は「確認中」と明記し、条件を5項目以上確認できた会社だけを表に載せます。" jsonLd={jsonLd}>
 <p class="pr-disclosure">
 このページには広告（アフィリエイトリンク）が含まれます（PR）。掲載している条件は、各社の公式LP・利用規約・公式案内を{checkedDate}に確認した時点の情報です。確認できなかった条件は「確認中」と明記しています。申込の前に、必ず各社の公式案内と申込画面で最新の条件を再確認してください。査定額・買取価格は断定しません。
 </p>
@@ -99,34 +134,35 @@ description: '車の手放し先を、連絡が来る相手の数・減額条件
 <h2>結論（先に要点）</h2>
 <ul>
 <li>「一括査定」と名乗っていても、実際に連絡が来る相手の数は1社だけのものから最大30社まで大きな差があります。電話が苦手なら、連絡先が絞られる型を選んでください</li>
-<li>キャンセルの費用は「無料」から「確定買取金額の10%」まで差があり、会社によっては金額を口頭で承諾した時点で費用が発生する規約になっています。金額を聞いた場で承諾しないことが大切です</li>
-<li>還付金（自動車税など）が査定額に含まれるか、別に後日戻るかは会社ごとに違います。総額で比べるときは、この扱いまで含めて見てください</li>
+<li>キャンセルの費用は「無料」から「確定買取金額の10%」まで差があり、会社によっては金額を口頭で承諾した時点で契約が成立する作りになっています。金額を聞いた場で承諾しないことが大切です</li>
+<li>還付金（重量税・自賠責）が、本人に直接返るのか買取額に含まれるのかは会社ごとに違います。総額で比べるときは、「還付金の受取人」の列まで含めて見てください</li>
+<li>この表に載せているのは、条件6項目のうち5項目以上を一次情報で確認できた会社だけです。確認が済んでいない会社は、下の「条件を確認中の会社」に名前と種別だけを置いています</li>
 </ul>
 </div>
 
 <h2>車の状態と事情で、先に絞る</h2>
 <ul>
-<li><strong>動かない・車検切れ・事故車</strong>：廃車買取・事故車専門の行（カーネクスト、ハイシャル、ソコカラ、タウ、廃車ラボ）から見てください</li>
-<li><strong>電話のやりとりを減らしたい</strong>：「連絡が来る相手の数」が1社〜3社に絞られる型（ユーカーパック、MOTA、CTN、チョージン）と、Web完結の輸入車買取センターが候補です</li>
+<li><strong>動かない・車検切れ・事故車</strong>：廃車買取の行（カーネクスト、ソコカラ）から見てください。事故車専門のタウは、条件の確認が済み次第この表に載せます（下の「条件を確認中の会社」参照）</li>
+<li><strong>電話のやりとりを減らしたい</strong>：連絡が来る相手の数が1社に絞られる型（カーネクスト、チョージン）と、Web完結の輸入車買取センターが候補です。ただし、チョージンは金額の提示が電話ですし、カーネクストも金額への合意は電話で行います。「電話必須かWeb・LINE完結か」の列で、申込だけでなく金額の提示・合意までWebで済むかを確認してください</li>
 <li><strong>輸入車</strong>：輸入車買取センターの行を見てください（国産車は対象外寄りです）</li>
-<li><strong>名義人が故人・相続が絡む</strong>：先に<a href="/procedures/">手続き台帳</a>で名義と抹消の手順を確認し、「故人名義・相続でも進められるか」の列で対象と明記されている会社から進めてください</li>
+<li><strong>名義人が故人・相続が絡む</strong>：先に<a href="/procedures/">手続き台帳</a>で名義と抹消の手順を確認してください。相続でも進められるかは、可否だけでは会社ごとの差が出にくいため、この表の列にはしていません。各社の案内（書類の案内や代行の有無）は<a href="/services/">サービス台帳</a>の各社ページの「故人名義・相続でも進められるか」の項目で確認してください</li>
 <li><strong>業者に頼まず自分で手続きしたい</strong>：最後の行「自分で抹消手続きをする」と<a href="/procedures/">手続き台帳</a>を見てください</li>
 </ul>
 
-<h2>比べる表1：連絡と申込の進み方</h2>
-<p class="scroll-note">表は横にスクロールできます。条件の確認日：{checkedDate}。</p>
+<h2>比べる表1：種別と申込の進み方</h2>
+<p class="scroll-note">表は横にスクロールできます。条件の確認日：{checkedDate}。並び順は、種別（廃車買取→事故車専門→輸入車専門→オークション型→一括査定→その他の買取）の順で、同じ種別の中では会社名の五十音順です。提携の有無で並び順は変えていません。</p>
 <div class="table-wrap">
 <table class="compare-table">
 <thead>
-<tr><th>手放し先</th><th>連絡が来る相手の数</th><th>電話必須かWeb・LINE完結か</th><th>故人名義・相続でも進められるか</th></tr>
+<tr><th>手放し先</th><th>種別</th><th>連絡が来る相手の数</th><th>電話必須かWeb・LINE完結か</th></tr>
 </thead>
 <tbody>
-{rows.map((r) => (
+{mainRows.map((r) => (
 <tr>
-<td>{r.slug? <a href={`/services/${r.slug}/`}>{r.name}</a>: r.name}</td>
+<td>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}</td>
+<td>{r.type}</td>
 <td>{r.contacts}</td>
 <td>{r.route}</td>
-<td>{r.inheritance}</td>
 </tr>
 ))}
 </tbody>
@@ -134,46 +170,56 @@ description: '車の手放し先を、連絡が来る相手の数・減額条件
 </div>
 
 <h2>比べる表2：お金と条件</h2>
-<p class="scroll-note">表は横にスクロールできます。「確認中」は、公式LP・利用規約で確認できなかった項目です。申込時に各社へ確認してください。</p>
+<p class="scroll-note">表は横にスクロールできます。「確認中」は、公式LP・利用規約で確認できなかった項目です。申込時に各社へ確認してください。「還付金の受取人」は重量税・自賠責についての列です。自動車税の還付は、誰が抹消しても4月1日時点の納税者に県から戻るため、列にしていません。</p>
 <div class="table-wrap">
 <table class="compare-table">
 <thead>
-<tr><th>手放し先</th><th>契約後の減額条件</th><th>キャンセル期間と費用</th><th>入金の起算日</th><th>還付金の内訳</th></tr>
+<tr><th>手放し先</th><th>契約後の減額条件</th><th>キャンセル期間と費用</th><th>入金の起算日</th><th>還付金（重量税・自賠責）の受取人は誰か</th></tr>
 </thead>
 <tbody>
-{rows.map((r) => (
+{mainRows.map((r) => (
 <tr>
-<td>{r.slug? <a href={`/services/${r.slug}/`}>{r.name}</a>: r.name}</td>
+<td>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}</td>
 <td>{r.reduction}</td>
 <td>{r.cancel}</td>
 <td>{r.payment}</td>
-<td>{r.refund}</td>
+<td>{r.refundRecipient}</td>
 </tr>
 ))}
 </tbody>
 </table>
 </div>
 
-<h2>表を読むときの注意</h2>
+<h2>条件を確認中の会社</h2>
+<p>次の会社は、条件6項目（連絡の数／申込経路／減額条件／キャンセル／入金の起算日／還付金の受取人）のうち確認できたのが4項目以下だったため、上の表には載せていません。確認が進み、5項目以上そろった会社から表へ移します。「確認中」は不利という意味ではありません。条件が公開されていない会社ほど、申込前の確認が大切です。</p>
 <ul>
-<li><strong>タウの規約条件は特に見てください</strong>：タウは「お客様の負担は0円」と訴求する一方、利用規約では、提示した買取価格を承諾したのに契約に至らない場合に査定手数料20,000円（第8条。承諾は電話口頭でも同じ扱い）、契約成立後1週間以内の解約は確定買取金額の10%・1週間経過後は解約不可（第14条）、書類提出が指定期日から7営業日遅れると50,000円と定めています。訴求と規約がずれる会社があるため、この表では規約側の条件を載せています</li>
-<li><strong>「確認中」は不利という意味ではありません</strong>：公式ページで確認できなかっただけです。条件が公開されていない会社ほど、申込前の確認が大切です</li>
-<li><strong>車選びドットコム買取はこの表に載せていません</strong>：申込ボタンの遷移先がMOTA車買取の申込ページになっており、実体がMOTAのため、二重に数えないためです</li>
-<li>この表は点数や順位を付けていません。車の状態と事情で候補が変わるため、7つの列で自分の条件に合う行を選ぶ使い方を想定しています。各社の詳しい条件は<a href="/services/">サービス台帳</a>の各社ページに、出典と確認日つきで整理しています</li>
+{pendingRows.map((r) => (
+<li>{r.slug ? <a href={`/services/${r.slug}/`}>{r.name}</a> : r.name}（{r.type}）：条件6項目中{filledCount(r)}項目を確認済み</li>
+))}
 </ul>
 
-<h2>申し込む（当サイトの主な案内先）</h2>
+<h2>表を読むときの注意</h2>
+<ul>
+<li><strong>金額を口頭で承諾した時点で、契約が成立する会社があります</strong>：カーネクストは公式案内で、電話で提示額に合意した時点で契約が成立すると明記しています。金額を聞いたその場で承諾せず、いったん電話を切ってから考える進め方が安全です</li>
+<li><strong>キャンセル費用の例（提携の有無にかかわらず、確認できたものを並べています）</strong>：カーネクストは契約解除手数料30,000円（発生する時点は、利用規約と公式案内で表現が異なり確認中）、ハイシャルは成約後のキャンセル料30,000円、チョージンは成約後の契約解除手数料30,000円がかかる場合あり、とそれぞれ公式に書いています</li>
+<li><strong>「還付金の受取人」が「記載なし」の会社が多い理由</strong>：重量税・自賠責の還付を「本人に返す」と公式に明記している会社は、確認した範囲では見つかりませんでした。明記がない会社では、還付が買取額に含まれる扱いになっていることがあります。申込の前に、還付を誰が受け取るのかを書面で確認してください</li>
+<li><strong>「確認中」は不利という意味ではありません</strong>：公式ページで確認できなかっただけです</li>
+<li><strong>車選びドットコム買取はこの表に載せていません</strong>：申込ボタンの遷移先がMOTA車買取の申込ページになっており、実体がMOTAのため、二重に数えないためです</li>
+<li>この表は点数や順位を付けていません。車の状態と事情で候補が変わるため、列の条件で自分の事情に合う行を選ぶ使い方を想定しています。各社の詳しい条件は<a href="/services/">サービス台帳</a>の各社ページに、出典と確認日つきで整理しています</li>
+</ul>
+
+<h2>申し込む（広告提携先（PR））</h2>
 <p>動かない車・車検切れ・低年式の車は廃車買取、まだ走る車は中古車買取、電話の相手を1社に絞りたい場合はオークション型が入口になります。いずれも、金額を聞いたその場で承諾せず、キャンセル条件を確認してから進めてください。</p>
-<p><a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" rel="nofollow">下取り0円の車も高価買取いたします！（カーネクスト廃車買取）</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+8LM2HU+32YG+5ZMCI" alt="" /></p>
-<p><a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+8MSXPE+32YG+HVFKY" rel="nofollow"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK83+8MSXPE+32YG+HVFKY" alt="" /></p>
-<p><a href="https://px.a8.net/svt/ejp?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" rel="nofollow">1回の査定で最大8000店が金額提示！</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIK83+9JJRZ6+3O80+5YRHE" alt="" /></p>
+{services.flatMap((s) => s.affiliate.map((a) => (
+<p><a href={a.url} rel="nofollow">{a.label}</a><img border="0" width="1" height="1" src={a.pixel} alt="" /></p>
+)))}
 <p>カーネクストの申込の流れと注意点は<a href="/articles/carnext-satei-flow/">カーネクストの査定申込の流れと注意点</a>に整理しています。一括査定の仕組み自体は<a href="/articles/ikkatsu-satei-shikumi/">一括査定の仕組みと、申込後に起きること</a>を見てください。</p>
 
 <section class="sources">
 <h2>出典</h2>
 <ul>
 <li>各社の公式LP・利用規約・公式案内（{checkedDate}確認）。会社ごとの出典は<a href="/services/">サービス台帳</a>の各社ページに記載しています</li>
-<li>タウの利用規約第8条・第14条・第15条は、条文番号つきで引用する複数の第三者記事の一致で確認しました（規約本文の直接取得は未了のため、各社ページでは「一次確認に準ずる情報」として扱っています）</li>
+<li>タウの利用規約の条件は、規約本文の一次確認が取れていないため、このページには載せていません。確認が取れ次第、出典つきで追記します</li>
 <li>自分で抹消手続きをする場合の手数料・還付の扱いは<a href="/procedures/">手続き台帳</a>（国土交通省・国税庁等の一次情報、確認日つき）に基づきます</li>
 </ul>
 </section>

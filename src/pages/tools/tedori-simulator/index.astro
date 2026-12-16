@@ -22,7 +22,7 @@ const jsonLd = [{
 <ul>
 <li>分かること：手続きをすれば戻る税金（自動車税・自動車重量税の還付）の額と、自賠責保険の返戻金の上限の目安。計算式と税率・料率の根拠は、このページの下に全て書いてあります</li>
 <li>分からないこと：車そのものの価値（買取の査定額・相場）。これは車の状態を見て査定で決まるため、このツールでは出しません</li>
-<li>結果は「確定分」と「上限の目安」と「査定で決まる部分」に分けて表示します。合算して1つの金額にはしません</li>
+<li>結果は「制度上の還付額」と「上限の目安」と「査定で決まる部分」に分けて表示します。合算して1つの金額にはしません。制度上の還付額は、業者に任せる場合は業者が受け取って買取額に含める契約になっていることがあります</li>
 </ul>
 </div>
 
@@ -32,8 +32,10 @@ const jsonLd = [{
 <fieldset class="sim-field">
 <legend>手放し方</legend>
 <label><input type="radio" name="disposal" value="scrap" checked /> 解体して廃車にする（抹消登録をする）</label>
+<label><input type="radio" name="disposal" value="agent" /> 業者に任せる（解体するか、輸出・再販するかは業者次第）</label>
+<label><input type="radio" name="disposal" value="temp" /> 一時抹消する（解体せずに保管する）</label>
 <label><input type="radio" name="disposal" value="sell" /> 買取・売却する（名義変更になる）</label>
-<p class="sim-note">名義変更（売却）では、税金の還付も自賠責の返戻も発生しません。その場合は結果が全て0円になり、確認すべき点だけを表示します。</p>
+<p class="sim-note">名義変更（売却）では、税金の還付も自賠責の返戻も発生しません。その場合は結果が全て0円になり、確認すべき点だけを表示します。業者に任せる場合は、重量税の還付が「解体なら発生する／輸出・再販なら発生しない」の2通りになるため、両方を表示します。</p>
 </fieldset>
 
 <fieldset class="sim-field">
@@ -133,7 +135,9 @@ const jsonLd = [{
 <label>契約期間：
 <select name="jibaicontract" id="jibaicontract">
 <option value="24" selected>24か月</option>
+<option value="25">25か月</option>
 <option value="36">36か月</option>
+<option value="37">37か月</option>
 </select></label>
 <label>自賠責の残り：
 <select name="jibairest" id="jibairest">
@@ -167,15 +171,16 @@ const jsonLd = [{
 <h2>計算結果（内訳）</h2>
 
 <div class="sim-box sim-box-fixed">
-<h3>確定分（手続きをすれば戻る税金）</h3>
+<h3>制度上の還付額（受け取る人は契約で決まります）</h3>
 <dl>
 <dt>自動車税の還付</dt>
 <dd><span class="sim-amount" id="out-tax">−</span><p class="sim-formula" id="out-tax-note"></p></dd>
 <dt>自動車重量税の還付</dt>
 <dd><span class="sim-amount" id="out-weight">−</span><p class="sim-formula" id="out-weight-note"></p></dd>
-<dt>確定分の合計</dt>
+<dt>制度上の還付額の合計</dt>
 <dd><span class="sim-amount sim-total" id="out-fixed-total">−</span></dd>
 </dl>
+<p class="sim-note">この合計は、制度上発生する還付の額です。廃車買取などで業者に任せる場合、還付を業者が受け取って買取額に含める契約になっていることがあります。実際に受け取るのが誰かは、見積書・契約書で確認してください。</p>
 </div>
 
 <div class="sim-box sim-box-estimate">
@@ -198,10 +203,10 @@ const jsonLd = [{
 <ul>
 <li><strong>自動車税の還付</strong>：課税額 ＝ 年税額 ×（4月から抹消登録をした月までの月数）÷ 12（100円未満切り捨て）、還付額 ＝ 年税額 − 課税額。年税額は自家用乗用車の標準税率（排気量別）を使います。出典：各都道府県の税額表と月割還付の計算案内（長野県「自動車税について」ほか）。軽自動車税には月割還付の制度がないため、軽自動車では0円と表示します（翌年度に課税されないよう「税止め」の確認が必要です）</li>
 <li><strong>自動車重量税の還付</strong>：還付額 ＝ 納付した重量税額 × 車検残存期間（月数）÷ 車検有効期間（月数）。納付額は、登録車は「税率（0.5トン・1年あたり）× 車両重量の0.5トン単位の数 × 有効期間の年数」、軽自動車（自家用）は「年3,300円 × 年数」で計算します。税率は当分の間税率4,100円・本則税率2,500円・13年経過5,700円・18年経過6,300円（0.5トン・1年あたり）、軽自動車は年3,300円です。出典：国税庁「使用済自動車に係る自動車重量税廃車還付制度について」（計算式と条件）、国土交通省「自動車重量税額について」・財務省「自動車重量税の概要」（税率）</li>
-<li><strong>自賠責保険の返戻金（上限）</strong>：上限 ＝ 契約時の保険料 × 残り月数 ÷ 契約月数（単純な月割り）。保険料は国土交通省が公表する額（令和6年4月以降始期・離島以外の地域（沖縄県を除く））で、自家用乗用自動車は24か月17,650円・36か月23,690円、軽自動車は24か月17,540円・36か月23,520円です。実際の返戻金は解約保険料表で決まり、この上限より少なくなります。残り期間が1か月未満の場合は返戻金はありません。出典：国土交通省の自賠責保険料の公表値、各保険会社の公式案内</li>
+<li><strong>自賠責保険の返戻金（上限）</strong>：上限 ＝ 契約時の保険料 × 残り月数 ÷ 契約月数（単純な月割り）。保険料は国土交通省が公表する額（令和6年4月以降始期・離島以外の地域（沖縄県を除く））で、自家用乗用自動車は24か月17,650円・25か月18,160円・36か月23,690円・37か月24,190円、軽自動車は24か月17,540円・25か月18,040円・36か月23,520円・37か月24,010円です。実際の返戻金は解約保険料表で決まり、この上限より少なくなります。残り期間が1か月未満の場合は返戻金はありません。出典：国土交通省の自賠責保険料の公表値、各保険会社の公式案内</li>
 <li><strong>リサイクル料金</strong>：中古車として売る場合は預託金相当額（資金管理料金を除く）が買取額に含めて精算されるのが一般的な扱いで、解体する場合はリサイクル処理に使われて戻りません。出典：自動車リサイクルシステム（自動車リサイクル促進センター）の利用者向け案内</li>
 </ul>
-<p>状態別の計算例（前提つき）は<a href="/tedori-meyasu/">状態別の手取り目安｜還付金などの確定分と、査定で決まる部分を分けて見る</a>に置いています。税金の還付の受け方そのものは<a href="/articles/jidosha-zei-kanpu/">自動車税・自動車重量税の還付の受け方と確認手順｜同時申請を忘れると受けられない税金がある</a>を確認してください。</p>
+<p>状態別の計算例（前提つき）は<a href="/tedori-meyasu/">状態別の手取り目安｜制度上の還付額と、査定で決まる部分を分けて見る</a>に置いています。</p>税金の還付の受け方そのものは<a href="/articles/jidosha-zei-kanpu/">自動車税・自動車重量税の還付の受け方と確認手順｜同時申請を忘れると受けられない税金がある</a>を確認してください。</p>
 
 <section class="sources">
 <h2>出典</h2>
@@ -220,8 +225,8 @@ const jsonLd = [{
   var TAX_POST = [25000, 30500, 36000, 43500, 50000, 57000, 65500, 75500, 87000, 110000];
   var TAX_PRE = [29500, 34500, 39500, 45000, 51000, 58000, 66500, 76500, 88500, 111000];
   var JIBAI = {
-    futsuu: { 24: 17650, 36: 23690 },
-    kei: { 24: 17540, 36: 23520 },
+    futsuu: { 24: 17650, 25: 18160, 36: 23690, 37: 24190 },
+    kei: { 24: 17540, 25: 18040, 36: 23520, 37: 24010 },
   };
   var KEI_WEIGHT_YEAR = 3300;
   var form = document.getElementById('sim-form');
@@ -237,13 +242,15 @@ const jsonLd = [{
     var disposal = val('disposal');
     var kei = val('kei');
     var isKei = kei === 'kei';
-    var scrap = disposal === 'scrap';
+    var isSell = disposal === 'sell';
+    var isAgent = disposal === 'agent';
+    var isTemp = disposal === 'temp';
 
     // --- 自動車税 ---
     var tax = 0, taxNote = '';
     var month = parseInt(val('scrapmonth'), 10);
     var taxedMonths = month >= 4 ? month - 3 : month + 9;
-    if (!scrap) {
+    if (isSell) {
       taxNote = '名義変更（売却）では、抹消登録をしないため自動車税の還付は発生しません。';
     } else if (isKei) {
       taxNote = '軽自動車税には月割還付の制度がありません。代わりに、翌年度以降に課税されないよう「税止め」の手続きが完了しているかを確認してください。';
@@ -253,6 +260,8 @@ const jsonLd = [{
       var taxed = floor100(annual * taxedMonths / 12);
       tax = annual - taxed;
       taxNote = '年税額' + yen(annual) + ' − 課税額' + yen(taxed) + '（年税額 × 4月から抹消月までの' + taxedMonths + 'か月 ÷ 12、100円未満切り捨て）。還付先は4月1日時点の所有者です。';
+      if (isAgent) taxNote += '業者に任せる場合、契約で業者が受け取る扱いになっていることがあります。';
+      if (isTemp) taxNote += '一時抹消でも、抹消した月の翌月分から還付が発生します。';
     }
 
     // --- 自動車重量税 ---
@@ -268,14 +277,22 @@ const jsonLd = [{
       paid = rate * units * (period / 12);
       paidNote = '納付額は税率' + yen(rate) + '（0.5トン・1年あたり）× ' + units + '単位 × ' + (period / 12) + '年分 = ' + yen(paid) + 'で計算。';
     }
-    var weight = 0, weightNote = '';
-    if (!scrap) {
+    var weight = 0, weightNote = '', weightText = null, totalText = null;
+    if (isSell) {
       weightNote = '名義変更（売却）では重量税の還付は発生しません（売却・下取り・輸出は還付の対象外です）。' + paidNote;
+    } else if (isTemp) {
+      weightNote = '一時抹消では重量税の還付は受けられません。還付は、解体を伴う永久抹消登録（解体届出）と同時に申請した場合だけです。' + paidNote;
     } else if (rest < 1) {
       weightNote = '車検の残存期間が1か月未満のため、還付の対象になりません。' + paidNote;
     } else {
       weight = Math.floor(paid * rest / period);
-      weightNote = paidNote + '還付額 = 納付額' + yen(paid) + ' × 残り' + rest + 'か月 ÷ ' + period + 'か月。受けるには、解体を伴う永久抹消登録（解体届出）と同時に還付申請が必要です。同時申請を忘れると受けられません。';
+      if (isAgent) {
+        weightText = yen(weight) + '（解体の場合）／0円（輸出・再販の場合）';
+        totalText = yen(tax + weight) + '（解体の場合）／' + yen(tax) + '（輸出・再販の場合）';
+        weightNote = paidNote + '解体されれば、還付額 = 納付額' + yen(paid) + ' × 残り' + rest + 'か月 ÷ ' + period + 'か月で計算されます。輸出・再販される場合は還付は発生しません。どちらになるかは契約で確認してください。';
+      } else {
+        weightNote = paidNote + '還付額 = 納付額' + yen(paid) + ' × 残り' + rest + 'か月 ÷ ' + period + 'か月。受けるには、解体を伴う永久抹消登録（解体届出）と同時に還付申請が必要です。同時申請を忘れると受けられません。';
+      }
     }
 
     // --- 自賠責 ---
@@ -283,19 +300,25 @@ const jsonLd = [{
     var jrest = parseInt(val('jibairest'), 10);
     var premium = JIBAI[kei][contract];
     var jibai = 0, jibaiNote = '';
-    if (!scrap) {
+    if (isSell) {
       jibaiNote = '売却では自賠責の契約は車に付いて次の所有者へ移るため、解約返戻金は発生しません。';
     } else if (jrest < 1) {
       jibaiNote = '残り期間が1か月未満のため、返戻金はありません。';
     } else {
       jibai = Math.floor(premium * jrest / contract);
       jibaiNote = '保険料' + yen(premium) + '（' + contract + 'か月契約）× 残り' + jrest + 'か月 ÷ ' + contract + 'か月の単純月割りです。これは上限で、実際の返戻金は解約保険料表により、これより少なくなります。';
+      if (isAgent) jibaiNote += '業者に任せる場合は、受け取る人が契約で業者になっていることがあります。';
+      if (isTemp) jibaiNote += '一時抹消のあと、保険会社へ解約を申し出た場合の上限です。';
     }
 
     // --- リサイクル ---
     var recycleNote;
-    if (!scrap) {
+    if (isSell) {
       recycleNote = 'リサイクル料金：売却の場合は、預託金相当額（資金管理料金を除く）が買取額に含めて精算されるのが一般的な扱いです。見積書・契約書で、買取額に含まれているかを確認してください。';
+    } else if (isAgent) {
+      recycleNote = 'リサイクル料金：業者に任せる場合、解体されればリサイクル処理の費用に使われ、再販される場合は預託金相当額が買取額に含めて精算されるのが一般的な扱いです。契約で確認してください。';
+    } else if (isTemp) {
+      recycleNote = 'リサイクル料金：一時抹消では解体しないため、預託金は車に付いたまま残ります。後で解体・売却する時点で扱いが決まります。';
     } else if (val('recycle') === 'yes') {
       recycleNote = 'リサイクル料金：預託済みの料金は、解体の際にリサイクル処理の費用に使われるため、現金では戻りません。';
     } else {
@@ -304,9 +327,9 @@ const jsonLd = [{
 
     document.getElementById('out-tax').textContent = yen(tax);
     document.getElementById('out-tax-note').textContent = taxNote;
-    document.getElementById('out-weight').textContent = yen(weight);
+    document.getElementById('out-weight').textContent = weightText !== null ? weightText : yen(weight);
     document.getElementById('out-weight-note').textContent = weightNote;
-    document.getElementById('out-fixed-total').textContent = yen(tax + weight);
+    document.getElementById('out-fixed-total').textContent = totalText !== null ? totalText : yen(tax + weight);
     document.getElementById('out-jibai').textContent = yen(jibai);
     document.getElementById('out-jibai-note').textContent = jibaiNote;
     document.getElementById('out-recycle-note').textContent = recycleNote;
