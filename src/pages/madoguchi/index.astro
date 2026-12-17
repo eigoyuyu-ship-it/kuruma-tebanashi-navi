@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import offices from '../../data/offices.json';
+import municipalities from '../../data/municipalities.json';
+
+const officeBySlug = Object.fromEntries(offices.map((o) => [o.slug, o]));
+const lastChecked = offices.reduce((m, o) => (o.checkedDate > m ? o.checkedDate : m), '');
+
+// 都道府県ハブの一覧（自治体マスターのスラッグ先頭が都道府県スラッグ）
+const prefMap = new Map<string, { slug: string; name: string; count: number }>();
+for (const m of municipalities) {
+  const pSlug = m.slug.split('/')[0];
+  const cur = prefMap.get(m.prefectureCode) ?? { slug: pSlug, name: m.prefecture, count: 0 };
+  cur.count += 1;
+  prefMap.set(m.prefectureCode, cur);
+}
+const prefs = [...prefMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([, v]) => v);
+
+// 検索インデックス（市区町村名・かな→両窓口）。ページ内に埋め込み、
+// クライアント側だけで絞り込む（検索結果ページは作らない）。
+const searchIndex = municipalities.map((m) => ({
+  name: m.name,
+  kana: m.nameKana,
+  pref: m.prefecture,
+  prefSlug: m.slug.split('/')[0],
+  mlit: m.mlitOffice ? { slug: m.mlitOffice, name: officeBySlug[m.mlitOffice]?.name ?? '' } : null,
+  kei: m.keikenkyoOffice ? { slug: m.keikenkyoOffice, name: officeBySlug[m.keikenkyoOffice]?.name ?? '' } : null,
+}));
+
+const mlitOffices = offices.filter((o) => o.kind === 'mlit');
+const keiOffices = offices.filter((o) => o.kind === 'keikenkyo');
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '手続き窓口DB（市区町村から運輸支局・軽自動車検査協会を引く）',
+  url: new URL('/madoguchi/', Astro.site).href,
+  inLanguage: 'ja',
+  description: '市区町村名から、普通車の窓口（運輸支局・自動車検査登録事務所）と軽自動車の窓口（軽自動車検査協会）を引ける台帳。管轄は国土交通省ポータルと軽自動車検査協会の公式情報で確認。',
+}];
+---
+<BaseLayout title="手続き窓口DB（市区町村から窓口を引く）" jsonLd={jsonLd}>
+  <h1>手続き窓口DB（市区町村から窓口を引く）</h1>
+  <p>名義変更や抹消登録は、車の種類で窓口が分かれます。<strong>普通車（登録車）は運輸支局・自動車検査登録事務所</strong>、<strong>軽自動車は軽自動車検査協会</strong>です。どちらの窓口も「使用の本拠の位置」（住所地）を管轄する事務所が担当します。市区町村名を入れると、あなたの住所地を管轄する両方の窓口が分かります。最終確認日：{lastChecked}。</p>
+  <p>管轄は、国土交通省の自動車検査登録総合ポータルと軽自動車検査協会の公式一覧で確認しました。窓口を取り違えるとその日に手続きできません。出かける前に、事務所ページの出典（公式ページ）でも再確認してください。手続きの種類ごとの必要書類は<a href="/procedures/">手続き台帳</a>にあります。</p>
+
+  <h2>市区町村名で窓口を検索する</h2>
+  <div class="window-search">
+    <label for="madoguchi-q">市区町村名（例：札幌市、大阪市）</label>
+    <input id="madoguchi-q" type="search" inputmode="search" autocomplete="off" placeholder="市区町村名を入力" />
+    <div id="madoguchi-results" aria-live="polite"></div>
+  </div>
+
+  <h2>都道府県から探す</h2>
+  <p>都道府県のページに、その都道府県の全市区町村と、それぞれの管轄窓口を一覧しています。</p>
+  <ul class="pref-links">
+    {prefs.map((p) => (
+      <li><a href={`/madoguchi/${p.slug}/`}>{p.name}</a>（{p.count}市区町村）</li>
+    ))}
+  </ul>
+
+  <h2>窓口の種類</h2>
+  <h3>普通車（登録車）の窓口：運輸支局・自動車検査登録事務所（{mlitOffices.length}件）</h3>
+  <p>名義変更（移転登録）、一時抹消・永久抹消、住所変更などの登録手続きを行います。一部の自動車検査場では登録手続きを行っていないため、その場合は管轄の運輸支局が窓口になります（各事務所ページに明記）。</p>
+  <h3>軽自動車の窓口：軽自動車検査協会（{keiOffices.length}件）</h3>
+  <p>軽自動車の名義変更、自動車検査証返納届（廃車）などを行います。受付時間は平日の午前・午後の部に分かれる事務所がほとんどです。</p>
+  <p>事務所の所在地・電話・受付時間・管轄区域は、各事務所のページに確認日・出典つきで載せています。</p>
+  <ul>
+    <li><a href="/procedures/">手続き台帳（手続きの種類ごとに必要書類・手数料を確認）</a></li>
+    <li><a href="/articles/haisha-tetsuzuki-flow/">廃車手続きの全体フロー（記事）</a></li>
+    <li><a href="/articles/meigi-henko-oya-kara-ko/">名義変更（親から子へ）の手順と必要書類（記事）</a></li>
+  </ul>
+
+  <script type="application/json" id="madoguchi-index" set:html={JSON.stringify(searchIndex)} />
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('madoguchi-q');
+      var box = document.getElementById('madoguchi-results');
+      var data = JSON.parse(document.getElementById('madoguchi-index').textContent);
+      function esc(s) {
+        return s.replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function officeLink(o, label) {
+        if (!o) return '<span>未確認</span>';
+        return '<a href="/madoguchi/office/' + encodeURIComponent(o.slug) + '/">' + esc(o.name) + '</a>';
+      }
+      function render() {
+        var q = input.value.trim();
+        if (!q) { box.innerHTML = ''; return; }
+        // ひらがな入力をカタカナに寄せて、マスターのかな（カタカナ）と照合する
+        var qk = q.replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+        var hits = data.filter(function (m) { return m.name.indexOf(q) === 0 || m.kana.indexOf(qk) === 0 || m.name.indexOf(q) !== -1 || m.kana.indexOf(qk) !== -1; });
+        hits.sort(function (a, b) {
+          var as = a.name.indexOf(q) === 0 ? 0 : 1, bs = b.name.indexOf(q) === 0 ? 0 : 1;
+          return as - bs;
+        });
+        if (hits.length === 0) {
+          box.innerHTML = '<p class="card-note">「' + esc(q) + '」に一致する市区町村が見つかりませんでした。正式名称（例：札幌市）で試してください。</p>';
+          return;
+        }
+        var shown = hits.slice(0, 30);
+        var html = shown.map(function (m) {
+          return '<article class="spec-card"><div class="spec-card-head"><span class="spec-card-name">' +
+            '<a href="/madoguchi/' + esc(m.prefSlug) + '/">' + esc(m.pref) + '</a> ' + esc(m.name) + '</span></div>' +
+            '<dl class="spec-list">' +
+            '<div class="spec-item"><dt>普通車の窓口</dt><dd>' + officeLink(m.mlit, '普通車') + '</dd></div>' +
+            '<div class="spec-item"><dt>軽自動車の窓口</dt><dd>' + officeLink(m.kei, '軽自動車') + '</dd></div>' +
+            '</dl></article>';
+        }).join('');
+        if (hits.length > shown.length) {
+          html += '<p class="card-note">ほか ' + (hits.length - shown.length) + ' 件あります。市区町村名をもう少し絞ってください。</p>';
+        }
+        box.innerHTML = html;
+      }
+      input.addEventListener('input', render);
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .window-search { margin: 16px 0 24px; }
+  .window-search label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .window-search input {
+    width: 100%; max-width: 560px; font-size: 1rem; line-height: 1.5;
+    padding: 12px 14px; border: 2px solid var(--accent); border-radius: 8px;
+    background: var(--paper); color: var(--ink); box-sizing: border-box;
+  }
+  .window-search input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+  #madoguchi-results { margin-top: 14px; display: grid; gap: 14px; }
+  #madoguchi-results .spec-card { margin: 0; }
+  .pref-links { columns: 2; column-gap: 28px; padding-left: 1.2em; }
+  @media (max-width: 640px) { .pref-links { columns: 1; } }
+</style>

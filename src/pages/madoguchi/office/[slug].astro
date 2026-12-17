@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import offices from '../../../data/offices.json';
+import municipalities from '../../../data/municipalities.json';
+
+export function getStaticPaths() {
+  return offices.map((o) => ({ params: { slug: o.slug }, props: { office: o } }));
+}
+
+const { office: o } = Astro.props;
+const muniByCode = Object.fromEntries(municipalities.map((m) => [m.code, m]));
+const served = o.municipalityCodes.map((c) => muniByCode[c]).filter(Boolean);
+// 管轄市区町村を都道府県ごとにまとめる
+const byPref = new Map<string, { prefSlug: string; prefName: string; items: typeof served }>();
+for (const m of served) {
+  const key = m.prefectureCode;
+  const cur = byPref.get(key) ?? { prefSlug: m.slug.split('/')[0], prefName: m.prefecture, items: [] };
+  cur.items.push(m);
+  byPref.set(key, cur);
+}
+const prefGroups = [...byPref.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([, v]) => v);
+const kindLabel = o.kind === 'mlit' ? '普通車（登録車）の手続き窓口' : '軽自動車の手続き窓口';
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'GovernmentOffice',
+  name: o.name,
+  url: new URL(`/madoguchi/office/${o.slug}/`, Astro.site).href,
+  inLanguage: 'ja',
+  ...(o.address ? { address: { '@type': 'PostalAddress', postalCode: o.postalCode, addressRegion: o.prefecture, streetAddress: o.address } } : {}),
+  ...(o.phone ? { telephone: o.phone } : {}),
+  ...(o.fax ? { faxNumber: o.fax } : {}),
+}];
+
+const rows: [string, string][] = [
+  ['種別', `${o.typeLabel}（${kindLabel}）`],
+  ['所在地', o.address ? `〒${o.postalCode} ${o.address}` : '未確認'],
+  ['電話', o.phone ? `${o.phone}（${o.phoneLabel}）` : '未確認'],
+  ...(o.fax ? [['FAX', o.fax] as [string, string]] : []),
+  ...(o.plates && o.plates.length ? [['ナンバー', o.plates.join('、')] as [string, string]] : []),
+  ['受付時間', o.hours || '未確認（公式ページで確認してください）'],
+  ...(o.holidays ? [['休業日', o.holidays] as [string, string]] : []),
+  ['管轄市区町村数', `${served.length}件`],
+];
+---
+<BaseLayout title={`${o.name}の所在地・管轄区域`} jsonLd={jsonLd}>
+  <h1>{o.name}（所在地・電話・管轄区域）</h1>
+  <p>{o.name}は、{kindLabel}です。所在地・電話・管轄区域を公式情報で確認しました（確認日：{o.checkedDate}）。受付時間や必要書類は変わることがあるため、手続きの前に出典の公式ページでも確認してください。手続きの種類ごとの必要書類は<a href="/procedures/">手続き台帳</a>にあります。</p>
+  {o.jurisdictionNote && <p><strong>注意：</strong>{o.jurisdictionNote}。</p>}
+
+  <h2>事務所の情報</h2>
+  <article class="spec-card">
+    <dl class="spec-list">
+      {rows.map(([k, v]) => (
+        <div class="spec-item"><dt>{k}</dt><dd>{v}</dd></div>
+      ))}
+      <div class="spec-item"><dt>出典</dt><dd><a href={o.sourceUrl} rel="noopener" target="_blank">{o.sourceName}</a>（確認日：{o.checkedDate}）</dd></div>
+      {o.locationSourceUrl && o.locationSourceUrl !== o.sourceUrl && (
+        <div class="spec-item"><dt>所在地の出典</dt><dd><a href={o.locationSourceUrl} rel="noopener" target="_blank">事務所所在地ページ（公式）</a></dd></div>
+      )}
+    </dl>
+  </article>
+
+  <h2>管轄する市区町村（{served.length}件）</h2>
+  {o.jurisdictionText && <p>公式の管轄表記：{o.jurisdictionText}</p>}
+  {prefGroups.map((g) => (
+    <section>
+      <h3><a href={`/madoguchi/${g.prefSlug}/`}>{g.prefName}</a>（{g.items.length}件）</h3>
+      <p class="muni-list">{g.items.map((m) => m.name).join('、')}</p>
+    </section>
+  ))}
+  {served.length === 0 && <p>管轄市区町村は公式表記で確認できていません。上記の注意と出典を確認してください。</p>}
+  <p><a href="/madoguchi/">窓口DBトップ（市区町村名で検索）</a>／<a href="/procedures/">手続き台帳</a></p>
+</BaseLayout>
+
+<style>
+  .muni-list { line-height: 1.9; }
+</style>
